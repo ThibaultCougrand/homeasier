@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'not_found_screen.dart';
+
+part 'app_router.g.dart';
+
+enum AppRoute {
+  home,
+}
+
+@Riverpod(keepAlive: true)
+GoRouter goRouter(GoRouterRef ref) {
+  //final authRepository = ref.watch(authRepositoryProvider);
+  return GoRouter(
+    initialLocation: '/',
+    debugLogDiagnostics: false,
+    /*redirect: (context, state) {
+      final isLoggedIn = authRepository.currentUser != null;
+      final path = state.uri.path;
+      if (isLoggedIn) {
+        if (path == '/signIn') {
+          return '/';
+        }
+      } else {
+        if (path == '/account' || path == '/orders') {
+          return '/';
+        }
+      }
+      return null;
+    },*/
+    //refreshListenable: GoRouterRefreshStream(authRepository.authStateChanges()),
+    routes: [
+      GoRoute(
+        path: '/',
+        name: AppRoute.home.name,
+        builder: (context, state) => const Placeholder(),
+        routes: const [],
+      ),
+    ],
+    errorBuilder: (context, state) => const NotFoundScreen(),
+  );
+}
