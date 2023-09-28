@@ -1,0 +1,11 @@
+{
+  "appTitle": "HomEasier",
+  "@appTitle": {
+    "description": "Le titre de l'application"
+  },
+
+  "title404": "Erreur 404, page introuvable !",
+  "@title404": {
+    "description": "Le titre de la page 404"
+  }
+}

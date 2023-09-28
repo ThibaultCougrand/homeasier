@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/localization/app_localization_context.dart';
 import 'package:homeasier/src/routing/app_router.dart';
 
 class MyApp extends ConsumerWidget {
@@ -8,11 +10,14 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final goRouter = ref.watch(goRouterProvider);
+
     return MaterialApp.router(
-      routerConfig: goRouter,
       debugShowCheckedModeBanner: false,
+      routerConfig: goRouter,
       restorationScopeId: 'app',
-      onGenerateTitle: (BuildContext context) => 'HomEasier',
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      onGenerateTitle: (BuildContext context) => context.loc.appTitle,
       theme: ThemeData(
         useMaterial3: false,
         /*primarySwatch: Colors.grey,
