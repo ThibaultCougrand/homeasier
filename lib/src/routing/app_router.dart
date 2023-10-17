@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:homeasier/src/features/home/presentation/home_page.dart';
 import 'package:homeasier/src/routing/not_found_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -34,7 +34,7 @@ GoRouter goRouter(GoRouterRef ref) {
       GoRoute(
         path: '/',
         name: AppRoute.home.name,
-        builder: (context, state) => const Placeholder(),
+        builder: (context, state) => const HomePage(),
         routes: const [],
       ),
     ],
