@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_button.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
@@ -14,15 +15,15 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
         child: GridView.count(
           crossAxisCount: 2,
-          crossAxisSpacing: Sizes.p12,
-          mainAxisSpacing: Sizes.p12,
-          padding: const EdgeInsets.all(Sizes.p12),
+          crossAxisSpacing: AppSizes.p12,
+          mainAxisSpacing: AppSizes.p12,
+          padding: const EdgeInsets.all(AppSizes.p12),
           childAspectRatio: 1.5,
           children: [
             HomeButton(
-              title: 'Liste de courses'.hardcoded,
-              onPressed: () => context.pushNamed(AppRoute.home.name),
-              color: Colors.orange,
+              title: 'Listes de courses'.hardcoded,
+              onPressed: () => context.pushNamed(AppRoute.shopping.name),
+              color: AppColors.shopping,
             ),
           ],
         ),

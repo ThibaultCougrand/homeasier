@@ -1,16 +1,7 @@
 # homeasier
 
-A new Flutter project.
+## Personnes à créditer
 
-## Getting Started
+### Pictos
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<a href="https://www.freepik.com/free-vector/father-son-buying-food-supermarket-cashier-trolley-store-flat-vector-illustration-shopping-grocery-store-concept_10612982.htm#query=shopping&position=4&from_view=author">Image by pch.vector</a> on Freepik

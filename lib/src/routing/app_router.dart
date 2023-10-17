@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:homeasier/src/features/home/presentation/home_page.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
 import 'package:homeasier/src/routing/not_found_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -7,6 +8,7 @@ part 'app_router.g.dart';
 
 enum AppRoute {
   home,
+  shopping,
 }
 
 @Riverpod(keepAlive: true)
@@ -35,7 +37,14 @@ GoRouter goRouter(GoRouterRef ref) {
         path: '/',
         name: AppRoute.home.name,
         builder: (context, state) => const HomePage(),
-        routes: const [],
+        routes: [
+          GoRoute(
+            path: 'shopping',
+            name: AppRoute.shopping.name,
+            builder: (context, state) => const ShoppingHomePage(),
+            routes: const [],
+          )
+        ],
       ),
     ],
     errorBuilder: (context, state) => const NotFoundScreen(),

@@ -14,10 +14,10 @@ class ResponsiveScrollableCard extends StatelessWidget {
       child: ResponsiveCenter(
         maxContentWidth: Breakpoint.tablet,
         child: Padding(
-          padding: const EdgeInsets.all(Sizes.p16),
+          padding: const EdgeInsets.all(AppSizes.p16),
           child: Card(
             child: Padding(
-              padding: const EdgeInsets.all(Sizes.p16),
+              padding: const EdgeInsets.all(AppSizes.p16),
               child: child,
             ),
           ),
