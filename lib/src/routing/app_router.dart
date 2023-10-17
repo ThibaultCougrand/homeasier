@@ -41,7 +41,7 @@ GoRouter goRouter(GoRouterRef ref) {
           GoRoute(
             path: 'shopping',
             name: AppRoute.shopping.name,
-            builder: (context, state) => const ShoppingHomePage(),
+            builder: (context, state) => ShoppingHomePage(),
             routes: const [],
           )
         ],

@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 class ShoppingHomePage extends StatelessWidget {
-  const ShoppingHomePage({super.key});
+  ShoppingHomePage({super.key});
+
+  final List<Market> testList = [
+    Market(id: 1, name: 'Auchan', articleNumber: 12),
+    Market(id: 2, name: 'Carrefour', articleNumber: 21),
+    Market(id: 1, name: 'Super U', articleNumber: 41),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +44,21 @@ class ShoppingHomePage extends StatelessWidget {
                   onPressed: () {},
                   icon: const Icon(Icons.add),
                   label: const Text('Magasin'),
+                ),
+              ),
+              gapH20,
+              ...testList.map(
+                (market) => Column(
+                  children: [
+                    ListTile(
+                      title: Text(market.name),
+                      titleAlignment: ListTileTitleAlignment.center,
+                      tileColor: AppColors.shopping,
+                      textColor: Colors.white,
+                      trailing: Text('${market.articleNumber} Articles'),
+                    ),
+                    gapH12,
+                  ],
                 ),
               ),
               gapH20,
