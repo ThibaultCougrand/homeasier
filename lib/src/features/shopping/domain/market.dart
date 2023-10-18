@@ -8,5 +8,7 @@ class Market with _$Market {
     required int id,
     required String name,
     required int articleNumber,
+    /// test
+    required int position,
   }) = _Market;
 }

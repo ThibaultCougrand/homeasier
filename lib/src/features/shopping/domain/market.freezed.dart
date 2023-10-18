@@ -20,6 +20,9 @@ mixin _$Market {
   String get name => throw _privateConstructorUsedError;
   int get articleNumber => throw _privateConstructorUsedError;
 
+  /// test
+  int get position => throw _privateConstructorUsedError;
+
   @JsonKey(ignore: true)
   $MarketCopyWith<Market> get copyWith => throw _privateConstructorUsedError;
 }
@@ -29,7 +32,7 @@ abstract class $MarketCopyWith<$Res> {
   factory $MarketCopyWith(Market value, $Res Function(Market) then) =
       _$MarketCopyWithImpl<$Res, Market>;
   @useResult
-  $Res call({int id, String name, int articleNumber});
+  $Res call({int id, String name, int articleNumber, int position});
 }
 
 /// @nodoc
@@ -48,6 +51,7 @@ class _$MarketCopyWithImpl<$Res, $Val extends Market>
     Object? id = null,
     Object? name = null,
     Object? articleNumber = null,
+    Object? position = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -62,6 +66,10 @@ class _$MarketCopyWithImpl<$Res, $Val extends Market>
           ? _value.articleNumber
           : articleNumber // ignore: cast_nullable_to_non_nullable
               as int,
+      position: null == position
+          ? _value.position
+          : position // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 }
@@ -72,7 +80,7 @@ abstract class _$$_MarketCopyWith<$Res> implements $MarketCopyWith<$Res> {
       __$$_MarketCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, int articleNumber});
+  $Res call({int id, String name, int articleNumber, int position});
 }
 
 /// @nodoc
@@ -88,6 +96,7 @@ class __$$_MarketCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? articleNumber = null,
+    Object? position = null,
   }) {
     return _then(_$_Market(
       id: null == id
@@ -102,6 +111,10 @@ class __$$_MarketCopyWithImpl<$Res>
           ? _value.articleNumber
           : articleNumber // ignore: cast_nullable_to_non_nullable
               as int,
+      position: null == position
+          ? _value.position
+          : position // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -110,7 +123,10 @@ class __$$_MarketCopyWithImpl<$Res>
 
 class _$_Market implements _Market {
   _$_Market(
-      {required this.id, required this.name, required this.articleNumber});
+      {required this.id,
+      required this.name,
+      required this.articleNumber,
+      required this.position});
 
   @override
   final int id;
@@ -119,9 +135,13 @@ class _$_Market implements _Market {
   @override
   final int articleNumber;
 
+  /// test
+  @override
+  final int position;
+
   @override
   String toString() {
-    return 'Market(id: $id, name: $name, articleNumber: $articleNumber)';
+    return 'Market(id: $id, name: $name, articleNumber: $articleNumber, position: $position)';
   }
 
   @override
@@ -132,11 +152,14 @@ class _$_Market implements _Market {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.articleNumber, articleNumber) ||
-                other.articleNumber == articleNumber));
+                other.articleNumber == articleNumber) &&
+            (identical(other.position, position) ||
+                other.position == position));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, articleNumber);
+  int get hashCode =>
+      Object.hash(runtimeType, id, name, articleNumber, position);
 
   @JsonKey(ignore: true)
   @override
@@ -149,7 +172,8 @@ abstract class _Market implements Market {
   factory _Market(
       {required final int id,
       required final String name,
-      required final int articleNumber}) = _$_Market;
+      required final int articleNumber,
+      required final int position}) = _$_Market;
 
   @override
   int get id;
@@ -157,6 +181,10 @@ abstract class _Market implements Market {
   String get name;
   @override
   int get articleNumber;
+  @override
+
+  /// test
+  int get position;
   @override
   @JsonKey(ignore: true)
   _$$_MarketCopyWith<_$_Market> get copyWith =>

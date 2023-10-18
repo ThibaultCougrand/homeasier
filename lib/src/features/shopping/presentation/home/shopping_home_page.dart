@@ -4,14 +4,21 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
-class ShoppingHomePage extends StatelessWidget {
-  ShoppingHomePage({super.key});
+class ShoppingHomePage extends StatefulWidget {
+  const ShoppingHomePage({super.key});
 
+  @override
+  State<ShoppingHomePage> createState() => _ShoppingHomePageState();
+}
+
+class _ShoppingHomePageState extends State<ShoppingHomePage> {
   final List<Market> testList = [
-    Market(id: 1, name: 'Auchan', articleNumber: 12),
-    Market(id: 2, name: 'Carrefour', articleNumber: 21),
-    Market(id: 1, name: 'Super U', articleNumber: 41),
+    Market(id: 1, name: 'Auchan', articleNumber: 12, position: 1),
+    Market(id: 2, name: 'Carrefour', articleNumber: 21, position: 2),
+    Market(id: 1, name: 'Super U', articleNumber: 41, position: 3),
   ];
+
+  void _updateMarketListOrder(int oldIndex, int newIndex) {}
 
   @override
   Widget build(BuildContext context) {
@@ -43,29 +50,38 @@ class ShoppingHomePage extends StatelessWidget {
                   ),
                   onPressed: () {},
                   icon: const Icon(Icons.add),
-                  label: const Text('Magasin'),
-                ),
-              ),
-              gapH20,
-              ...testList.map(
-                (market) => Column(
-                  children: [
-                    ListTile(
-                      title: Text(market.name),
-                      titleAlignment: ListTileTitleAlignment.center,
-                      tileColor: AppColors.shopping,
-                      textColor: Colors.white,
-                      trailing: Text('${market.articleNumber} Articles'),
-                    ),
-                    gapH12,
-                  ],
+                  label: Text('Magasin'.hardcoded),
                 ),
               ),
               gapH20,
             ]),
           ),
+          SliverReorderableList(
+            itemCount: testList.length,
+            onReorder: (oldIndex, newIndex) {
+              setState(() {
+                if (oldIndex < newIndex) {
+                  newIndex -= 1;
+                }
+                final Market item = testList.removeAt(oldIndex);
+                testList.insert(newIndex, item);
+              });
+            },
+            itemBuilder: (context, index) {
+              return ListTile(
+                key: Key('$index'),
+                title: Text(testList[index].name),
+                titleAlignment: ListTileTitleAlignment.center,
+                tileColor: AppColors.shopping,
+                textColor: Colors.white,
+                trailing: Text('${testList[index].articleNumber} Articles'.hardcoded),
+              );
+            },
+          ),
         ],
       ),
     );
+
+     
   }
 }
