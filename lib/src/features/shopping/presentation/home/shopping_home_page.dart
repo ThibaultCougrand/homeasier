@@ -45,8 +45,10 @@ class _ShoppingHomePageState extends State<ShoppingHomePage> {
                 padding: const EdgeInsets.all(AppSizes.p16),
                 child: ElevatedButton.icon(
                   style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(AppColors.shopping),
-                    padding: MaterialStateProperty.all(const EdgeInsets.symmetric(vertical: AppSizes.p16)),
+                    backgroundColor:
+                        MaterialStateProperty.all(AppColors.shopping),
+                    padding: MaterialStateProperty.all(
+                        const EdgeInsets.symmetric(vertical: AppSizes.p16)),
                   ),
                   onPressed: () {},
                   icon: const Icon(Icons.add),
@@ -68,20 +70,20 @@ class _ShoppingHomePageState extends State<ShoppingHomePage> {
               });
             },
             itemBuilder: (context, index) {
-              return ListTile(
+              return ReorderableDragStartListener(
+                index: index,
                 key: Key('$index'),
-                title: Text(testList[index].name),
-                titleAlignment: ListTileTitleAlignment.center,
-                tileColor: AppColors.shopping,
-                textColor: Colors.white,
-                trailing: Text('${testList[index].articleNumber} Articles'.hardcoded),
+                child: Container(
+                  color: AppColors.shopping,
+                  margin: const EdgeInsets.all(AppSizes.p16),
+                  padding: const EdgeInsets.all(AppSizes.p16),
+                  child: Center(child: Text(testList[index].name)),
+                ),
               );
             },
           ),
         ],
       ),
     );
-
-     
   }
 }
