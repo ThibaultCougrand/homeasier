@@ -18,8 +18,6 @@ class _ShoppingHomePageState extends State<ShoppingHomePage> {
     Market(id: 1, name: 'Super U', articleNumber: 41, position: 3),
   ];
 
-  void _updateMarketListOrder(int oldIndex, int newIndex) {}
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
