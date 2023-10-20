@@ -27,7 +27,10 @@ void main() async {
 
   /// Implémente les provider initialisés au lancement
   final container = ProviderContainer(
-      overrides: [localDbProvider.overrideWithValue(localDb)]);
+    overrides: [
+      localDbProvider.overrideWithValue(localDb),
+    ],
+  );
 
   /// Initialise la lecture des providers
   container.read(localDbProvider);

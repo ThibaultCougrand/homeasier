@@ -14,15 +14,18 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
+Market _$MarketFromJson(Map<String, dynamic> json) {
+  return _Market.fromJson(json);
+}
+
 /// @nodoc
 mixin _$Market {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   int get articleNumber => throw _privateConstructorUsedError;
-
-  /// test
   int get position => throw _privateConstructorUsedError;
 
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $MarketCopyWith<Market> get copyWith => throw _privateConstructorUsedError;
 }
@@ -120,7 +123,7 @@ class __$$_MarketCopyWithImpl<$Res>
 }
 
 /// @nodoc
-
+@JsonSerializable()
 class _$_Market implements _Market {
   _$_Market(
       {required this.id,
@@ -128,14 +131,15 @@ class _$_Market implements _Market {
       required this.articleNumber,
       required this.position});
 
+  factory _$_Market.fromJson(Map<String, dynamic> json) =>
+      _$$_MarketFromJson(json);
+
   @override
   final int id;
   @override
   final String name;
   @override
   final int articleNumber;
-
-  /// test
   @override
   final int position;
 
@@ -157,6 +161,7 @@ class _$_Market implements _Market {
                 other.position == position));
   }
 
+  @JsonKey(ignore: true)
   @override
   int get hashCode =>
       Object.hash(runtimeType, id, name, articleNumber, position);
@@ -166,6 +171,13 @@ class _$_Market implements _Market {
   @pragma('vm:prefer-inline')
   _$$_MarketCopyWith<_$_Market> get copyWith =>
       __$$_MarketCopyWithImpl<_$_Market>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$_MarketToJson(
+      this,
+    );
+  }
 }
 
 abstract class _Market implements Market {
@@ -175,6 +187,8 @@ abstract class _Market implements Market {
       required final int articleNumber,
       required final int position}) = _$_Market;
 
+  factory _Market.fromJson(Map<String, dynamic> json) = _$_Market.fromJson;
+
   @override
   int get id;
   @override
@@ -182,8 +196,6 @@ abstract class _Market implements Market {
   @override
   int get articleNumber;
   @override
-
-  /// test
   int get position;
   @override
   @JsonKey(ignore: true)

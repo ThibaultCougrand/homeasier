@@ -30,13 +30,11 @@ class SembastDb implements ILocalDb {
 
   @override
   Future<void> setData(String key, data) {
-    // TODO: implement watchData
-    throw UnimplementedError();
+    return store.record(key).put(db, data);
   }
 
   @override
   Stream watchData(String key) {
-    // TODO: implement watchData
-    throw UnimplementedError();
+    return store.record(key).onSnapshot(db);
   }
 }
