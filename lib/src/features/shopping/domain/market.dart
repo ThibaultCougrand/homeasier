@@ -8,8 +8,8 @@ class Market with _$Market {
   factory Market({
     required int id,
     required String name,
-    required int articleNumber,
     required int position,
+    required DateTime lastUpdate,
   }) = _Market;
 
   factory Market.fromJson(Map<String, dynamic> json) => _$MarketFromJson(json);

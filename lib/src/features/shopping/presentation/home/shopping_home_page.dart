@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/shopping/application/notifiers/market_notifier.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
-class ShoppingHomePage extends StatefulWidget {
+class ShoppingHomePage extends ConsumerStatefulWidget {
   const ShoppingHomePage({super.key});
 
   @override
-  State<ShoppingHomePage> createState() => _ShoppingHomePageState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ShoppingHomePageState();
 }
 
-class _ShoppingHomePageState extends State<ShoppingHomePage> {
-  final List<Market> testList = [
-    Market(id: 1, name: 'Auchan', articleNumber: 12, position: 1),
-    Market(id: 2, name: 'Carrefour', articleNumber: 21, position: 2),
-    Market(id: 1, name: 'Super U', articleNumber: 41, position: 3),
-  ];
-
+class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
   @override
   Widget build(BuildContext context) {
+    final AsyncValue<List<Market>> asyncMarkets =
+        ref.watch(marketNotifierProvider);
+
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -56,29 +56,41 @@ class _ShoppingHomePageState extends State<ShoppingHomePage> {
               gapH20,
             ]),
           ),
-          SliverReorderableList(
-            itemCount: testList.length,
-            onReorder: (oldIndex, newIndex) {
-              setState(() {
-                if (oldIndex < newIndex) {
-                  newIndex -= 1;
-                }
-                final Market item = testList.removeAt(oldIndex);
-                testList.insert(newIndex, item);
-              });
-            },
-            itemBuilder: (context, index) {
-              return ReorderableDragStartListener(
-                index: index,
-                key: Key('$index'),
-                child: Container(
-                  color: AppColors.shopping,
-                  margin: const EdgeInsets.all(AppSizes.p16),
-                  padding: const EdgeInsets.all(AppSizes.p16),
-                  child: Center(child: Text(testList[index].name)),
-                ),
-              );
-            },
+          asyncMarkets.when(
+            loading: () => SliverList(
+              delegate: SliverChildListDelegate([
+                const Center(child: CircularProgressIndicator()),
+              ]),
+            ),
+            error: (error, stackTrace) => SliverList(
+              delegate: SliverChildListDelegate([
+                Center(child: ErrorWidget(error)),
+              ]),
+            ),
+            data: (markets) => SliverReorderableList(
+              itemCount: markets.length,
+              onReorder: (oldIndex, newIndex) {
+                /*setState(() {
+                  if (oldIndex < newIndex) {
+                    newIndex -= 1;
+                  }
+                  final Market item = markets.removeAt(oldIndex);
+                  markets.insert(newIndex, item);
+                });*/
+              },
+              itemBuilder: (context, index) {
+                return ReorderableDragStartListener(
+                  index: index,
+                  key: Key('$index'),
+                  child: Container(
+                    color: AppColors.shopping,
+                    margin: const EdgeInsets.all(AppSizes.p16),
+                    padding: const EdgeInsets.all(AppSizes.p16),
+                    child: Center(child: Text(markets[index].name)),
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),

@@ -4,14 +4,20 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'market_notifier.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class MarketNotifier extends _$MarketNotifier {
   @override
-  FutureOr<List<Market>> build() {
-    return ref.read(localMarketRepositoryProvider).fetchMarkets();
+  Future<List<Market>> build() {
+    final localMarkets = ref.read(localMarketRepositoryProvider).fetchMarkets();
+    //synchroMarkets(localMarkets);
+    return localMarkets;
   }
 
-  Future setMarkets(List<Market> markets) async {
+  void synchroMarkets(Future<List<Market>> localMarkets) {
+    // TODO : implémenter avec l'algo dans mes notes
+  }
+
+  void setMarkets(List<Market> markets) {
     state = AsyncData(markets);
   }
 }
