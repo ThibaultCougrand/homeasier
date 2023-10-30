@@ -1,27 +1,26 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'add_market_controller.dart';
+part of 'market_controller.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$addMarketControllerHash() =>
-    r'99950cb222beaf782e3a1e6babd043463ef05e34';
+String _$marketControllerHash() => r'dd6b53fb043214c3a3e7515fdb5b81001759d1b8';
 
-/// See also [AddMarketController].
-@ProviderFor(AddMarketController)
-final addMarketControllerProvider =
-    AutoDisposeAsyncNotifierProvider<AddMarketController, void>.internal(
-  AddMarketController.new,
-  name: r'addMarketControllerProvider',
+/// See also [MarketController].
+@ProviderFor(MarketController)
+final marketControllerProvider =
+    AutoDisposeAsyncNotifierProvider<MarketController, void>.internal(
+  MarketController.new,
+  name: r'marketControllerProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
       ? null
-      : _$addMarketControllerHash,
+      : _$marketControllerHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef _$AddMarketController = AutoDisposeAsyncNotifier<void>;
+typedef _$MarketController = AutoDisposeAsyncNotifier<void>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

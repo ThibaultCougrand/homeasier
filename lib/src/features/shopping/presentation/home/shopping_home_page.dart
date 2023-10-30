@@ -67,30 +67,33 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                 Center(child: ErrorWidget(error)),
               ]),
             ),
-            data: (markets) => SliverReorderableList(
-              itemCount: markets.length,
-              onReorder: (oldIndex, newIndex) {
-                /*setState(() {
+            data: (markets) {
+              markets.sort((a, b) => a.position.compareTo(b.position));
+              return SliverReorderableList(
+                itemCount: markets.length,
+                onReorder: (oldIndex, newIndex) {
+                  /*setState(() {
                   if (oldIndex < newIndex) {
                     newIndex -= 1;
                   }
                   final Market item = markets.removeAt(oldIndex);
                   markets.insert(newIndex, item);
                 });*/
-              },
-              itemBuilder: (context, index) {
-                return ReorderableDragStartListener(
-                  index: index,
-                  key: Key('$index'),
-                  child: Container(
-                    color: AppColors.shopping,
-                    margin: const EdgeInsets.all(AppSizes.p16),
-                    padding: const EdgeInsets.all(AppSizes.p16),
-                    child: Center(child: Text(markets[index].name)),
-                  ),
-                );
-              },
-            ),
+                },
+                itemBuilder: (context, index) {
+                  return ReorderableDragStartListener(
+                    index: index,
+                    key: Key('$index'),
+                    child: Container(
+                      color: AppColors.shopping,
+                      margin: const EdgeInsets.all(AppSizes.p16),
+                      padding: const EdgeInsets.all(AppSizes.p16),
+                      child: Center(child: Text(markets[index].name)),
+                    ),
+                  );
+                },
+              );
+            },
           ),
         ],
       ),

@@ -8,8 +8,25 @@ part 'market_notifier.g.dart';
 class MarketNotifier extends _$MarketNotifier {
   @override
   Future<List<Market>> build() {
-    final localMarkets = ref.read(localMarketRepositoryProvider).fetchMarkets();
+    //final localMarkets = ref.read(localMarketRepositoryProvider).fetchMarkets();
     //synchroMarkets(localMarkets);
+    final Future<List<Market>> localMarkets = Future(() => <Market>[
+          Market(
+            id: 1,
+            lastUpdate: DateTime.now(),
+            name: 'Auchan',
+          ),
+          Market(
+            id: 2,
+            lastUpdate: DateTime.now(),
+            name: 'Carrefour',
+          ),
+          Market(
+            id: 3,
+            lastUpdate: DateTime.now(),
+            name: 'Grand Frais',
+          ),
+        ]);
     return localMarkets;
   }
 
@@ -17,7 +34,5 @@ class MarketNotifier extends _$MarketNotifier {
     // TODO : implémenter avec l'algo dans mes notes
   }
 
-  void setMarkets(List<Market> markets) {
-    state = AsyncData(markets);
-  }
+  
 }

@@ -6,7 +6,7 @@ part of 'market_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$marketNotifierHash() => r'eef046b15153ec9d2487eccdd2857a2ccdf82ca7';
+String _$marketNotifierHash() => r'f425c65bb3f08d405f5afe830356821fd8d0c33e';
 
 /// See also [MarketNotifier].
 @ProviderFor(MarketNotifier)

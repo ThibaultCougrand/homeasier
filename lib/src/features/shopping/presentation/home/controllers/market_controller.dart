@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'add_market_controller.g.dart';
+part 'market_controller.g.dart';
 
 @riverpod
-class AddMarketController extends _$AddMarketController {
+class MarketController extends _$MarketController {
   @override
   FutureOr<void> build() {}
 

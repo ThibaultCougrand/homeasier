@@ -22,7 +22,6 @@ Market _$MarketFromJson(Map<String, dynamic> json) {
 mixin _$Market {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  int get position => throw _privateConstructorUsedError;
   DateTime get lastUpdate => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -35,7 +34,7 @@ abstract class $MarketCopyWith<$Res> {
   factory $MarketCopyWith(Market value, $Res Function(Market) then) =
       _$MarketCopyWithImpl<$Res, Market>;
   @useResult
-  $Res call({int id, String name, int position, DateTime lastUpdate});
+  $Res call({int id, String name, DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -53,7 +52,6 @@ class _$MarketCopyWithImpl<$Res, $Val extends Market>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? position = null,
     Object? lastUpdate = null,
   }) {
     return _then(_value.copyWith(
@@ -65,10 +63,6 @@ class _$MarketCopyWithImpl<$Res, $Val extends Market>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      position: null == position
-          ? _value.position
-          : position // ignore: cast_nullable_to_non_nullable
-              as int,
       lastUpdate: null == lastUpdate
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
@@ -83,7 +77,7 @@ abstract class _$$_MarketCopyWith<$Res> implements $MarketCopyWith<$Res> {
       __$$_MarketCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, int position, DateTime lastUpdate});
+  $Res call({int id, String name, DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -98,7 +92,6 @@ class __$$_MarketCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? position = null,
     Object? lastUpdate = null,
   }) {
     return _then(_$_Market(
@@ -110,10 +103,6 @@ class __$$_MarketCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      position: null == position
-          ? _value.position
-          : position // ignore: cast_nullable_to_non_nullable
-              as int,
       lastUpdate: null == lastUpdate
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
@@ -125,11 +114,7 @@ class __$$_MarketCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$_Market implements _Market {
-  _$_Market(
-      {required this.id,
-      required this.name,
-      required this.position,
-      required this.lastUpdate});
+  _$_Market({required this.id, required this.name, required this.lastUpdate});
 
   factory _$_Market.fromJson(Map<String, dynamic> json) =>
       _$$_MarketFromJson(json);
@@ -139,13 +124,11 @@ class _$_Market implements _Market {
   @override
   final String name;
   @override
-  final int position;
-  @override
   final DateTime lastUpdate;
 
   @override
   String toString() {
-    return 'Market(id: $id, name: $name, position: $position, lastUpdate: $lastUpdate)';
+    return 'Market(id: $id, name: $name, lastUpdate: $lastUpdate)';
   }
 
   @override
@@ -155,15 +138,13 @@ class _$_Market implements _Market {
             other is _$_Market &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.position, position) ||
-                other.position == position) &&
             (identical(other.lastUpdate, lastUpdate) ||
                 other.lastUpdate == lastUpdate));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, position, lastUpdate);
+  int get hashCode => Object.hash(runtimeType, id, name, lastUpdate);
 
   @JsonKey(ignore: true)
   @override
@@ -183,7 +164,6 @@ abstract class _Market implements Market {
   factory _Market(
       {required final int id,
       required final String name,
-      required final int position,
       required final DateTime lastUpdate}) = _$_Market;
 
   factory _Market.fromJson(Map<String, dynamic> json) = _$_Market.fromJson;
@@ -192,8 +172,6 @@ abstract class _Market implements Market {
   int get id;
   @override
   String get name;
-  @override
-  int get position;
   @override
   DateTime get lastUpdate;
   @override
