@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/application/notifiers/market_notifier.dart';
+import 'package:homeasier/src/features/shopping/application/services/market_service.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
@@ -18,7 +18,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
   @override
   Widget build(BuildContext context) {
     final AsyncValue<List<Market>> asyncMarkets =
-        ref.watch(marketNotifierProvider);
+        ref.watch(marketServiceProvider);
 
     return Scaffold(
       body: CustomScrollView(

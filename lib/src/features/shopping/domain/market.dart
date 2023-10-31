@@ -8,6 +8,7 @@ class Market with _$Market {
   factory Market({
     required int id,
     required String name,
+    required int position,
     required DateTime lastUpdate,
   }) = _Market;
 

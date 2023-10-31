@@ -7,5 +7,7 @@ class MarketController extends _$MarketController {
   @override
   FutureOr<void> build() {}
 
-  
+  Future<void> addMarket(String name) async {
+    
+  }
 }

@@ -1,4 +1,4 @@
-package com.example.homeasier
+package com.homedevtools.homeasier
 
 import io.flutter.embedding.android.FlutterActivity
 
