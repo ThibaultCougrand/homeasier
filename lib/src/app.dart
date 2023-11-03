@@ -4,6 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/localization/app_localization_context.dart';
 import 'package:homeasier/src/routing/app_router.dart';
+import 'package:homeasier/src/utils/tools_fonctions.dart';
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key});
@@ -12,27 +13,30 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final goRouter = ref.watch(goRouterProvider);
 
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: kDebugMode ? true : false,
-      routerConfig: goRouter,
-      restorationScopeId: 'app',
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      onGenerateTitle: (BuildContext context) => context.loc.appTitle,
-      theme: ThemeData(
-        useMaterial3: false,
-        /*primarySwatch: Colors.grey,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.black87,
-          foregroundColor: Colors.white,
-          elevation: 0,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.black, // background (button) color
-            foregroundColor: Colors.white, // foreground (text) color
+    return GestureDetector(
+      onTap: () => unfocusKeyboard(context),
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: kDebugMode ? true : false,
+        routerConfig: goRouter,
+        restorationScopeId: 'app',
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        onGenerateTitle: (BuildContext context) => context.loc.appTitle,
+        theme: ThemeData(
+          useMaterial3: true,
+          /*primarySwatch: Colors.grey,
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Colors.black87,
+            foregroundColor: Colors.white,
+            elevation: 0,
           ),
-        ),*/
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.black, // background (button) color
+              foregroundColor: Colors.white, // foreground (text) color
+            ),
+          ),*/
+        ),
       ),
     );
   }

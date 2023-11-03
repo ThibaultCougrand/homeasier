@@ -9,3 +9,10 @@
 ## Lignes de commandes
 
 dart run build_runner watch
+
+## Todo
+
+- [x] Définir l'architecture logiciel
+- [ ] Responsive
+- [ ] Abstraction des dépendences
+- [ ] Tests
