@@ -32,7 +32,7 @@ class AuthTextField extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(30)),
             ),
             contentPadding:
-                const EdgeInsets.symmetric(horizontal: 25, vertical: 14),
+                const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
             hintText: placeholder,
             hintStyle: GoogleFonts.nunito(color: Colors.grey.shade600)),
       ),

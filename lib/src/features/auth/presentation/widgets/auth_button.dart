@@ -24,12 +24,12 @@ class AuthButton extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {},
           style: ElevatedButton.styleFrom(
-            foregroundColor: primaryColor,
+            foregroundColor: isColorReverse ? primaryColor : Colors.white,
             shadowColor: Colors.transparent,
             splashFactory: null,
             elevation: 0,
             backgroundColor: isColorReverse ? Colors.transparent : primaryColor,
-            fixedSize: const Size.fromHeight(52),
+            fixedSize: const Size.fromHeight(48),
             side: BorderSide(color: primaryColor),
           ),
           child: Row(

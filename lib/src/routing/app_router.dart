@@ -40,7 +40,7 @@ GoRouter goRouter(GoRouterRef ref) {
       GoRoute(
           path: '/login',
           name: AppRoute.login.name,
-          builder: (context, state) => const LoginPage(),
+          builder: (context, state) => LoginPage(),
           routes: [
             GoRoute(
               path: 'register',
