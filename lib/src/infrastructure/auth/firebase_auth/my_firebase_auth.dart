@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
-import 'package:homeasier/src/infrastructure/remote_auth/i_remote_auth.dart';
+import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
-class MyFirebaseAuth implements IRemoteAuth {
+class MyFirebaseAuth implements IAuth {
   @override
   Stream<AppUser?> getAuthState() {
     return FirebaseAuth.instance.authStateChanges().map((user) {
