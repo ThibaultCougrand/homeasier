@@ -1,6 +1,6 @@
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
-class FirestoreDb implements IRemoteDb {
+class MyFirestore implements IRemoteDb {
   @override
   Future getData(String key) {
     // TODO: implement getData

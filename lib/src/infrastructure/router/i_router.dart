@@ -1,0 +1,22 @@
+import 'package:flutter/widgets.dart';
+import 'package:homeasier/src/infrastructure/router/go_router/my_go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'i_router.g.dart';
+
+enum AppRoute {
+  login,
+  register,
+  home,
+  shopping,
+}
+
+abstract class IRouter {
+  RouterConfig<Object> getRouter();
+  void pushRouteNamed(BuildContext context, String name);
+}
+
+@Riverpod(keepAlive: true)
+IRouter router(RouterRef ref) {
+  return MyGoRouter();
+}

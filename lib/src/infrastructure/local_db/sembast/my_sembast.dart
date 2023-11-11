@@ -5,8 +5,8 @@ import 'package:sembast/sembast.dart';
 import 'package:sembast/sembast_io.dart';
 import 'package:sembast_web/sembast_web.dart';
 
-class SembastDb implements ILocalDb {
-  SembastDb(this.db);
+class MySembast implements ILocalDb {
+  MySembast(this.db);
   final Database db;
   final store = StoreRef.main();
 
@@ -19,8 +19,8 @@ class SembastDb implements ILocalDb {
     }
   }
 
-  static Future<SembastDb> initDb() async {
-    return SembastDb(await _openDb());
+  static Future<MySembast> initDb() async {
+    return MySembast(await _openDb());
   }
 
   @override

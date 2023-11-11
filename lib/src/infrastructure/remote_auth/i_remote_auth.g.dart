@@ -6,7 +6,7 @@ part of 'i_remote_auth.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$remoteAuthHash() => r'7775c563cf5e58709fe41c9a50139903ec3f9c55';
+String _$remoteAuthHash() => r'40f5ade5f9e0d8f8a821318bbe7867ecec913216';
 
 /// See also [remoteAuth].
 @ProviderFor(remoteAuth)

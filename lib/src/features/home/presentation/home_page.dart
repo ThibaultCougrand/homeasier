@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_button.dart';
+import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/routing/app_router.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.read(routerProvider);
+
     return Scaffold(
       body: SafeArea(
         child: GridView.count(
@@ -22,7 +24,8 @@ class HomePage extends StatelessWidget {
           children: [
             HomeButton(
               title: 'Listes de courses'.hardcoded,
-              onPressed: () => context.pushNamed(AppRoute.shopping.name),
+              onPressed: () =>
+                  router.pushRouteNamed(context, AppRoute.shopping.name),
               color: AppColors.shopping,
             ),
           ],

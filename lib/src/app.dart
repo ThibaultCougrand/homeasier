@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/app_localization_context.dart';
-import 'package:homeasier/src/routing/app_router.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
 
 class MyApp extends ConsumerWidget {
@@ -11,13 +11,13 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final goRouter = ref.watch(goRouterProvider);
+    final router = ref.watch(routerProvider);
 
     return GestureDetector(
       onTap: () => unfocusKeyboard(context),
       child: MaterialApp.router(
         debugShowCheckedModeBanner: kDebugMode ? true : false,
-        routerConfig: goRouter,
+        routerConfig: router.getRouter(),
         restorationScopeId: 'app',
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

@@ -1,0 +1,66 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:homeasier/src/features/auth/presentation/login/login_page.dart';
+import 'package:homeasier/src/features/auth/presentation/register/register_page.dart';
+import 'package:homeasier/src/features/home/presentation/home_page.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
+import 'package:homeasier/src/infrastructure/router/i_router.dart';
+import 'package:homeasier/src/infrastructure/router/not_found_screen.dart';
+
+class MyGoRouter implements IRouter {
+  @override
+  RouterConfig<Object> getRouter() {
+    //final authRepository = ref.watch(authRepositoryProvider);
+    return GoRouter(
+      initialLocation: '/login',
+      debugLogDiagnostics: false,
+      /*redirect: (context, state) {
+      final isLoggedIn = authRepository.currentUser != null;
+      final path = state.uri.path;
+      if (isLoggedIn) {
+        if (path == '/signIn') {
+          return '/';
+        }
+      } else {
+        if (path == '/account' || path == '/orders') {
+          return '/';
+        }
+      }
+      return null;
+    },*/
+      //refreshListenable: GoRouterRefreshStream(authRepository.authStateChanges()),
+      routes: [
+        GoRoute(
+            path: '/login',
+            name: AppRoute.login.name,
+            builder: (context, state) => LoginPage(),
+            routes: [
+              GoRoute(
+                path: 'register',
+                name: AppRoute.register.name,
+                builder: (context, state) => const RegisterPage(),
+              ),
+            ]),
+        GoRoute(
+          path: '/',
+          name: AppRoute.home.name,
+          builder: (context, state) => const HomePage(),
+          routes: [
+            GoRoute(
+              path: 'shopping',
+              name: AppRoute.shopping.name,
+              builder: (context, state) => const ShoppingHomePage(),
+              routes: const [],
+            )
+          ],
+        ),
+      ],
+      errorBuilder: (context, state) => const NotFoundScreen(),
+    );
+  }
+
+  @override
+  void pushRouteNamed(BuildContext context, String name) {
+    context.pushNamed(name);
+  }
+}

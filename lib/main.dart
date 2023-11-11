@@ -5,7 +5,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 import 'package:homeasier/firebase_options.dart';
 import 'package:homeasier/src/infrastructure/local_db/i_local_db.dart';
-import 'package:homeasier/src/infrastructure/local_db/sembast/sembast_db.dart';
+import 'package:homeasier/src/infrastructure/local_db/sembast/my_sembast.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
@@ -30,7 +30,7 @@ void main() async {
   Intl.defaultLocale = "fr_FR";
 
   //* Initialisation des dépendances (infrastructure)
-  final ILocalDb localDb = await SembastDb.initDb();
+  final ILocalDb localDb = await MySembast.initDb();
 
   //* Implémente les provider initialisés au lancement
   final container = ProviderContainer(

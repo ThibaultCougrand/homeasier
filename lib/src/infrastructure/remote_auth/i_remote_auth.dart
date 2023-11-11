@@ -1,4 +1,5 @@
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
+import 'package:homeasier/src/infrastructure/remote_auth/firebase_auth/my_firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_remote_auth.g.dart';
@@ -13,6 +14,5 @@ abstract class IRemoteAuth {
 
 @Riverpod(keepAlive: true)
 IRemoteAuth remoteAuth(RemoteAuthRef ref) {
-  // * Override this in the main method
-  throw UnimplementedError();
+  return MyFirebaseAuth();
 }

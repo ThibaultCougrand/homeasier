@@ -6,7 +6,7 @@ part of 'i_remote_db.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$remoteDbHash() => r'3e0e69d783f6b873413a1a00b42b990d3606995a';
+String _$remoteDbHash() => r'7729d85304c62baea284c722568c5c8e5c880414';
 
 /// See also [remoteDb].
 @ProviderFor(remoteDb)
