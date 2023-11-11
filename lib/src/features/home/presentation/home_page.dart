@@ -25,7 +25,7 @@ class HomePage extends ConsumerWidget {
             HomeButton(
               title: 'Listes de courses'.hardcoded,
               onPressed: () =>
-                  router.pushRouteNamed(context, AppRoute.shopping.name),
+                  router.pushNamed(context, AppRoute.shopping.name),
               color: AppColors.shopping,
             ),
           ],

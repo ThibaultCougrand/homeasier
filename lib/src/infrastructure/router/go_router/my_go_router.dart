@@ -60,7 +60,7 @@ class MyGoRouter implements IRouter {
   }
 
   @override
-  void pushRouteNamed(BuildContext context, String name) {
+  void pushNamed(BuildContext context, String name) {
     context.pushNamed(name);
   }
 }

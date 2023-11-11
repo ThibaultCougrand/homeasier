@@ -13,7 +13,7 @@ enum AppRoute {
 
 abstract class IRouter {
   RouterConfig<Object> getRouter();
-  void pushRouteNamed(BuildContext context, String name);
+  void pushNamed(BuildContext context, String name);
 }
 
 @Riverpod(keepAlive: true)
