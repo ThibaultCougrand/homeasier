@@ -5,6 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/login/components/login_form.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
+import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
@@ -56,6 +57,11 @@ class LoginPage extends ConsumerWidget {
                                 child: Column(
                                   children: [
                                     SizedBox(height: headerHeight),
+                                    AuthTitle(
+                                      text: 'Accedez à votre'.hardcoded,
+                                      bigText: 'Espace'.hardcoded,
+                                      color: AppColors.login,
+                                    ),
                                     const LoginForm(),
                                   ],
                                 )),

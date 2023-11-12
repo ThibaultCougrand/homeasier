@@ -1,31 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
-class LoginForm extends StatelessWidget {
+class LoginForm extends ConsumerWidget {
   const LoginForm({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.read(routerProvider);
+
     return Form(
       child: Column(
         children: [
-          Text(
-            'Accedez à votre'.hardcoded,
-            style: GoogleFonts.nunito(fontSize: AppSizes.p24),
-          ),
-          Text(
-            'Espace'.hardcoded,
-            style: GoogleFonts.nunito(
-                color: AppColors.login, fontSize: AppSizes.p32),
-          ),
           gapH16,
           AuthTextField(
             placeholder: 'Adresse Email'.hardcoded,
@@ -39,7 +32,8 @@ class LoginForm extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: AuthTextButton(
-              onPressed: null,
+              onPressed: () =>
+                  router.pushNamed(context, AppRoute.password.name),
               color: AppColors.login,
               text: 'Mot de passe oublié ?'.hardcoded,
             ),

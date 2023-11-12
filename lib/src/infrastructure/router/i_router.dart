@@ -7,6 +7,7 @@ part 'i_router.g.dart';
 enum AppRoute {
   login,
   register,
+  password,
   home,
   shopping,
 }
@@ -14,6 +15,7 @@ enum AppRoute {
 abstract class IRouter {
   RouterConfig<Object> getRouter();
   void pushNamed(BuildContext context, String name);
+  void pop(BuildContext context);
 }
 
 @Riverpod(keepAlive: true)

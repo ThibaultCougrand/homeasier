@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:homeasier/src/features/auth/presentation/login/login_page.dart';
+import 'package:homeasier/src/features/auth/presentation/password/password_page.dart';
 import 'package:homeasier/src/features/auth/presentation/register/register_page.dart';
 import 'package:homeasier/src/features/home/presentation/home_page.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
@@ -38,7 +39,12 @@ class MyGoRouter implements IRouter {
               GoRoute(
                 path: 'register',
                 name: AppRoute.register.name,
-                builder: (context, state) => const RegisterPage(),
+                builder: (context, state) => RegisterPage(),
+              ),
+              GoRoute(
+                path: 'password',
+                name: AppRoute.password.name,
+                builder: (context, state) => PasswordPage(),
               ),
             ]),
         GoRoute(
@@ -62,5 +68,10 @@ class MyGoRouter implements IRouter {
   @override
   void pushNamed(BuildContext context, String name) {
     context.pushNamed(name);
+  }
+  
+  @override
+  void pop(BuildContext context) {
+    context.pop();
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 /// Couleurs utilisés dans l'application
 class AppColors {
-  static const login = Color.fromRGBO(81, 191, 166, 1);
+  static const login = Color(0xFF51BFA6);
+  static const register = Color(0xFF2B468B);
+  static const password = Color(0xFF7499F1);
   static final shopping = Colors.orange.shade300;
 }
