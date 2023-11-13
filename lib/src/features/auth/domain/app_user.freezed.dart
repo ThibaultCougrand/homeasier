@@ -18,7 +18,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$AppUser {
   String get uid =>
       throw _privateConstructorUsedError; // TODO : temporairement null
-  String? get homId => throw _privateConstructorUsedError;
+  String? get hashID => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get displayName => throw _privateConstructorUsedError;
   String? get photoURL => throw _privateConstructorUsedError;
@@ -34,7 +34,7 @@ abstract class $AppUserCopyWith<$Res> {
   @useResult
   $Res call(
       {String uid,
-      String? homId,
+      String? hashID,
       String email,
       String displayName,
       String? photoURL});
@@ -54,7 +54,7 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
   @override
   $Res call({
     Object? uid = null,
-    Object? homId = freezed,
+    Object? hashID = freezed,
     Object? email = null,
     Object? displayName = null,
     Object? photoURL = freezed,
@@ -64,9 +64,9 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
-      homId: freezed == homId
-          ? _value.homId
-          : homId // ignore: cast_nullable_to_non_nullable
+      hashID: freezed == hashID
+          ? _value.hashID
+          : hashID // ignore: cast_nullable_to_non_nullable
               as String?,
       email: null == email
           ? _value.email
@@ -93,7 +93,7 @@ abstract class _$$_AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
   @useResult
   $Res call(
       {String uid,
-      String? homId,
+      String? hashID,
       String email,
       String displayName,
       String? photoURL});
@@ -110,7 +110,7 @@ class __$$_AppUserCopyWithImpl<$Res>
   @override
   $Res call({
     Object? uid = null,
-    Object? homId = freezed,
+    Object? hashID = freezed,
     Object? email = null,
     Object? displayName = null,
     Object? photoURL = freezed,
@@ -120,9 +120,9 @@ class __$$_AppUserCopyWithImpl<$Res>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
-      homId: freezed == homId
-          ? _value.homId
-          : homId // ignore: cast_nullable_to_non_nullable
+      hashID: freezed == hashID
+          ? _value.hashID
+          : hashID // ignore: cast_nullable_to_non_nullable
               as String?,
       email: null == email
           ? _value.email
@@ -145,7 +145,7 @@ class __$$_AppUserCopyWithImpl<$Res>
 class _$_AppUser implements _AppUser {
   _$_AppUser(
       {required this.uid,
-      required this.homId,
+      required this.hashID,
       required this.email,
       required this.displayName,
       required this.photoURL});
@@ -154,7 +154,7 @@ class _$_AppUser implements _AppUser {
   final String uid;
 // TODO : temporairement null
   @override
-  final String? homId;
+  final String? hashID;
   @override
   final String email;
   @override
@@ -164,7 +164,7 @@ class _$_AppUser implements _AppUser {
 
   @override
   String toString() {
-    return 'AppUser(uid: $uid, homId: $homId, email: $email, displayName: $displayName, photoURL: $photoURL)';
+    return 'AppUser(uid: $uid, hashID: $hashID, email: $email, displayName: $displayName, photoURL: $photoURL)';
   }
 
   @override
@@ -173,7 +173,7 @@ class _$_AppUser implements _AppUser {
         (other.runtimeType == runtimeType &&
             other is _$_AppUser &&
             (identical(other.uid, uid) || other.uid == uid) &&
-            (identical(other.homId, homId) || other.homId == homId) &&
+            (identical(other.hashID, hashID) || other.hashID == hashID) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.displayName, displayName) ||
                 other.displayName == displayName) &&
@@ -183,7 +183,7 @@ class _$_AppUser implements _AppUser {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, uid, homId, email, displayName, photoURL);
+      Object.hash(runtimeType, uid, hashID, email, displayName, photoURL);
 
   @JsonKey(ignore: true)
   @override
@@ -195,7 +195,7 @@ class _$_AppUser implements _AppUser {
 abstract class _AppUser implements AppUser {
   factory _AppUser(
       {required final String uid,
-      required final String? homId,
+      required final String? hashID,
       required final String email,
       required final String displayName,
       required final String? photoURL}) = _$_AppUser;
@@ -203,7 +203,7 @@ abstract class _AppUser implements AppUser {
   @override
   String get uid;
   @override // TODO : temporairement null
-  String? get homId;
+  String? get hashID;
   @override
   String get email;
   @override

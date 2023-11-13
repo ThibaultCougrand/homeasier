@@ -1,0 +1,23 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:homeasier/src/exceptions/auth_exception.dart';
+
+extension MyFirebaseAuthException on FirebaseAuthException {
+  AuthException toAuthError() {
+    switch (code) {
+      case 'email-already-in-use':
+        return AuthException.emailAlreadyInUse();
+
+      case 'invalid-email':
+        return AuthException.invalidEmail();
+
+      case 'operation-not-allowed':
+        return AuthException.operationNotAllowed();
+
+      case 'weak-password':
+        return AuthException.weakPassword();
+
+      default:
+        return AuthException.unknownError();
+    }
+  }
+}

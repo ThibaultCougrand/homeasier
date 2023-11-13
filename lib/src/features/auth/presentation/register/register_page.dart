@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/register/components/register_form.dart';
+import 'package:homeasier/src/features/auth/presentation/widgets/auth_header.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
@@ -35,13 +36,9 @@ class RegisterPage extends ConsumerWidget {
                           top: 0,
                           left: 0,
                           right: 0,
-                          child: ConstrainedBox(
-                            constraints:
-                                BoxConstraints(maxHeight: headerHeight),
-                            child: Image.asset(
-                              'assets/images/register_header.png',
-                              alignment: Alignment.bottomCenter,
-                            ),
+                          child: AuthHeader(
+                            height: headerHeight,
+                            image: 'assets/images/register_header.png',
                           ),
                         ),
                         AuthScrollbar(
