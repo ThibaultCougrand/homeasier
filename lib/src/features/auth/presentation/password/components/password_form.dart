@@ -20,6 +20,7 @@ class PasswordForm extends StatelessWidget {
           ),
           gapH16,
           AuthButton(
+            onPressed: () {},
             text: 'Envoyer'.hardcoded,
             primaryColor: AppColors.password,
           ),

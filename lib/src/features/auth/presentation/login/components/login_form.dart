@@ -39,6 +39,7 @@ class LoginForm extends ConsumerWidget {
             ),
           ),
           AuthButton(
+            onPressed: () {},
             text: 'Envoyer'.hardcoded,
             primaryColor: AppColors.login,
           ),
@@ -46,6 +47,7 @@ class LoginForm extends ConsumerWidget {
           const Divider(),
           gapH8,
           AuthButton(
+            onPressed: () {},
             text: 'Google'.hardcoded,
             primaryColor: AppColors.login,
             isColorReverse: true,

@@ -59,7 +59,7 @@ class RegisterPage extends ConsumerWidget {
                                       bigText: 'Maintenant'.hardcoded,
                                       color: AppColors.register,
                                     ),
-                                    const RegisterForm(),
+                                    RegisterForm(),
                                   ],
                                 )),
                           ),

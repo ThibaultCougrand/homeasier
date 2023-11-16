@@ -1,10 +1,11 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 part 'auth_exception.freezed.dart';
 
 @freezed
-class AuthException with _$AuthException {
+class AuthException extends AppException with _$AuthException {
   AuthException._();
   factory AuthException.emailAlreadyInUse() = _EmailAlreadyInUse;
   factory AuthException.invalidEmail() = _InvalidEmail;
@@ -12,6 +13,7 @@ class AuthException with _$AuthException {
   factory AuthException.weakPassword() = _WeakPassword;
   factory AuthException.unknownError() = _UnknownError;
 
+  @override
   String get message {
     return when(
       emailAlreadyInUse: () => "emailAlreadyInUse".hardcoded,

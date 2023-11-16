@@ -8,13 +8,14 @@ class RegisterController extends _$RegisterController {
   @override
   FutureOr<void> build() {}
 
-  Future<void> register(
-    String email,
-    String password,
-    String displayName,
-  ) async {
+  Future<void> register({
+    required String email,
+    required String password,
+    required String displayName,
+  }) async {
     final repo = ref.read(authRepositoryProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => repo.register(email, password, displayName));
+    state = await AsyncValue.guard(
+        () => repo.register(email, password, displayName));
   }
 }
