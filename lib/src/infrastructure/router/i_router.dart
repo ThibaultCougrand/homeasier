@@ -20,5 +20,5 @@ abstract class IRouter {
 
 @Riverpod(keepAlive: true)
 IRouter router(RouterRef ref) {
-  return MyGoRouter();
+  return MyGoRouter(ref);
 }

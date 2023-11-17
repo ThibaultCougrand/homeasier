@@ -1,35 +1,40 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:homeasier/src/features/auth/data/auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/login/login_page.dart';
 import 'package:homeasier/src/features/auth/presentation/password/password_page.dart';
 import 'package:homeasier/src/features/auth/presentation/register/register_page.dart';
 import 'package:homeasier/src/features/home/presentation/home_page.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
+import 'package:homeasier/src/infrastructure/router/go_router/go_router_refresh_stream.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/infrastructure/router/not_found_screen.dart';
 
 class MyGoRouter implements IRouter {
+  MyGoRouter(this.ref);
+
+  final Ref ref;
+
   @override
   RouterConfig<Object> getRouter() {
-    //final authRepository = ref.watch(authRepositoryProvider);
+    final authRepository = ref.watch(authRepositoryProvider);
     return GoRouter(
       initialLocation: '/login',
       debugLogDiagnostics: false,
-      /*redirect: (context, state) {
-      final isLoggedIn = authRepository.currentUser != null;
-      final path = state.uri.path;
-      if (isLoggedIn) {
-        if (path == '/signIn') {
-          return '/';
+      redirect: (context, state) {
+        final isLoggedIn = authRepository.getUser() != null;
+        final path = state.uri.path;
+        if (isLoggedIn) {
+          if (path == '/login') {
+            return '/';
+          }
+        } else {
+          return '/login';
         }
-      } else {
-        if (path == '/account' || path == '/orders') {
-          return '/';
-        }
-      }
-      return null;
-    },*/
-      //refreshListenable: GoRouterRefreshStream(authRepository.authStateChanges()),
+        return null;
+      },
+      refreshListenable: GoRouterRefreshStream(authRepository.getAuthState()),
       routes: [
         GoRoute(
             path: '/login',
@@ -69,7 +74,7 @@ class MyGoRouter implements IRouter {
   void pushNamed(BuildContext context, String name) {
     context.pushNamed(name);
   }
-  
+
   @override
   void pop(BuildContext context) {
     context.pop();

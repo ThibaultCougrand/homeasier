@@ -13,8 +13,13 @@ class AuthRepository implements IAuthRepository {
   final Ref ref;
 
   @override
+  AppUser? getUser() {
+    return ref.watch(authProvider).getUser();
+  }
+
+  @override
   Stream<AppUser?> getAuthState() {
-    return ref.read(authProvider).getAuthState();
+    return ref.watch(authProvider).getAuthState();
   }
 
   @override
