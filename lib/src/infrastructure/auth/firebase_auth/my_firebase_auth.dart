@@ -58,6 +58,10 @@ class MyFirebaseAuth implements IAuth {
 
   @override
   void signout() {
-    // TODO: implement signout
+    try {
+      FirebaseAuth.instance.signOut();
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
   }
 }

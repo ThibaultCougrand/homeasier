@@ -47,8 +47,14 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  void signout() {
-    // TODO: implement signout
+  Future<void> signout() async {
+    try {
+      ref.read(authProvider).signout();
+    } on AuthException {
+      rethrow;
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
   }
 }
 

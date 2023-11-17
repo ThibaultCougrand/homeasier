@@ -30,7 +30,9 @@ class MyGoRouter implements IRouter {
             return '/';
           }
         } else {
-          return '/login';
+          if (!path.startsWith('/login')) {
+            return '/login';
+          }
         }
         return null;
       },
