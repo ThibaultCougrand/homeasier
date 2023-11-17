@@ -10,6 +10,15 @@ extension MyFirebaseAuthException on FirebaseAuthException {
       case 'invalid-email':
         return AuthException.invalidEmail();
 
+      case 'user-disabled':
+        return AuthException.userDisabled();
+
+      case 'user-not-found': 
+        return AuthException.userNotFound(); 
+
+      case 'wrong-password':
+        return AuthException.wrongPassword(); 
+
       case 'operation-not-allowed':
         return AuthException.operationNotAllowed();
 

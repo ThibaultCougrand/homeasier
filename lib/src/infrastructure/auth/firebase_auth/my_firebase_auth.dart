@@ -39,7 +39,16 @@ class MyFirebaseAuth implements IAuth {
 
   @override
   void loginWithEmail(String email, String password) {
-    //FirebaseAuth.instance.signInWithCredential();
+    try {
+      FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
+      throw e.toAuthError();
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
   }
 
   @override

@@ -29,9 +29,14 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future login(String email, String password) {
-    // TODO: implement login
-    throw UnimplementedError();
+  Future<void> login(String email, String password) async {
+    try {
+      ref.read(authProvider).loginWithEmail(email, password);
+    } on AuthException {
+      rethrow;
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
   }
 
   @override

@@ -20,6 +20,9 @@ mixin _$AuthException {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -29,6 +32,9 @@ mixin _$AuthException {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -38,6 +44,9 @@ mixin _$AuthException {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -48,6 +57,9 @@ mixin _$AuthException {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -57,6 +69,9 @@ mixin _$AuthException {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -66,6 +81,9 @@ mixin _$AuthException {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,
@@ -127,6 +145,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -139,6 +160,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -151,6 +175,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -167,6 +194,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -179,6 +209,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -191,6 +224,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,
@@ -243,6 +279,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -255,6 +294,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -267,6 +309,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -283,6 +328,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -295,6 +343,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -307,6 +358,9 @@ class _$_InvalidEmail extends _InvalidEmail {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,
@@ -322,6 +376,408 @@ class _$_InvalidEmail extends _InvalidEmail {
 abstract class _InvalidEmail extends AuthException {
   factory _InvalidEmail() = _$_InvalidEmail;
   _InvalidEmail._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_UserDisabledCopyWith<$Res> {
+  factory _$$_UserDisabledCopyWith(
+          _$_UserDisabled value, $Res Function(_$_UserDisabled) then) =
+      __$$_UserDisabledCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_UserDisabledCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserDisabled>
+    implements _$$_UserDisabledCopyWith<$Res> {
+  __$$_UserDisabledCopyWithImpl(
+      _$_UserDisabled _value, $Res Function(_$_UserDisabled) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_UserDisabled extends _UserDisabled {
+  _$_UserDisabled() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_UserDisabled);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() unknownError,
+  }) {
+    return userDisabled();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? unknownError,
+  }) {
+    return userDisabled?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? unknownError,
+    required TResult orElse(),
+  }) {
+    if (userDisabled != null) {
+      return userDisabled();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_UnknownError value) unknownError,
+  }) {
+    return userDisabled(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_UnknownError value)? unknownError,
+  }) {
+    return userDisabled?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_UnknownError value)? unknownError,
+    required TResult orElse(),
+  }) {
+    if (userDisabled != null) {
+      return userDisabled(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _UserDisabled extends AuthException {
+  factory _UserDisabled() = _$_UserDisabled;
+  _UserDisabled._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_UserNotFoundCopyWith<$Res> {
+  factory _$$_UserNotFoundCopyWith(
+          _$_UserNotFound value, $Res Function(_$_UserNotFound) then) =
+      __$$_UserNotFoundCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_UserNotFoundCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserNotFound>
+    implements _$$_UserNotFoundCopyWith<$Res> {
+  __$$_UserNotFoundCopyWithImpl(
+      _$_UserNotFound _value, $Res Function(_$_UserNotFound) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_UserNotFound extends _UserNotFound {
+  _$_UserNotFound() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_UserNotFound);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() unknownError,
+  }) {
+    return userNotFound();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? unknownError,
+  }) {
+    return userNotFound?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? unknownError,
+    required TResult orElse(),
+  }) {
+    if (userNotFound != null) {
+      return userNotFound();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_UnknownError value) unknownError,
+  }) {
+    return userNotFound(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_UnknownError value)? unknownError,
+  }) {
+    return userNotFound?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_UnknownError value)? unknownError,
+    required TResult orElse(),
+  }) {
+    if (userNotFound != null) {
+      return userNotFound(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _UserNotFound extends AuthException {
+  factory _UserNotFound() = _$_UserNotFound;
+  _UserNotFound._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_WrongPasswordCopyWith<$Res> {
+  factory _$$_WrongPasswordCopyWith(
+          _$_WrongPassword value, $Res Function(_$_WrongPassword) then) =
+      __$$_WrongPasswordCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_WrongPasswordCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_WrongPassword>
+    implements _$$_WrongPasswordCopyWith<$Res> {
+  __$$_WrongPasswordCopyWithImpl(
+      _$_WrongPassword _value, $Res Function(_$_WrongPassword) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_WrongPassword extends _WrongPassword {
+  _$_WrongPassword() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_WrongPassword);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() unknownError,
+  }) {
+    return wrongPassword();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? unknownError,
+  }) {
+    return wrongPassword?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? unknownError,
+    required TResult orElse(),
+  }) {
+    if (wrongPassword != null) {
+      return wrongPassword();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_UnknownError value) unknownError,
+  }) {
+    return wrongPassword(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_UnknownError value)? unknownError,
+  }) {
+    return wrongPassword?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_UnknownError value)? unknownError,
+    required TResult orElse(),
+  }) {
+    if (wrongPassword != null) {
+      return wrongPassword(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _WrongPassword extends AuthException {
+  factory _WrongPassword() = _$_WrongPassword;
+  _WrongPassword._() : super._();
 }
 
 /// @nodoc
@@ -359,6 +815,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -371,6 +830,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -383,6 +845,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -399,6 +864,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -411,6 +879,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -423,6 +894,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,
@@ -475,6 +949,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -487,6 +964,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -499,6 +979,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -515,6 +998,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -527,6 +1013,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -539,6 +1028,9 @@ class _$_WeakPassword extends _WeakPassword {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,
@@ -591,6 +1083,9 @@ class _$_UnknownError extends _UnknownError {
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
     required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
     required TResult Function() unknownError,
@@ -603,6 +1098,9 @@ class _$_UnknownError extends _UnknownError {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
     TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
     TResult? Function()? unknownError,
@@ -615,6 +1113,9 @@ class _$_UnknownError extends _UnknownError {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
     TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
     TResult Function()? unknownError,
@@ -631,6 +1132,9 @@ class _$_UnknownError extends _UnknownError {
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
     required TResult Function(_UnknownError value) unknownError,
@@ -643,6 +1147,9 @@ class _$_UnknownError extends _UnknownError {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
     TResult? Function(_UnknownError value)? unknownError,
@@ -655,6 +1162,9 @@ class _$_UnknownError extends _UnknownError {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
     TResult Function(_UnknownError value)? unknownError,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/auth/data/auth_repository.dart';
 import 'package:homeasier/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_button.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
@@ -28,8 +27,7 @@ class HomePage extends ConsumerWidget {
             HomeButton(
               title: 'Listes de courses'.hardcoded,
               onPressed: () =>
-                  //router.pushNamed(context, AppRoute.shopping.name),
-                  print(ref.read(authRepositoryProvider).getUser()),
+                  router.pushNamed(context, AppRoute.shopping.name),
               color: AppColors.shopping,
             ),
             HomeButton(
