@@ -1,16 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:homeasier/src/common_widgets/alert_dialogs.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/widgets/alert_dialogs.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 extension AsyncValueUI on AsyncValue {
-  void showAlertDialogOnError(BuildContext context) {
-    if (!isLoading && hasError) {
-      showExceptionAlertDialog(
-        context: context,
-        title: 'Erreur'.hardcoded,
-        exception: error,
-      );
+  void showAlertDialogOnError(BuildContext context, Color color) {
+    if (!isLoading && hasError && error != null) {
+      if (error is AppException) {
+        final appError = error as AppException;
+        showExceptionAlertDialog(
+          context: context,
+          title: 'Erreur'.hardcoded,
+          exception: appError.message,
+          color: color,
+        );
+      } else {
+        showExceptionAlertDialog(
+          context: context,
+          title: 'Erreur'.hardcoded,
+          exception: error,
+          color: color,
+        );
+      }
     }
   }
 }

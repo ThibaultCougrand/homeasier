@@ -16,11 +16,11 @@ class AuthException extends AppException with _$AuthException {
   @override
   String get message {
     return when(
-      emailAlreadyInUse: () => "emailAlreadyInUse".hardcoded,
-      invalidEmail: () => "invalidEmail".hardcoded,
-      operationNotAllowed: () => "operationNotAllowed".hardcoded,
-      weakPassword: () => "weakPassword".hardcoded,
-      unknownError: () => "unknownError".hardcoded,
+      emailAlreadyInUse: () => "Cet email est déjà utilisé par un autre compte. Veuillez essayer de vous connecter ou utiliser un autre email pour vous inscrire.".hardcoded,
+      invalidEmail: () => "L'adresse email saisie n'est pas valide. Veuillez vérifier votre email et essayer à nouveau.".hardcoded,
+      operationNotAllowed: () => "Cette opération n'est pas autorisée. Si vous pensez qu'il s'agit d'une erreur, veuillez contacter le support.".hardcoded,
+      weakPassword: () => "Le mot de passe saisi est trop faible. Veuillez choisir un mot de passe plus fort, incluant une combinaison de lettres, chiffres et caractères spéciaux.".hardcoded,
+      unknownError: () => "Une erreur inconnue est survenue. Veuillez réessayer plus tard ou contacter le support si le problème persiste.".hardcoded,
     );
   }
 }

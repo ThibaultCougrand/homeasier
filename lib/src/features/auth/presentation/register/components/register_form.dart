@@ -29,37 +29,11 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
 
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
-      final controller = ref.read(registerControllerProvider.notifier);
-      await controller.register(
-        email: email,
-        password: password,
-        displayName: username,
-      );
-      // if (success) {
-      //   widget.onSignedIn?.call();
-      // }
+      await ref
+          .read(registerControllerProvider.notifier)
+          .register(email: email, password: password, displayName: username);
     }
   }
-
-  // void _pseudoEditingComplete() {
-  //   if (canSubmitEmail(email)) {
-  //     _node.nextFocus();
-  //   }
-  // }
-
-  // void _emailEditingComplete() {
-  //   if (canSubmitEmail(email)) {
-  //     _node.nextFocus();
-  //   }
-  // }
-
-  // void _passwordEditingComplete() {
-  //   if (!canSubmitEmail(email)) {
-  //     _node.previousFocus();
-  //     return;
-  //   }
-  //   _submit();
-  // }
 
   @override
   void dispose() {
@@ -86,7 +60,9 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
               placeholder: 'Pseudo'.hardcoded,
               primaryColor: AppColors.register,
               validator: (value) => UsernameValidator().validate(value),
-              inputFormatters: [ValidatorInputFormatter(validator: SpaceEscapeValidator())],
+              inputFormatters: [
+                ValidatorInputFormatter(validator: SpaceEscapeValidator())
+              ],
               isLoading: state.isLoading,
             ),
             gapH16,
@@ -106,7 +82,9 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
               placeholder: 'Adresse Email'.hardcoded,
               primaryColor: AppColors.register,
               validator: (value) => EmailValidator().validate(value),
-              inputFormatters: [ValidatorInputFormatter(validator: SpaceEscapeValidator())],
+              inputFormatters: [
+                ValidatorInputFormatter(validator: SpaceEscapeValidator())
+              ],
               isLoading: state.isLoading,
             ),
             gapH16,

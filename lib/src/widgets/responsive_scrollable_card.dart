@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:homeasier/src/common_widgets/responsive_center.dart';
+import 'package:homeasier/src/widgets/responsive_center.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/constants/breakpoints.dart';
 
