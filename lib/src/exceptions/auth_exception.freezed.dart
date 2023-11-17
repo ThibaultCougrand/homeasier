@@ -114,11 +114,6 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   _$_EmailAlreadyInUse() : super._();
 
   @override
-  String toString() {
-    return 'AuthException.emailAlreadyInUse()';
-  }
-
-  @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType && other is _$_EmailAlreadyInUse);
@@ -233,11 +228,6 @@ class __$$_InvalidEmailCopyWithImpl<$Res>
 
 class _$_InvalidEmail extends _InvalidEmail {
   _$_InvalidEmail() : super._();
-
-  @override
-  String toString() {
-    return 'AuthException.invalidEmail()';
-  }
 
   @override
   bool operator ==(dynamic other) {
@@ -356,11 +346,6 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   _$_OperationNotAllowed() : super._();
 
   @override
-  String toString() {
-    return 'AuthException.operationNotAllowed()';
-  }
-
-  @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType && other is _$_OperationNotAllowed);
@@ -477,11 +462,6 @@ class _$_WeakPassword extends _WeakPassword {
   _$_WeakPassword() : super._();
 
   @override
-  String toString() {
-    return 'AuthException.weakPassword()';
-  }
-
-  @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType && other is _$_WeakPassword);
@@ -596,11 +576,6 @@ class __$$_UnknownErrorCopyWithImpl<$Res>
 
 class _$_UnknownError extends _UnknownError {
   _$_UnknownError() : super._();
-
-  @override
-  String toString() {
-    return 'AuthException.unknownError()';
-  }
 
   @override
   bool operator ==(dynamic other) {

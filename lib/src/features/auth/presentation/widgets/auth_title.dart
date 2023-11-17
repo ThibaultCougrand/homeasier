@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class AuthTitle extends StatelessWidget {
   const AuthTitle({
@@ -18,14 +17,8 @@ class AuthTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          text,
-          style: GoogleFonts.nunito(fontSize: AppSizes.p24),
-        ),
-        Text(
-          bigText,
-          style: GoogleFonts.nunito(color: color, fontSize: AppSizes.p32),
-        ),
+        Heading1(text, center: true),
+        BigHeading(bigText, center: true, color: color),
       ],
     );
   }

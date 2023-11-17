@@ -8,6 +8,7 @@ import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/auth_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class RegisterForm extends ConsumerStatefulWidget {
   const RegisterForm({super.key});
@@ -68,12 +69,11 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
             gapH16,
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 30),
-              child: Text(
+              child: BodyText(
                 "Votre pseudo sera visible par les autres utilisateurs",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.register,
-                ),
+                center: true,
+                color: AppColors.register,
+                size: 14,
               ),
             ),
             gapH16,

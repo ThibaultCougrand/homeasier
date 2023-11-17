@@ -5,6 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/services/market_service.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class ShoppingHomePage extends ConsumerStatefulWidget {
   const ShoppingHomePage({super.key});
@@ -24,7 +25,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            title: Text('Listes de courses'.hardcoded),
+            title: BodyText('Listes de courses'.hardcoded),
             centerTitle: true,
             pinned: true,
             expandedHeight: 250,
@@ -50,7 +51,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   ),
                   onPressed: () {},
                   icon: const Icon(Icons.add),
-                  label: Text('Magasin'.hardcoded),
+                  label: BodyText('Magasin'.hardcoded),
                 ),
               ),
               gapH20,
@@ -88,7 +89,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                       color: AppColors.shopping,
                       margin: const EdgeInsets.all(AppSizes.p16),
                       padding: const EdgeInsets.all(AppSizes.p16),
-                      child: Center(child: Text(markets[index].name)),
+                      child: Center(child: BodyText(markets[index].name)),
                     ),
                   );
                 },

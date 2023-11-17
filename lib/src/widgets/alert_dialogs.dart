@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 const kDialogDefaultKey = Key('dialog-default-key');
 
@@ -17,8 +18,8 @@ Future<bool?> showAlertDialog({
     barrierDismissible: cancelActionText != null,
     builder: (context) => AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-      title: Text(title),
-      content: content != null ? Text(content) : null,
+      title: Heading1(title, center: true),
+      content: content != null ? BodyText(content) : null,
       actions: [
         AuthButton(
             onPressed: () => Navigator.of(context).pop(),

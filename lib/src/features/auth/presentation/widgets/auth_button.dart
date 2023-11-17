@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class AuthButton extends StatelessWidget {
   const AuthButton({
@@ -46,13 +47,11 @@ class AuthButton extends StatelessWidget {
                     )
                   : const Icon(null),
               !isLoading
-                  ? Text(
+                  ? BodyText(
                       text,
-                      style: GoogleFonts.nunito(
-                        color: isColorReverse ? primaryColor : Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      color: isColorReverse ? primaryColor : Colors.white,
+                      size: 20,
+                      isBold: true,
                     )
                   : CircularProgressIndicator(
                       color: isColorReverse ? primaryColor : Colors.white,

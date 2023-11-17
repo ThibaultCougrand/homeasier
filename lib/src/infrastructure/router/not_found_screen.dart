@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/localization/app_localization_context.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});
@@ -9,7 +10,7 @@ class NotFoundScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Center(
-        child: Text(context.loc.title404),
+        child: BodyText(context.loc.title404),
       ),
     );
   }

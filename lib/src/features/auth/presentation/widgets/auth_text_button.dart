@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:homeasier/src/widgets/custom_text.dart';
 
 class AuthTextButton extends StatelessWidget {
-  const AuthTextButton({
-    super.key,
-    this.onPressed,
-    this.color,
-    required this.text
-  });
+  const AuthTextButton(
+      {super.key, this.onPressed, this.color, required this.text});
 
   final void Function()? onPressed;
   final Color? color;
@@ -17,11 +14,7 @@ class AuthTextButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(foregroundColor: color),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(color: color, fontSize: 16),
-      ),
+      child: BodyText(text, center: true, color: color),
     );
   }
 }

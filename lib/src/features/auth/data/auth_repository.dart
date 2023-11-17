@@ -30,7 +30,8 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future<void> register(String email, String password, String displayName) async {
+  Future<void> register(
+      String email, String password, String displayName) async {
     try {
       ref.read(authProvider).registerWithEmail(email, password, displayName);
     } on AuthException {
