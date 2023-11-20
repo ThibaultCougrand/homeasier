@@ -7,10 +7,11 @@ part 'i_auth.g.dart';
 abstract class IAuth {
   AppUser? getUser();
   Stream<AppUser?> getAuthState();
-  void loginWithEmail(String email, String password);
-  void registerWithEmail(String email, String password, String displayName);
-  void loginWithGoogle();
-  void signout();
+  Future<void> loginWithEmail(String email, String password);
+  Future<void> registerWithEmail(String email, String password, String displayName);
+  Future<void> loginWithGoogle();
+
+  Future<void> signout();
 }
 
 @Riverpod(keepAlive: true)

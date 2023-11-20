@@ -20,7 +20,7 @@ mixin _$AppUser {
       throw _privateConstructorUsedError; // TODO : temporairement null
   String? get hashID => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
-  String get displayName => throw _privateConstructorUsedError;
+  String get username => throw _privateConstructorUsedError;
   String? get photoURL => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -36,7 +36,7 @@ abstract class $AppUserCopyWith<$Res> {
       {String uid,
       String? hashID,
       String email,
-      String displayName,
+      String username,
       String? photoURL});
 }
 
@@ -56,7 +56,7 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
     Object? uid = null,
     Object? hashID = freezed,
     Object? email = null,
-    Object? displayName = null,
+    Object? username = null,
     Object? photoURL = freezed,
   }) {
     return _then(_value.copyWith(
@@ -72,9 +72,9 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      displayName: null == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
+      username: null == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
               as String,
       photoURL: freezed == photoURL
           ? _value.photoURL
@@ -95,7 +95,7 @@ abstract class _$$_AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
       {String uid,
       String? hashID,
       String email,
-      String displayName,
+      String username,
       String? photoURL});
 }
 
@@ -112,7 +112,7 @@ class __$$_AppUserCopyWithImpl<$Res>
     Object? uid = null,
     Object? hashID = freezed,
     Object? email = null,
-    Object? displayName = null,
+    Object? username = null,
     Object? photoURL = freezed,
   }) {
     return _then(_$_AppUser(
@@ -128,9 +128,9 @@ class __$$_AppUserCopyWithImpl<$Res>
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      displayName: null == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
+      username: null == username
+          ? _value.username
+          : username // ignore: cast_nullable_to_non_nullable
               as String,
       photoURL: freezed == photoURL
           ? _value.photoURL
@@ -147,7 +147,7 @@ class _$_AppUser implements _AppUser {
       {required this.uid,
       required this.hashID,
       required this.email,
-      required this.displayName,
+      required this.username,
       required this.photoURL});
 
   @override
@@ -158,13 +158,13 @@ class _$_AppUser implements _AppUser {
   @override
   final String email;
   @override
-  final String displayName;
+  final String username;
   @override
   final String? photoURL;
 
   @override
   String toString() {
-    return 'AppUser(uid: $uid, hashID: $hashID, email: $email, displayName: $displayName, photoURL: $photoURL)';
+    return 'AppUser(uid: $uid, hashID: $hashID, email: $email, username: $username, photoURL: $photoURL)';
   }
 
   @override
@@ -175,15 +175,15 @@ class _$_AppUser implements _AppUser {
             (identical(other.uid, uid) || other.uid == uid) &&
             (identical(other.hashID, hashID) || other.hashID == hashID) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.displayName, displayName) ||
-                other.displayName == displayName) &&
+            (identical(other.username, username) ||
+                other.username == username) &&
             (identical(other.photoURL, photoURL) ||
                 other.photoURL == photoURL));
   }
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, uid, hashID, email, displayName, photoURL);
+      Object.hash(runtimeType, uid, hashID, email, username, photoURL);
 
   @JsonKey(ignore: true)
   @override
@@ -197,7 +197,7 @@ abstract class _AppUser implements AppUser {
       {required final String uid,
       required final String? hashID,
       required final String email,
-      required final String displayName,
+      required final String username,
       required final String? photoURL}) = _$_AppUser;
 
   @override
@@ -207,7 +207,7 @@ abstract class _AppUser implements AppUser {
   @override
   String get email;
   @override
-  String get displayName;
+  String get username;
   @override
   String? get photoURL;
   @override

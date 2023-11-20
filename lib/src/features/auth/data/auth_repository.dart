@@ -57,6 +57,12 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
+  Future<void> googleUpdateUsername(String username) {
+    // TODO: implement googleUpdateUsername
+    throw UnimplementedError();
+  }
+
+  @override
   Future<void> signout() async {
     try {
       ref.read(authProvider).signout();

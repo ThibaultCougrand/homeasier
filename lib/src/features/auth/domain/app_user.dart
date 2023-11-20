@@ -10,7 +10,7 @@ class AppUser with _$AppUser {
     // TODO : temporairement null
     required String? hashID,
     required String email,
-    required String displayName,
+    required String username,
     required String? photoURL,
   }) = _AppUser;
 }

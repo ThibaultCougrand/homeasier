@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth_exception.dart';
-import 'package:homeasier/src/infrastructure/auth/google_sign_in/google_credential.dart';
 import 'package:homeasier/src/infrastructure/auth/google_sign_in/my_google_sign_in.dart';
 import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
@@ -15,7 +14,7 @@ class MyFirebaseAuth implements IAuth {
         uid: user.uid,
         hashID: null,
         email: user.email ?? '',
-        displayName: user.displayName ?? '',
+        username: user.displayName ?? '',
         photoURL: user.photoURL,
       );
     }
@@ -31,7 +30,7 @@ class MyFirebaseAuth implements IAuth {
           uid: user.uid,
           hashID: null,
           email: user.email ?? '',
-          displayName: user.displayName ?? '',
+          username: user.displayName ?? '',
           photoURL: user.photoURL,
         );
       }
@@ -40,9 +39,9 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  void loginWithEmail(String email, String password) {
+  Future<void> loginWithEmail(String email, String password) async {
     try {
-      FirebaseAuth.instance.signInWithEmailAndPassword(
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -54,9 +53,9 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  void registerWithEmail(String email, String password, String displayName) {
+  Future<void> registerWithEmail(String email, String password, String displayName) async {
     try {
-      FirebaseAuth.instance.createUserWithEmailAndPassword(
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -68,7 +67,7 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  void loginWithGoogle() async {
+  Future<void> loginWithGoogle() async {
     try {
       /// Récupère le résultat de l'auth Google
       final googleCredential = await MyGoogleSignIn().signInWithGoogle();
@@ -89,9 +88,9 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  void signout() {
+  Future<void> signout() async {
     try {
-      FirebaseAuth.instance.signOut();
+      await FirebaseAuth.instance.signOut();
     } catch (e) {
       throw AuthException.unknownError();
     }
