@@ -13,17 +13,23 @@ extension MyFirebaseAuthException on FirebaseAuthException {
       case 'user-disabled':
         return AuthException.userDisabled();
 
-      case 'user-not-found': 
-        return AuthException.userNotFound(); 
+      case 'user-not-found':
+        return AuthException.userNotFound();
 
       case 'wrong-password':
-        return AuthException.wrongPassword(); 
+        return AuthException.wrongPassword();
 
       case 'operation-not-allowed':
         return AuthException.operationNotAllowed();
 
       case 'weak-password':
         return AuthException.weakPassword();
+
+      case 'account-exists-with-different-credential':
+        return AuthException.unknownError();
+
+      case 'invalid-credential':
+        return AuthException.unknownError();
 
       default:
         return AuthException.unknownError();

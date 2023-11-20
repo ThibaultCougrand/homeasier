@@ -23,12 +23,6 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future googleLogin() {
-    // TODO: implement googleLogin
-    throw UnimplementedError();
-  }
-
-  @override
   Future<void> login(String email, String password) async {
     try {
       ref.read(authProvider).loginWithEmail(email, password);
@@ -44,6 +38,17 @@ class AuthRepository implements IAuthRepository {
       String email, String password, String displayName) async {
     try {
       ref.read(authProvider).registerWithEmail(email, password, displayName);
+    } on AuthException {
+      rethrow;
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> googleLogin() async {
+    try {
+      ref.read(authProvider).loginWithGoogle();
     } on AuthException {
       rethrow;
     } catch (e) {

@@ -16,4 +16,10 @@ class LoginController extends _$LoginController {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() => repo.login(email, password));
   }
+
+  Future<void> googleLogin() async {
+    final repo = ref.read(authRepositoryProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() => repo.googleLogin());
+  }
 }

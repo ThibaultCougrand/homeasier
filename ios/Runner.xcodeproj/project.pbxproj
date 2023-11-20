@@ -201,6 +201,7 @@
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				CAE779BDDD27B457C21E5AFA /* [CP] Embed Pods Frameworks */,
+				FBEE715B2B0BA98B00706847 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -302,7 +303,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n";
 		};
 		B5C22E9332A3F68FE637F810 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -364,6 +365,23 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		FBEE715B2B0BA98B00706847 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Chemin vers GoogleService-Info.plist\nKEY_FILE=\"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_FOLDER_PATH}/GoogleService-Info.plist\"\n# Chemin vers Info.plist\nINFO_PLIST=\"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_FOLDER_PATH}/Info.plist\"\n\n# Exemple de commande pour copier des valeurs\n/usr/libexec/PlistBuddy -c \"Set :GIDClientID $(/usr/libexec/PlistBuddy -c \"Print :CLIENT_ID\" \"$KEY_FILE\")\" \"$INFO_PLIST\"\n\n# Obtenir la valeur de REVERSED_CLIENT_ID de votre fichier de clés ou d'une variable d'environnement\nREVERSED_CLIENT_ID=$(/usr/libexec/PlistBuddy -c \"Print :REVERSED_CLIENT_ID\" \"$KEY_FILE\")\n\n# Modifier le fichier Info.plist pour mettre à jour CFBundleURLSchemes\n/usr/libexec/PlistBuddy -c \"Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 $REVERSED_CLIENT_ID\" \"$INFO_PLIST\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

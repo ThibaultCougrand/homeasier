@@ -27,6 +27,7 @@ dependencies:
   firebase_auth: ^4.12.1
   cloud_firestore: ^4.12.2
   fluttericon: ^2.0.0
+  google_sign_in: ^6.1.6
 
 dev_dependencies:
   flutter_test:

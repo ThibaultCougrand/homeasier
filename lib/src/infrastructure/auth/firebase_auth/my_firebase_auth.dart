@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth_exception.dart';
+import 'package:homeasier/src/infrastructure/auth/google_sign_in/google_credential.dart';
+import 'package:homeasier/src/infrastructure/auth/google_sign_in/my_google_sign_in.dart';
 import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
 class MyFirebaseAuth implements IAuth {
@@ -58,6 +60,27 @@ class MyFirebaseAuth implements IAuth {
         email: email,
         password: password,
       );
+    } on FirebaseAuthException catch (e) {
+      throw e.toAuthError();
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
+  }
+
+  @override
+  void loginWithGoogle() async {
+    try {
+      /// Récupère le résultat de l'auth Google
+      final googleCredential = await MyGoogleSignIn().signInWithGoogle();
+
+      /// Génère les bons credential pour Firebase
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleCredential.accessToken,
+        idToken: googleCredential.idToken,
+      );
+
+      /// Connexion de l'utilisateur à Firebase
+      await FirebaseAuth.instance.signInWithCredential(credential);
     } on FirebaseAuthException catch (e) {
       throw e.toAuthError();
     } catch (e) {

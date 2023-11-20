@@ -9,6 +9,7 @@ abstract class IAuth {
   Stream<AppUser?> getAuthState();
   void loginWithEmail(String email, String password);
   void registerWithEmail(String email, String password, String displayName);
+  void loginWithGoogle();
   void signout();
 }
 
