@@ -70,6 +70,15 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
+  Future<void> resetPassword(String email) async {
+    try {
+      await ref.read(authProvider).resetPassword(email);
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
+  }
+
+  @override
   Future<void> signout() async {
     try {
       ref.read(authProvider).signout();

@@ -20,9 +20,9 @@ class RegisterPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(
-        registerControllerProvider,
-        (_, state) =>
-            state.showAlertDialogOnError(context, AppColors.register));
+      registerControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.register),
+    );
     final router = ref.read(routerProvider);
 
     return Scaffold(

@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/password/components/password_form.dart';
+import 'package:homeasier/src/features/auth/presentation/password/controllers/password_controller.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_header.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/utils/async_value_ui.dart';
 
 class PasswordPage extends ConsumerWidget {
   PasswordPage({super.key});
@@ -17,6 +19,10 @@ class PasswordPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(
+      passwordControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.password),
+    );
     final router = ref.read(routerProvider);
 
     return Scaffold(

@@ -13,6 +13,7 @@ abstract class IAuth {
       String email, String password, String displayName);
   Future<bool> loginWithGoogle();
   Future<bool> updateUsername(String username);
+  Future<void> resetPassword(String email);
   Future<void> signout();
 }
 

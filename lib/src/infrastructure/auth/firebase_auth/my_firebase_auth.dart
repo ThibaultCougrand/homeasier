@@ -127,6 +127,17 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
+  Future<void> resetPassword(String email) async {
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      throw e.toAuthError();
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
+  }
+
+  @override
   Future<void> signout() async {
     try {
       await FirebaseAuth.instance.signOut();

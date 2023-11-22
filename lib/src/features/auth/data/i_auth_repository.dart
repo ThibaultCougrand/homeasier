@@ -12,6 +12,7 @@ abstract class IAuthRepository {
   Future<void> register(String email, String password, String displayName);
   Future<bool> googleLogin();
   Future<bool> googleUpdateUsername(String username);
+  Future<void> resetPassword(String email);
   Future<void> signout();
 }
 
