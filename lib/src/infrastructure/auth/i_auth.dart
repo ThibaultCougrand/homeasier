@@ -7,10 +7,12 @@ part 'i_auth.g.dart';
 abstract class IAuth {
   AppUser? getUser();
   Stream<AppUser?> getAuthState();
+  Stream<AppUser?> getUserState();
   Future<void> loginWithEmail(String email, String password);
-  Future<void> registerWithEmail(String email, String password, String displayName);
-  Future<void> loginWithGoogle();
-
+  Future<void> registerWithEmail(
+      String email, String password, String displayName);
+  Future<bool> loginWithGoogle();
+  Future<bool> updateUsername(String username);
   Future<void> signout();
 }
 

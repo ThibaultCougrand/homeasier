@@ -7,12 +7,12 @@ part of 'register_controller.dart';
 // **************************************************************************
 
 String _$registerControllerHash() =>
-    r'007c05de00bc6210f13a0bf09f4fe7b399502049';
+    r'316573e22251dfc0140a4df0bc3bf717f7d7e49a';
 
 /// See also [RegisterController].
 @ProviderFor(RegisterController)
 final registerControllerProvider =
-    AutoDisposeAsyncNotifierProvider<RegisterController, void>.internal(
+    AutoDisposeAsyncNotifierProvider<RegisterController, bool>.internal(
   RegisterController.new,
   name: r'registerControllerProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -22,6 +22,6 @@ final registerControllerProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$RegisterController = AutoDisposeAsyncNotifier<void>;
+typedef _$RegisterController = AutoDisposeAsyncNotifier<bool>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

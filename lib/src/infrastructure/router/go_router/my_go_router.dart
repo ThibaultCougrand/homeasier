@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:homeasier/src/features/auth/data/auth_repository.dart';
+import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/login/login_page.dart';
 import 'package:homeasier/src/features/auth/presentation/password/password_page.dart';
+import 'package:homeasier/src/features/auth/presentation/register/google_username_page.dart';
 import 'package:homeasier/src/features/auth/presentation/register/register_page.dart';
 import 'package:homeasier/src/features/home/presentation/home_page.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
@@ -39,21 +40,27 @@ class MyGoRouter implements IRouter {
       refreshListenable: GoRouterRefreshStream(authRepository.getAuthState()),
       routes: [
         GoRoute(
-            path: '/login',
-            name: AppRoute.login.name,
-            builder: (context, state) => LoginPage(),
-            routes: [
-              GoRoute(
-                path: 'register',
-                name: AppRoute.register.name,
-                builder: (context, state) => RegisterPage(),
-              ),
-              GoRoute(
-                path: 'password',
-                name: AppRoute.password.name,
-                builder: (context, state) => PasswordPage(),
-              ),
-            ]),
+          path: '/login',
+          name: AppRoute.login.name,
+          builder: (context, state) => LoginPage(),
+          routes: [
+            GoRoute(
+              path: 'register',
+              name: AppRoute.register.name,
+              builder: (context, state) => RegisterPage(),
+            ),
+            GoRoute(
+              path: 'password',
+              name: AppRoute.password.name,
+              builder: (context, state) => PasswordPage(),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: '/google-username',
+          name: AppRoute.googleUsername.name,
+          builder: (context, state) => GoogleUsernamePage(),
+        ),
         GoRoute(
           path: '/',
           name: AppRoute.home.name,
@@ -64,12 +71,17 @@ class MyGoRouter implements IRouter {
               name: AppRoute.shopping.name,
               builder: (context, state) => const ShoppingHomePage(),
               routes: const [],
-            )
+            ),
           ],
         ),
       ],
       errorBuilder: (context, state) => const NotFoundScreen(),
     );
+  }
+
+  @override
+  void goNamed(BuildContext context, String name) {
+    context.goNamed(name);
   }
 
   @override

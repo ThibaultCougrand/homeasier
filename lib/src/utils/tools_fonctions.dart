@@ -7,3 +7,9 @@ void unfocusKeyboard(BuildContext context) {
     FocusManager.instance.primaryFocus!.unfocus();
   }
 }
+
+/// Méthode pour lancer une action après le chargement d'un widget pour éviter
+/// des erreurs d'execution de code lors du chargement des widgets
+void actionAfterBuild(void Function(Duration) action) {
+  WidgetsBinding.instance.addPostFrameCallback(action);
+}

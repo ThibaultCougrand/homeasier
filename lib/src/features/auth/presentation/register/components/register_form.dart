@@ -32,7 +32,7 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
     if (_formKey.currentState!.validate()) {
       await ref
           .read(registerControllerProvider.notifier)
-          .register(email: email, password: password, displayName: username);
+          .register(email: email, password: password, username: username);
     }
   }
 

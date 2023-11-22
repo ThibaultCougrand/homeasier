@@ -3,9 +3,6 @@ import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'auth_repository.g.dart';
 
 class AuthRepository implements IAuthRepository {
   AuthRepository(this.ref);
@@ -20,6 +17,11 @@ class AuthRepository implements IAuthRepository {
   @override
   Stream<AppUser?> getAuthState() {
     return ref.watch(authProvider).getAuthState();
+  }
+
+  @override
+  Stream<AppUser?> getUserState() {
+    return ref.watch(authProvider).getUserState();
   }
 
   @override
@@ -46,9 +48,9 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future<void> googleLogin() async {
+  Future<bool> googleLogin() async {
     try {
-      ref.read(authProvider).loginWithGoogle();
+      return await ref.read(authProvider).loginWithGoogle();
     } on AuthException {
       rethrow;
     } catch (e) {
@@ -57,9 +59,14 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
-  Future<void> googleUpdateUsername(String username) {
-    // TODO: implement googleUpdateUsername
-    throw UnimplementedError();
+  Future<bool> googleUpdateUsername(String username) async {
+    try {
+      return ref.read(authProvider).updateUsername(username);
+    } on AuthException {
+      rethrow;
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
   }
 
   @override
@@ -72,9 +79,4 @@ class AuthRepository implements IAuthRepository {
       throw AuthException.unknownError();
     }
   }
-}
-
-@Riverpod(keepAlive: true)
-AuthRepository authRepository(Ref ref) {
-  return AuthRepository(ref);
 }

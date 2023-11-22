@@ -19,11 +19,12 @@ class LoginPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(
-        loginControllerProvider,
-        (_, state) =>
-            state.showAlertDialogOnError(context, AppColors.register));
     final router = ref.read(routerProvider);
+
+    ref.listen(
+      loginControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.register),
+    );
 
     return Scaffold(
       body: SafeArea(

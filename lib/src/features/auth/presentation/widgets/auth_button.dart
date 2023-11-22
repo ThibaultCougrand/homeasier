@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:homeasier/src/widgets/custom_text.dart';
 
 class AuthButton extends StatelessWidget {

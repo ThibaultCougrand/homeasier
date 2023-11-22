@@ -39,6 +39,23 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
+  Stream<AppUser?> getUserState() {
+    return FirebaseAuth.instance.userChanges().map((user) {
+      if (user != null) {
+        // TODO : à retravailler plus tard
+        return AppUser(
+          uid: user.uid,
+          hashID: null,
+          email: user.email ?? '',
+          username: user.displayName ?? '',
+          photoURL: user.photoURL,
+        );
+      }
+      return null;
+    });
+  }
+
+  @override
   Future<void> loginWithEmail(String email, String password) async {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
@@ -53,7 +70,8 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  Future<void> registerWithEmail(String email, String password, String displayName) async {
+  Future<void> registerWithEmail(
+      String email, String password, String displayName) async {
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
@@ -67,7 +85,7 @@ class MyFirebaseAuth implements IAuth {
   }
 
   @override
-  Future<void> loginWithGoogle() async {
+  Future<bool> loginWithGoogle() async {
     try {
       /// Récupère le résultat de l'auth Google
       final googleCredential = await MyGoogleSignIn().signInWithGoogle();
@@ -79,9 +97,30 @@ class MyFirebaseAuth implements IAuth {
       );
 
       /// Connexion de l'utilisateur à Firebase
-      await FirebaseAuth.instance.signInWithCredential(credential);
+      final userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+
+      if (userCredential.additionalUserInfo != null &&
+          userCredential.additionalUserInfo!.isNewUser) {
+        return true;
+      }
+      return false;
     } on FirebaseAuthException catch (e) {
       throw e.toAuthError();
+    } catch (e) {
+      throw AuthException.unknownError();
+    }
+  }
+
+  @override
+  Future<bool> updateUsername(String username) async {
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        user.updateDisplayName(username);
+        return true;
+      }
+      return false;
     } catch (e) {
       throw AuthException.unknownError();
     }

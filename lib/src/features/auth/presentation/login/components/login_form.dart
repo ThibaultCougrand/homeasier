@@ -94,12 +94,14 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             const Divider(),
             gapH8,
             AuthButton(
-              onPressed: () =>
-                  ref.read(loginControllerProvider.notifier).googleLogin(),
+              onPressed: () => !state.isLoading
+                  ? ref.read(loginControllerProvider.notifier).googleLogin()
+                  : null,
               text: 'Google'.hardcoded,
               primaryColor: AppColors.login,
               isColorReverse: true,
               icon: FontAwesome5.google,
+              isLoading: state.isLoading,
             ),
             gapH16
           ],

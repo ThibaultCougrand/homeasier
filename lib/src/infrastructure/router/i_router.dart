@@ -8,12 +8,14 @@ enum AppRoute {
   login,
   register,
   password,
+  googleUsername,
   home,
   shopping,
 }
 
 abstract class IRouter {
   RouterConfig<Object> getRouter();
+  void goNamed(BuildContext context, String name);
   void pushNamed(BuildContext context, String name);
   void pop(BuildContext context);
 }
