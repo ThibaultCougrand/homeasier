@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
 import 'package:homeasier/src/widgets/custom_text.dart';
 
-class CustomModal extends StatelessWidget {
-  const CustomModal({
+class AppDialog extends StatelessWidget {
+  const AppDialog({
     Key? key,
     this.title,
     this.centeredTitle = true,

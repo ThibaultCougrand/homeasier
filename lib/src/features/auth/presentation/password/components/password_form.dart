@@ -9,7 +9,7 @@ import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/auth_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
 import 'package:homeasier/src/widgets/alert_dialogs.dart';
-import 'package:homeasier/src/widgets/app_modal.dart';
+import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/custom_text.dart';
 
 class PasswordForm extends ConsumerStatefulWidget {
@@ -33,7 +33,7 @@ class _PasswordFormState extends ConsumerState<PasswordForm> {
       if (context.mounted && !ref.read(passwordControllerProvider).hasError) {
         showDialog(
           context: context,
-          builder: (context) => CustomModal(
+          builder: (context) => AppDialog(
             buttonText: 'ok'.hardcoded,
             buttonColor: AppColors.password,
             children: [

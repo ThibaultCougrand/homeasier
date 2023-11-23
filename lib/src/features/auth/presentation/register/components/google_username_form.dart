@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
@@ -31,6 +32,13 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
           .read(registerControllerProvider.notifier)
           .googleUpdateUsername(username: username, context: context);
     }
+  }
+
+  @override
+  void initState() {
+    _usernameController.text =
+        ref.read(authRepositoryProvider).getUser()?.username ?? '';
+    super.initState();
   }
 
   @override
