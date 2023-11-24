@@ -23,6 +23,7 @@ class RegisterPage extends ConsumerWidget {
       registerControllerProvider,
       (_, state) => state.showAlertDialogOnError(context, AppColors.register),
     );
+    final state = ref.watch(registerControllerProvider);
     final router = ref.read(routerProvider);
 
     return Scaffold(
@@ -74,7 +75,8 @@ class RegisterPage extends ConsumerWidget {
                     ),
                   ),
                   AuthTextButton(
-                    onPressed: () => router.pop(context),
+                    onPressed: () =>
+                        !state.isLoading ? router.pop(context) : null,
                     color: AppColors.register,
                     text: "Vous possédez un compte ?\nCliquez ici".hardcoded,
                   ),

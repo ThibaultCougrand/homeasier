@@ -15,32 +15,32 @@ import 'src/app.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  //* Initialisation de Firebase
+  ///* Initialisation de Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  //* Permet d'enlever le '#' dans les URL version web
+  ///* Permet d'enlever le '#' dans les URL version web
   usePathUrlStrategy();
 
-  //* Permet de changer l'URL quand on utilise des push / pushNamed
+  ///* Permet de changer l'URL quand on utilise des push / pushNamed
   GoRouter.optionURLReflectsImperativeAPIs = true;
 
-  //* Initialisation de la région pour INTL
+  ///* Initialisation de la région pour INTL
   initializeDateFormatting('fr_FR', null);
   Intl.defaultLocale = "fr_FR";
 
-  //* Initialisation des dépendances (infrastructure)
+  ///* Initialisation des dépendances (infrastructure)
   final ILocalDb localDb = await MySembast.initDb();
 
-  //* Implémente les provider initialisés au lancement
+  ///* Implémente les provider initialisés au lancement
   final container = ProviderContainer(
     overrides: [
       localDbProvider.overrideWithValue(localDb),
     ],
   );
 
-  //* Initialise la lecture des providers
+  ///* Initialise la lecture des providers
   container.read(localDbProvider);
 
   runApp(UncontrolledProviderScope(

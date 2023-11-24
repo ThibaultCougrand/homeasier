@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
+import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
+/// Générateur de popup
 class AppDialog extends StatelessWidget {
   const AppDialog({
     Key? key,
@@ -40,9 +42,9 @@ class AppDialog extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
       children: [
         if (title != null) Heading1(title!, center: centeredTitle),
-        if (title != null && subTitle != null) const SizedBox(height: 10),
+        if (title != null && subTitle != null) gapH12,
         if (subTitle != null) BodyText(subTitle!),
-        if (title != null || subTitle != null) const SizedBox(height: 20),
+        if (title != null || subTitle != null) gapH20,
         if (children != null) ...children!,
         if (actionButtonText != null || cancelButtonText != null)
           Column(
@@ -53,7 +55,7 @@ class AppDialog extends StatelessWidget {
                     actionButtonClick;
                   },
                   text: actionButtonText!,
-                  primaryColor: actionButtonColor ?? AppColors.register,
+                  primaryColor: actionButtonColor ?? AppColors.primary,
                 ),
               if (cancelButtonText != null)
                 AppRoundedButton(
@@ -62,7 +64,7 @@ class AppDialog extends StatelessWidget {
                     Navigator.pop(context);
                   },
                   text: cancelButtonText!,
-                  primaryColor: cancelButtonColor ?? AppColors.register,
+                  primaryColor: cancelButtonColor ?? AppColors.primary,
                   isColorReverse: cancelButtonReverseColor ?? false,
                 ),
             ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
+/// Bouton des pages d'Auth pour passer de login à register
 class AuthTextButton extends StatelessWidget {
   const AuthTextButton(
       {super.key, this.onPressed, this.color, required this.text});

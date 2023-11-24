@@ -1,6 +1,7 @@
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/validators/string_validator.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 
+/// Validator pour les champs de texts de types Email
 class EmailValidator implements StringValidator {
   @override
   String? validate(String? value) {
@@ -14,6 +15,8 @@ class EmailValidator implements StringValidator {
   }
 }
 
+/// Validator pour les champs de texts de types mot de passe spécifiques à la
+/// connexion
 class PasswordSignInValidator implements StringValidator {
   @override
   String? validate(String? value) {
@@ -27,6 +30,8 @@ class PasswordSignInValidator implements StringValidator {
   }
 }
 
+/// Validator pour les champs de texts de types mot de passe spécifiques à 
+/// l'inscription
 class PasswordSignUpValidator implements StringValidator {
   @override
   String? validate(String? value) {
@@ -52,6 +57,7 @@ class PasswordSignUpValidator implements StringValidator {
   }
 }
 
+/// Validator pour les champs de texts de types Pseudonymes
 class UsernameValidator implements StringValidator {
   @override
   String? validate(String? value) {

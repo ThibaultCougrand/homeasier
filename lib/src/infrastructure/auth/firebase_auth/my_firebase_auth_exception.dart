@@ -4,6 +4,7 @@ import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
 
 extension MyFirebaseAuthException on FirebaseAuthException {
+  /// Méthode pour convertir une Exception FirebaseAuth en AppException
   IAppException toAuthException() {
     switch (code) {
       case 'email-already-in-use':

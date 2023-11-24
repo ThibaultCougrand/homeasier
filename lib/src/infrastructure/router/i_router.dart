@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_router.g.dart';
 
+/// Liste des routes
 enum AppRoute {
   login,
   register,
@@ -13,6 +14,7 @@ enum AppRoute {
   shopping,
 }
 
+/// Abstraction du router
 abstract class IRouter {
   RouterConfig<Object> getRouter();
   void goNamed(BuildContext context, String name);

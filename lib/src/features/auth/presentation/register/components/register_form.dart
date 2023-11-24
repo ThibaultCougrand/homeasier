@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/validators/auth_formatter.dart';
+import 'package:homeasier/src/validators/app_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
@@ -81,6 +82,7 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
               controller: _emailController,
               placeholder: 'Adresse Email'.hardcoded,
               primaryColor: AppColors.register,
+              keyboardType: TextInputType.emailAddress,
               validator: (value) => EmailValidator().validate(value),
               inputFormatters: [
                 ValidatorInputFormatter(validator: SpaceEscapeValidator())

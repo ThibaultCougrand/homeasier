@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_auth.g.dart';
 
+/// Abstraction du service d'authentification
 abstract class IAuth {
   AppUser? getUser();
   Stream<AppUser?> getAuthState();

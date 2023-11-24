@@ -23,6 +23,7 @@ class PasswordPage extends ConsumerWidget {
       passwordControllerProvider,
       (_, state) => state.showAlertDialogOnError(context, AppColors.password),
     );
+    final state = ref.watch(passwordControllerProvider);
     final router = ref.read(routerProvider);
 
     return Scaffold(
@@ -74,7 +75,8 @@ class PasswordPage extends ConsumerWidget {
                     ),
                   ),
                   AuthTextButton(
-                    onPressed: () => router.pop(context),
+                    onPressed: () =>
+                        !state.isLoading ? router.pop(context) : null,
                     color: AppColors.password,
                     text: "Vous possédez un compte ?\nCliquez ici".hardcoded,
                   ),

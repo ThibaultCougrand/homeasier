@@ -12,13 +12,16 @@ import 'package:homeasier/src/infrastructure/router/go_router/go_router_refresh_
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/infrastructure/router/not_found_screen.dart';
 
+/// Implémentation de GoRouter
 class MyGoRouter implements IRouter {
   MyGoRouter(this.ref);
 
   final Ref ref;
 
+  /// Obtenir le router
   @override
   RouterConfig<Object> getRouter() {
+    ///* Répository de l'Auth
     final authRepository = ref.watch(authRepositoryProvider);
     return GoRouter(
       initialLocation: '/login',
@@ -26,10 +29,15 @@ class MyGoRouter implements IRouter {
       redirect: (context, state) {
         final isLoggedIn = authRepository.getUser() != null;
         final path = state.uri.path;
+
+        ///* Redirection pour utilisateur connecté
         if (isLoggedIn) {
           if (path == '/login') {
             return '/';
           }
+
+          ///* Redirection pour utilisateur déconnecté
+          /// TODO : Gestion du mode hors ligne
         } else {
           if (!path.startsWith('/login')) {
             return '/login';

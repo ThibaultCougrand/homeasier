@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-/// This class was imported from the migration guide for GoRouter 5.0
+/// Cette classe a été importée du guide de migration pour GoRouter 5.0
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {
     notifyListeners();

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
+/// Titre des page de l'Auth
 class AuthTitle extends StatelessWidget {
   const AuthTitle({
     super.key,

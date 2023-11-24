@@ -14,6 +14,7 @@ class MyApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return GestureDetector(
+      ///* Pour sortir des champs de textes en cliquant sur le fond de l'app
       onTap: () => unfocusKeyboard(context),
       child: MaterialApp.router(
         debugShowCheckedModeBanner: kDebugMode ? true : false,

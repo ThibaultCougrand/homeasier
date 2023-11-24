@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 
+/// Titre H1
 class Heading1 extends StatelessWidget {
   const Heading1(this.value, {super.key, this.color, this.center = false});
 
@@ -22,6 +23,7 @@ class Heading1 extends StatelessWidget {
   }
 }
 
+/// Gros titre coloré
 class BigHeading extends StatelessWidget {
   const BigHeading(this.value, {super.key, this.color, this.center = false});
 
@@ -42,6 +44,7 @@ class BigHeading extends StatelessWidget {
   }
 }
 
+/// Texte principal
 class BodyText extends StatelessWidget {
   const BodyText(
     this.value, {

@@ -4,11 +4,14 @@ import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 part 'app_exception.freezed.dart';
 
+/// Exceptions globales de l'application
 @freezed
 class AppException extends IAppException with _$AppException {
   AppException._();
+  /// Erreur inconnue
   factory AppException.unknownError() = _UnknownError;
 
+  /// Récupère le message associé à l'erreur
   @override
   String get message {
     return when(

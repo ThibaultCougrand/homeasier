@@ -4,24 +4,39 @@ import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 part 'auth_exception.freezed.dart';
 
+/// Exceptions spécifiques à l'authentification
 @freezed
 class AuthException extends IAppException with _$AuthException {
   AuthException._();
+  /// Email déjà utilisé
   factory AuthException.emailAlreadyInUse() = _EmailAlreadyInUse;
+  /// Combinaison email mdp déjà utilisé
   factory AuthException.credentialAlreadyInUse() = _CredentialAlreadyInUse;
+  /// Email invalide
   factory AuthException.invalidEmail() = _InvalidEmail;
+  /// Utilisateur désactivé
   factory AuthException.userDisabled() = _UserDisabled;
+  /// Utilisateur inconnu
   factory AuthException.userNotFound() = _UserNotFound;
+  /// Mauvais mot de passe
   factory AuthException.wrongPassword() = _WrongPassword;
+  /// Opération non authorisé
   factory AuthException.operationNotAllowed() = _OperationNotAllowed;
+  /// Mdp trop faible
   factory AuthException.weakPassword() = _WeakPassword;
+  /// Compte existant avec un autre fournisseur
   factory AuthException.accountExistsWithDifferentCredential() =
       _AccountExistsWithDifferentCredential;
+  /// Identifiants invalides
   factory AuthException.invalidCredential() = _InvalidCredential;
+  /// Trop de requêtes
   factory AuthException.tooManyRequests() = _TooManyRequests;
+  /// Login Google interrompu
   factory AuthException.googleExit() = _GoogleExit;
+  /// Erreur login Google
   factory AuthException.googleError() = _GoogleError;
 
+  /// Récupère le message associé à l'erreur
   @override
   String get message {
     return when(

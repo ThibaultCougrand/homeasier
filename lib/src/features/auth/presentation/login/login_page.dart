@@ -19,12 +19,12 @@ class LoginPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.read(routerProvider);
-
     ref.listen(
       loginControllerProvider,
       (_, state) => state.showAlertDialogOnError(context, AppColors.login),
     );
+    final router = ref.read(routerProvider);
+    final state = ref.watch(loginControllerProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -75,8 +75,9 @@ class LoginPage extends ConsumerWidget {
                     ),
                   ),
                   AuthTextButton(
-                    onPressed: () =>
-                        router.pushNamed(context, AppRoute.register.name),
+                    onPressed: () => !state.isLoading
+                        ? router.pushNamed(context, AppRoute.register.name)
+                        : null,
                     color: AppColors.login,
                     text: "Pas encore de compte ?\nCliquez ici".hardcoded,
                   ),

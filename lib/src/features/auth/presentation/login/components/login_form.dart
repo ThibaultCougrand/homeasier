@@ -4,7 +4,8 @@ import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/login/controllers/login_controller.dart';
-import 'package:homeasier/src/validators/auth_formatter.dart';
+import 'package:homeasier/src/validators/app_formatter.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
@@ -60,6 +61,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               controller: _emailController,
               placeholder: 'Adresse Email'.hardcoded,
               primaryColor: AppColors.login,
+              keyboardType: TextInputType.emailAddress,
               validator: (value) => EmailValidator().validate(value),
               inputFormatters: [
                 ValidatorInputFormatter(validator: SpaceEscapeValidator())
@@ -78,8 +80,9 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             Align(
               alignment: Alignment.centerRight,
               child: AuthTextButton(
-                onPressed: () =>
-                    router.pushNamed(context, AppRoute.password.name),
+                onPressed: () => state.isLoading
+                    ? router.pushNamed(context, AppRoute.password.name)
+                    : null,
                 color: AppColors.login,
                 text: 'Mot de passe oublié ?'.hardcoded,
               ),

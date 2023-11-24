@@ -18,7 +18,7 @@ class GoogleLoginUseCase {
 
       final result = await repo.googleLogin();
 
-      /// Met un flag si c'est une première connexion Google
+      ///* Met un flag si c'est une première connexion Google
       if (result) {
         ref.read(isFirstGoogleLoginProvider.notifier).change(true);
       }
@@ -35,7 +35,7 @@ class GoogleLoginUseCase {
 
       final result = await repo.googleUpdateUsername(username);
 
-      /// Enlève le flag une fois le pseudo modifié
+      ///* Enlève le flag une fois le pseudo modifié
       if (result) {
         ref.read(isFirstGoogleLoginProvider.notifier).change(false);
       }

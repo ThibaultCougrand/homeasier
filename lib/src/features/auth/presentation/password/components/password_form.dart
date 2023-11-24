@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/password/controllers/password_controller.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/validators/auth_formatter.dart';
+import 'package:homeasier/src/validators/app_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 
@@ -28,6 +29,7 @@ class _PasswordFormState extends ConsumerState<PasswordForm> {
       await ref
           .read(passwordControllerProvider.notifier)
           .resetPassword(email: email);
+      ///* Affiche une Popup en cas de réussite
       if (context.mounted && !ref.read(passwordControllerProvider).hasError) {
         showDialog(
           context: context,
@@ -62,6 +64,7 @@ class _PasswordFormState extends ConsumerState<PasswordForm> {
             controller: _emailController,
             placeholder: 'Adresse Email'.hardcoded,
             primaryColor: AppColors.password,
+            keyboardType: TextInputType.emailAddress,
             validator: (value) => EmailValidator().validate(value),
             inputFormatters: [
               ValidatorInputFormatter(validator: SpaceEscapeValidator())
