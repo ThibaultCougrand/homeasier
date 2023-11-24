@@ -19,74 +19,108 @@ mixin _$AuthException {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -144,13 +178,18 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return emailAlreadyInUse();
   }
@@ -159,13 +198,18 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return emailAlreadyInUse?.call();
   }
@@ -174,13 +218,18 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (emailAlreadyInUse != null) {
@@ -193,13 +242,20 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return emailAlreadyInUse(this);
   }
@@ -208,13 +264,19 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return emailAlreadyInUse?.call(this);
   }
@@ -223,13 +285,19 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (emailAlreadyInUse != null) {
@@ -242,6 +310,175 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
 abstract class _EmailAlreadyInUse extends AuthException {
   factory _EmailAlreadyInUse() = _$_EmailAlreadyInUse;
   _EmailAlreadyInUse._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_CredentialAlreadyInUseCopyWith<$Res> {
+  factory _$$_CredentialAlreadyInUseCopyWith(_$_CredentialAlreadyInUse value,
+          $Res Function(_$_CredentialAlreadyInUse) then) =
+      __$$_CredentialAlreadyInUseCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_CredentialAlreadyInUseCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_CredentialAlreadyInUse>
+    implements _$$_CredentialAlreadyInUseCopyWith<$Res> {
+  __$$_CredentialAlreadyInUseCopyWithImpl(_$_CredentialAlreadyInUse _value,
+      $Res Function(_$_CredentialAlreadyInUse) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
+  _$_CredentialAlreadyInUse() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_CredentialAlreadyInUse);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+  }) {
+    return credentialAlreadyInUse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+  }) {
+    return credentialAlreadyInUse?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    required TResult orElse(),
+  }) {
+    if (credentialAlreadyInUse != null) {
+      return credentialAlreadyInUse();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+  }) {
+    return credentialAlreadyInUse(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+  }) {
+    return credentialAlreadyInUse?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    required TResult orElse(),
+  }) {
+    if (credentialAlreadyInUse != null) {
+      return credentialAlreadyInUse(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _CredentialAlreadyInUse extends AuthException {
+  factory _CredentialAlreadyInUse() = _$_CredentialAlreadyInUse;
+  _CredentialAlreadyInUse._() : super._();
 }
 
 /// @nodoc
@@ -278,13 +515,18 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return invalidEmail();
   }
@@ -293,13 +535,18 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return invalidEmail?.call();
   }
@@ -308,13 +555,18 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (invalidEmail != null) {
@@ -327,13 +579,20 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return invalidEmail(this);
   }
@@ -342,13 +601,19 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return invalidEmail?.call(this);
   }
@@ -357,13 +622,19 @@ class _$_InvalidEmail extends _InvalidEmail {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (invalidEmail != null) {
@@ -412,13 +683,18 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return userDisabled();
   }
@@ -427,13 +703,18 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return userDisabled?.call();
   }
@@ -442,13 +723,18 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (userDisabled != null) {
@@ -461,13 +747,20 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return userDisabled(this);
   }
@@ -476,13 +769,19 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return userDisabled?.call(this);
   }
@@ -491,13 +790,19 @@ class _$_UserDisabled extends _UserDisabled {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (userDisabled != null) {
@@ -546,13 +851,18 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return userNotFound();
   }
@@ -561,13 +871,18 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return userNotFound?.call();
   }
@@ -576,13 +891,18 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (userNotFound != null) {
@@ -595,13 +915,20 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return userNotFound(this);
   }
@@ -610,13 +937,19 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return userNotFound?.call(this);
   }
@@ -625,13 +958,19 @@ class _$_UserNotFound extends _UserNotFound {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (userNotFound != null) {
@@ -680,13 +1019,18 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return wrongPassword();
   }
@@ -695,13 +1039,18 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return wrongPassword?.call();
   }
@@ -710,13 +1059,18 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (wrongPassword != null) {
@@ -729,13 +1083,20 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return wrongPassword(this);
   }
@@ -744,13 +1105,19 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return wrongPassword?.call(this);
   }
@@ -759,13 +1126,19 @@ class _$_WrongPassword extends _WrongPassword {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (wrongPassword != null) {
@@ -814,13 +1187,18 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return operationNotAllowed();
   }
@@ -829,13 +1207,18 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return operationNotAllowed?.call();
   }
@@ -844,13 +1227,18 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (operationNotAllowed != null) {
@@ -863,13 +1251,20 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return operationNotAllowed(this);
   }
@@ -878,13 +1273,19 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return operationNotAllowed?.call(this);
   }
@@ -893,13 +1294,19 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (operationNotAllowed != null) {
@@ -948,13 +1355,18 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
     return weakPassword();
   }
@@ -963,13 +1375,18 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
     return weakPassword?.call();
   }
@@ -978,13 +1395,18 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
     if (weakPassword != null) {
@@ -997,13 +1419,20 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
     return weakPassword(this);
   }
@@ -1012,13 +1441,19 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
     return weakPassword?.call(this);
   }
@@ -1027,13 +1462,19 @@ class _$_WeakPassword extends _WeakPassword {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
     if (weakPassword != null) {
@@ -1049,30 +1490,35 @@ abstract class _WeakPassword extends AuthException {
 }
 
 /// @nodoc
-abstract class _$$_UnknownErrorCopyWith<$Res> {
-  factory _$$_UnknownErrorCopyWith(
-          _$_UnknownError value, $Res Function(_$_UnknownError) then) =
-      __$$_UnknownErrorCopyWithImpl<$Res>;
+abstract class _$$_AccountExistsWithDifferentCredentialCopyWith<$Res> {
+  factory _$$_AccountExistsWithDifferentCredentialCopyWith(
+          _$_AccountExistsWithDifferentCredential value,
+          $Res Function(_$_AccountExistsWithDifferentCredential) then) =
+      __$$_AccountExistsWithDifferentCredentialCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UnknownErrorCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_UnknownError>
-    implements _$$_UnknownErrorCopyWith<$Res> {
-  __$$_UnknownErrorCopyWithImpl(
-      _$_UnknownError _value, $Res Function(_$_UnknownError) _then)
+class __$$_AccountExistsWithDifferentCredentialCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res,
+        _$_AccountExistsWithDifferentCredential>
+    implements _$$_AccountExistsWithDifferentCredentialCopyWith<$Res> {
+  __$$_AccountExistsWithDifferentCredentialCopyWithImpl(
+      _$_AccountExistsWithDifferentCredential _value,
+      $Res Function(_$_AccountExistsWithDifferentCredential) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_UnknownError extends _UnknownError {
-  _$_UnknownError() : super._();
+class _$_AccountExistsWithDifferentCredential
+    extends _AccountExistsWithDifferentCredential {
+  _$_AccountExistsWithDifferentCredential() : super._();
 
   @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_UnknownError);
+        (other.runtimeType == runtimeType &&
+            other is _$_AccountExistsWithDifferentCredential);
   }
 
   @override
@@ -1082,47 +1528,62 @@ class _$_UnknownError extends _UnknownError {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
     required TResult Function() invalidEmail,
     required TResult Function() userDisabled,
     required TResult Function() userNotFound,
     required TResult Function() wrongPassword,
     required TResult Function() operationNotAllowed,
     required TResult Function() weakPassword,
-    required TResult Function() unknownError,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
   }) {
-    return unknownError();
+    return accountExistsWithDifferentCredential();
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
     TResult? Function()? invalidEmail,
     TResult? Function()? userDisabled,
     TResult? Function()? userNotFound,
     TResult? Function()? wrongPassword,
     TResult? Function()? operationNotAllowed,
     TResult? Function()? weakPassword,
-    TResult? Function()? unknownError,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
   }) {
-    return unknownError?.call();
+    return accountExistsWithDifferentCredential?.call();
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
     TResult Function()? invalidEmail,
     TResult Function()? userDisabled,
     TResult Function()? userNotFound,
     TResult Function()? wrongPassword,
     TResult Function()? operationNotAllowed,
     TResult Function()? weakPassword,
-    TResult Function()? unknownError,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
     required TResult orElse(),
   }) {
-    if (unknownError != null) {
-      return unknownError();
+    if (accountExistsWithDifferentCredential != null) {
+      return accountExistsWithDifferentCredential();
     }
     return orElse();
   }
@@ -1131,53 +1592,745 @@ class _$_UnknownError extends _UnknownError {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
     required TResult Function(_InvalidEmail value) invalidEmail,
     required TResult Function(_UserDisabled value) userDisabled,
     required TResult Function(_UserNotFound value) userNotFound,
     required TResult Function(_WrongPassword value) wrongPassword,
     required TResult Function(_OperationNotAllowed value) operationNotAllowed,
     required TResult Function(_WeakPassword value) weakPassword,
-    required TResult Function(_UnknownError value) unknownError,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
   }) {
-    return unknownError(this);
+    return accountExistsWithDifferentCredential(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult? Function(_InvalidEmail value)? invalidEmail,
     TResult? Function(_UserDisabled value)? userDisabled,
     TResult? Function(_UserNotFound value)? userNotFound,
     TResult? Function(_WrongPassword value)? wrongPassword,
     TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult? Function(_WeakPassword value)? weakPassword,
-    TResult? Function(_UnknownError value)? unknownError,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
   }) {
-    return unknownError?.call(this);
+    return accountExistsWithDifferentCredential?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
     TResult Function(_InvalidEmail value)? invalidEmail,
     TResult Function(_UserDisabled value)? userDisabled,
     TResult Function(_UserNotFound value)? userNotFound,
     TResult Function(_WrongPassword value)? wrongPassword,
     TResult Function(_OperationNotAllowed value)? operationNotAllowed,
     TResult Function(_WeakPassword value)? weakPassword,
-    TResult Function(_UnknownError value)? unknownError,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
     required TResult orElse(),
   }) {
-    if (unknownError != null) {
-      return unknownError(this);
+    if (accountExistsWithDifferentCredential != null) {
+      return accountExistsWithDifferentCredential(this);
     }
     return orElse();
   }
 }
 
-abstract class _UnknownError extends AuthException {
-  factory _UnknownError() = _$_UnknownError;
-  _UnknownError._() : super._();
+abstract class _AccountExistsWithDifferentCredential extends AuthException {
+  factory _AccountExistsWithDifferentCredential() =
+      _$_AccountExistsWithDifferentCredential;
+  _AccountExistsWithDifferentCredential._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_InvalidCredentialCopyWith<$Res> {
+  factory _$$_InvalidCredentialCopyWith(_$_InvalidCredential value,
+          $Res Function(_$_InvalidCredential) then) =
+      __$$_InvalidCredentialCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_InvalidCredentialCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_InvalidCredential>
+    implements _$$_InvalidCredentialCopyWith<$Res> {
+  __$$_InvalidCredentialCopyWithImpl(
+      _$_InvalidCredential _value, $Res Function(_$_InvalidCredential) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_InvalidCredential extends _InvalidCredential {
+  _$_InvalidCredential() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_InvalidCredential);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+  }) {
+    return invalidCredential();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+  }) {
+    return invalidCredential?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    required TResult orElse(),
+  }) {
+    if (invalidCredential != null) {
+      return invalidCredential();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+  }) {
+    return invalidCredential(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+  }) {
+    return invalidCredential?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    required TResult orElse(),
+  }) {
+    if (invalidCredential != null) {
+      return invalidCredential(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _InvalidCredential extends AuthException {
+  factory _InvalidCredential() = _$_InvalidCredential;
+  _InvalidCredential._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_TooManyRequestsCopyWith<$Res> {
+  factory _$$_TooManyRequestsCopyWith(
+          _$_TooManyRequests value, $Res Function(_$_TooManyRequests) then) =
+      __$$_TooManyRequestsCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_TooManyRequestsCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_TooManyRequests>
+    implements _$$_TooManyRequestsCopyWith<$Res> {
+  __$$_TooManyRequestsCopyWithImpl(
+      _$_TooManyRequests _value, $Res Function(_$_TooManyRequests) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_TooManyRequests extends _TooManyRequests {
+  _$_TooManyRequests() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_TooManyRequests);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+  }) {
+    return tooManyRequests();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+  }) {
+    return tooManyRequests?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    required TResult orElse(),
+  }) {
+    if (tooManyRequests != null) {
+      return tooManyRequests();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+  }) {
+    return tooManyRequests(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+  }) {
+    return tooManyRequests?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    required TResult orElse(),
+  }) {
+    if (tooManyRequests != null) {
+      return tooManyRequests(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _TooManyRequests extends AuthException {
+  factory _TooManyRequests() = _$_TooManyRequests;
+  _TooManyRequests._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_GoogleExitCopyWith<$Res> {
+  factory _$$_GoogleExitCopyWith(
+          _$_GoogleExit value, $Res Function(_$_GoogleExit) then) =
+      __$$_GoogleExitCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_GoogleExitCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_GoogleExit>
+    implements _$$_GoogleExitCopyWith<$Res> {
+  __$$_GoogleExitCopyWithImpl(
+      _$_GoogleExit _value, $Res Function(_$_GoogleExit) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_GoogleExit extends _GoogleExit {
+  _$_GoogleExit() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_GoogleExit);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+  }) {
+    return googleExit();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+  }) {
+    return googleExit?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    required TResult orElse(),
+  }) {
+    if (googleExit != null) {
+      return googleExit();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+  }) {
+    return googleExit(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+  }) {
+    return googleExit?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    required TResult orElse(),
+  }) {
+    if (googleExit != null) {
+      return googleExit(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _GoogleExit extends AuthException {
+  factory _GoogleExit() = _$_GoogleExit;
+  _GoogleExit._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_GoogleErrorCopyWith<$Res> {
+  factory _$$_GoogleErrorCopyWith(
+          _$_GoogleError value, $Res Function(_$_GoogleError) then) =
+      __$$_GoogleErrorCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_GoogleErrorCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_GoogleError>
+    implements _$$_GoogleErrorCopyWith<$Res> {
+  __$$_GoogleErrorCopyWithImpl(
+      _$_GoogleError _value, $Res Function(_$_GoogleError) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_GoogleError extends _GoogleError {
+  _$_GoogleError() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_GoogleError);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+  }) {
+    return googleError();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+  }) {
+    return googleError?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    required TResult orElse(),
+  }) {
+    if (googleError != null) {
+      return googleError();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+  }) {
+    return googleError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+  }) {
+    return googleError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    required TResult orElse(),
+  }) {
+    if (googleError != null) {
+      return googleError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _GoogleError extends AuthException {
+  factory _GoogleError() = _$_GoogleError;
+  _GoogleError._() : super._();
 }

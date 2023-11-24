@@ -8,7 +8,6 @@ import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/auth_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
-import 'package:homeasier/src/widgets/alert_dialogs.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/custom_text.dart';
 

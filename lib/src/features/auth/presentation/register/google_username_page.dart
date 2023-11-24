@@ -7,7 +7,6 @@ import 'package:homeasier/src/features/auth/presentation/register/controllers/re
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_header.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
-import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
 
@@ -18,17 +17,10 @@ class GoogleUsernamePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final router = ref.read(routerProvider);
-
     ref.listen(
       registerControllerProvider,
       (_, state) => state.showAlertDialogOnError(context, AppColors.register),
     );
-    ref.listen(registerControllerProvider, (_, state) {
-      if (state.valueOrNull ?? false) {
-        router.goNamed(context, AppRoute.home.name);
-      }
-    });
 
     return Scaffold(
       body: SafeArea(

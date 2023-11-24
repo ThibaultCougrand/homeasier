@@ -1,11 +1,16 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/auth_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
 
 extension MyFirebaseAuthException on FirebaseAuthException {
-  AuthException toAuthError() {
+  IAppException toAuthException() {
     switch (code) {
       case 'email-already-in-use':
         return AuthException.emailAlreadyInUse();
+
+      case 'credential-already-in-use':
+        return AuthException.credentialAlreadyInUse();
 
       case 'invalid-email':
         return AuthException.invalidEmail();
@@ -26,13 +31,16 @@ extension MyFirebaseAuthException on FirebaseAuthException {
         return AuthException.weakPassword();
 
       case 'account-exists-with-different-credential':
-        return AuthException.unknownError();
+        return AuthException.accountExistsWithDifferentCredential();
 
       case 'invalid-credential':
-        return AuthException.unknownError();
+        return AuthException.invalidCredential();
+
+      case 'too-many-requests':
+        return AuthException.tooManyRequests();
 
       default:
-        return AuthException.unknownError();
+        return AppException.unknownError();
     }
   }
 }

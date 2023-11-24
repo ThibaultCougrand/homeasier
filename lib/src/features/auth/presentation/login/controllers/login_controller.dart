@@ -1,5 +1,5 @@
-import 'package:homeasier/src/features/auth/application/services/google_login_service.dart';
-import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
+import 'package:homeasier/src/features/auth/application/use_cases/google_login_service.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'login_controller.g.dart';

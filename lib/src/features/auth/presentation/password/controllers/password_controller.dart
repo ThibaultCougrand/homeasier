@@ -1,4 +1,4 @@
-import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'password_controller.g.dart';

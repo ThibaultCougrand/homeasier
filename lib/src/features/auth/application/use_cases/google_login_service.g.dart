@@ -7,12 +7,12 @@ part of 'google_login_service.dart';
 // **************************************************************************
 
 String _$googleLoginServiceHash() =>
-    r'27953248ce0e75a1a84a6e70b7d0cb0862f27462';
+    r'3ae2df2e8a48f6b4499ba76d0280eacbbed0b3cb';
 
 /// See also [googleLoginService].
 @ProviderFor(googleLoginService)
 final googleLoginServiceProvider =
-    AutoDisposeProvider<GoogleLoginService>.internal(
+    AutoDisposeProvider<GoogleLoginUseCase>.internal(
   googleLoginService,
   name: r'googleLoginServiceProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -22,6 +22,6 @@ final googleLoginServiceProvider =
   allTransitiveDependencies: null,
 );
 
-typedef GoogleLoginServiceRef = AutoDisposeProviderRef<GoogleLoginService>;
+typedef GoogleLoginServiceRef = AutoDisposeProviderRef<GoogleLoginUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

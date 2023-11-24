@@ -17,11 +17,9 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$AppUser {
   String get uid =>
-      throw _privateConstructorUsedError; // TODO : temporairement null
-  String? get hashID => throw _privateConstructorUsedError;
+      throw _privateConstructorUsedError; //required String? hashID,
   String get email => throw _privateConstructorUsedError;
   String get username => throw _privateConstructorUsedError;
-  String? get photoURL => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $AppUserCopyWith<AppUser> get copyWith => throw _privateConstructorUsedError;
@@ -32,12 +30,7 @@ abstract class $AppUserCopyWith<$Res> {
   factory $AppUserCopyWith(AppUser value, $Res Function(AppUser) then) =
       _$AppUserCopyWithImpl<$Res, AppUser>;
   @useResult
-  $Res call(
-      {String uid,
-      String? hashID,
-      String email,
-      String username,
-      String? photoURL});
+  $Res call({String uid, String email, String username});
 }
 
 /// @nodoc
@@ -54,20 +47,14 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
   @override
   $Res call({
     Object? uid = null,
-    Object? hashID = freezed,
     Object? email = null,
     Object? username = null,
-    Object? photoURL = freezed,
   }) {
     return _then(_value.copyWith(
       uid: null == uid
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
-      hashID: freezed == hashID
-          ? _value.hashID
-          : hashID // ignore: cast_nullable_to_non_nullable
-              as String?,
       email: null == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -76,10 +63,6 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
           ? _value.username
           : username // ignore: cast_nullable_to_non_nullable
               as String,
-      photoURL: freezed == photoURL
-          ? _value.photoURL
-          : photoURL // ignore: cast_nullable_to_non_nullable
-              as String?,
     ) as $Val);
   }
 }
@@ -91,12 +74,7 @@ abstract class _$$_AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
       __$$_AppUserCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String uid,
-      String? hashID,
-      String email,
-      String username,
-      String? photoURL});
+  $Res call({String uid, String email, String username});
 }
 
 /// @nodoc
@@ -110,20 +88,14 @@ class __$$_AppUserCopyWithImpl<$Res>
   @override
   $Res call({
     Object? uid = null,
-    Object? hashID = freezed,
     Object? email = null,
     Object? username = null,
-    Object? photoURL = freezed,
   }) {
     return _then(_$_AppUser(
       uid: null == uid
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
-      hashID: freezed == hashID
-          ? _value.hashID
-          : hashID // ignore: cast_nullable_to_non_nullable
-              as String?,
       email: null == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -132,10 +104,6 @@ class __$$_AppUserCopyWithImpl<$Res>
           ? _value.username
           : username // ignore: cast_nullable_to_non_nullable
               as String,
-      photoURL: freezed == photoURL
-          ? _value.photoURL
-          : photoURL // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 }
@@ -143,28 +111,19 @@ class __$$_AppUserCopyWithImpl<$Res>
 /// @nodoc
 
 class _$_AppUser implements _AppUser {
-  _$_AppUser(
-      {required this.uid,
-      required this.hashID,
-      required this.email,
-      required this.username,
-      required this.photoURL});
+  _$_AppUser({required this.uid, required this.email, required this.username});
 
   @override
   final String uid;
-// TODO : temporairement null
-  @override
-  final String? hashID;
+//required String? hashID,
   @override
   final String email;
   @override
   final String username;
-  @override
-  final String? photoURL;
 
   @override
   String toString() {
-    return 'AppUser(uid: $uid, hashID: $hashID, email: $email, username: $username, photoURL: $photoURL)';
+    return 'AppUser(uid: $uid, email: $email, username: $username)';
   }
 
   @override
@@ -173,17 +132,13 @@ class _$_AppUser implements _AppUser {
         (other.runtimeType == runtimeType &&
             other is _$_AppUser &&
             (identical(other.uid, uid) || other.uid == uid) &&
-            (identical(other.hashID, hashID) || other.hashID == hashID) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.username, username) ||
-                other.username == username) &&
-            (identical(other.photoURL, photoURL) ||
-                other.photoURL == photoURL));
+                other.username == username));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, uid, hashID, email, username, photoURL);
+  int get hashCode => Object.hash(runtimeType, uid, email, username);
 
   @JsonKey(ignore: true)
   @override
@@ -195,21 +150,15 @@ class _$_AppUser implements _AppUser {
 abstract class _AppUser implements AppUser {
   factory _AppUser(
       {required final String uid,
-      required final String? hashID,
       required final String email,
-      required final String username,
-      required final String? photoURL}) = _$_AppUser;
+      required final String username}) = _$_AppUser;
 
   @override
   String get uid;
-  @override // TODO : temporairement null
-  String? get hashID;
-  @override
+  @override //required String? hashID,
   String get email;
   @override
   String get username;
-  @override
-  String? get photoURL;
   @override
   @JsonKey(ignore: true)
   _$$_AppUserCopyWith<_$_AppUser> get copyWith =>

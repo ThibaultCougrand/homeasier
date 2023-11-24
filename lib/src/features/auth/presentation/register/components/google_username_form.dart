@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/auth_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
@@ -26,11 +27,15 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
 
   String get username => _usernameController.text;
 
-  Future<void> _submitForm(AsyncValue<void> state) async {
+  Future<void> _submitForm(
+      AsyncValue<void> state, BuildContext context, IRouter router) async {
     if (_formKey.currentState!.validate()) {
-      await ref
+      final result = await ref
           .read(registerControllerProvider.notifier)
           .googleUpdateUsername(username: username, context: context);
+      if (result && context.mounted) {
+        router.goNamed(context, AppRoute.home.name);
+      }
     }
   }
 
@@ -51,6 +56,7 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(registerControllerProvider);
+    final router = ref.read(routerProvider);
 
     return FocusScope(
       node: _node,
@@ -81,7 +87,8 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
             ),
             gapH16,
             AuthButton(
-              onPressed: () => !state.isLoading ? _submitForm(state) : null,
+              onPressed: () =>
+                  !state.isLoading ? _submitForm(state, context, router) : null,
               text: 'Envoyer'.hardcoded,
               primaryColor: AppColors.register,
               isLoading: state.isLoading,

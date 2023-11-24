@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:homeasier/src/exceptions/auth_exception.dart';
-import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
 class AuthRepository implements IAuthRepository {
@@ -11,7 +12,13 @@ class AuthRepository implements IAuthRepository {
 
   @override
   AppUser? getUser() {
-    return ref.watch(authProvider).getUser();
+    try {
+      return ref.watch(authProvider).getUser();
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 
   @override
@@ -28,10 +35,10 @@ class AuthRepository implements IAuthRepository {
   Future<void> login(String email, String password) async {
     try {
       ref.read(authProvider).loginWithEmail(email, password);
-    } on AuthException {
+    } on IAppException {
       rethrow;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -40,10 +47,10 @@ class AuthRepository implements IAuthRepository {
       String email, String password, String displayName) async {
     try {
       ref.read(authProvider).registerWithEmail(email, password, displayName);
-    } on AuthException {
+    } on IAppException {
       rethrow;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -51,10 +58,10 @@ class AuthRepository implements IAuthRepository {
   Future<bool> googleLogin() async {
     try {
       return await ref.read(authProvider).loginWithGoogle();
-    } on AuthException {
+    } on IAppException {
       rethrow;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -62,10 +69,10 @@ class AuthRepository implements IAuthRepository {
   Future<bool> googleUpdateUsername(String username) async {
     try {
       return ref.read(authProvider).updateUsername(username);
-    } on AuthException {
+    } on IAppException {
       rethrow;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -74,7 +81,7 @@ class AuthRepository implements IAuthRepository {
     try {
       await ref.read(authProvider).resetPassword(email);
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -82,10 +89,10 @@ class AuthRepository implements IAuthRepository {
   Future<void> signout() async {
     try {
       ref.read(authProvider).signout();
-    } on AuthException {
+    } on IAppException {
       rethrow;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 }

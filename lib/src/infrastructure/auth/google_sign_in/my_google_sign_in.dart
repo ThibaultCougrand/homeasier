@@ -16,14 +16,12 @@ class MyGoogleSignIn implements IGoogleAuth {
 
       /// Gestion de réponse null
       if (googleAuth == null) {
-        // TODO : C'est le cas où l'user a quitter la page sans se log
-        throw AuthException.unknownError();
+        throw AuthException.googleExit();
       }
 
       /// Gestion de réponse avec au moins un token null
       if (googleAuth.accessToken == null || googleAuth.idToken == null) {
-        // TODO : Créer une exception
-        throw AuthException.unknownError();
+        throw AuthException.googleError();
       }
 
       return GoogleCredential(

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:homeasier/src/features/auth/data/i_auth_repository.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/login/login_page.dart';
 import 'package:homeasier/src/features/auth/presentation/password/password_page.dart';
 import 'package:homeasier/src/features/auth/presentation/register/google_username_page.dart';

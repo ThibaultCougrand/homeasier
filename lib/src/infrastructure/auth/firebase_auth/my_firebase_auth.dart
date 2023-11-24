@@ -1,5 +1,7 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:homeasier/src/exceptions/auth_exception.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth_exception.dart';
 import 'package:homeasier/src/infrastructure/auth/google_sign_in/my_google_sign_in.dart';
@@ -8,64 +10,79 @@ import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 class MyFirebaseAuth implements IAuth {
   @override
   AppUser? getUser() {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
+    try {
+      /// Récupère l'user Firebase
+      final user = FirebaseAuth.instance.currentUser;
+
+      if (user == null) {
+        return null;
+      }
+
+      /// Factorise pour l'application
       return AppUser(
         uid: user.uid,
-        hashID: null,
         email: user.email ?? '',
         username: user.displayName ?? '',
-        photoURL: user.photoURL,
       );
+    } on FirebaseAuthException catch (e) {
+      throw e.toAuthException();
+    } catch (e) {
+      throw AppException.unknownError();
     }
-    return null;
   }
 
   @override
   Stream<AppUser?> getAuthState() {
-    return FirebaseAuth.instance.authStateChanges().map((user) {
+    StreamController<AppUser?> controller = StreamController();
+
+    /// Factorise l'user du stream
+    FirebaseAuth.instance.authStateChanges().listen((user) {
       if (user != null) {
-        // TODO : à retravailler plus tard
-        return AppUser(
+        controller.add(AppUser(
           uid: user.uid,
-          hashID: null,
           email: user.email ?? '',
           username: user.displayName ?? '',
-          photoURL: user.photoURL,
-        );
+        ));
+      } else {
+        controller.add(null);
       }
-      return null;
     });
+
+    return controller.stream;
   }
 
   @override
   Stream<AppUser?> getUserState() {
-    return FirebaseAuth.instance.userChanges().map((user) {
+    StreamController<AppUser?> controller = StreamController();
+
+    /// Factorise l'user du stream
+    FirebaseAuth.instance.userChanges().listen((user) {
       if (user != null) {
-        // TODO : à retravailler plus tard
-        return AppUser(
+        controller.add(AppUser(
           uid: user.uid,
-          hashID: null,
           email: user.email ?? '',
           username: user.displayName ?? '',
-          photoURL: user.photoURL,
-        );
+        ));
+      } else {
+        controller.add(null);
       }
-      return null;
     });
+
+    return controller.stream;
   }
 
   @override
   Future<void> loginWithEmail(String email, String password) async {
     try {
+      /// Login Firebase
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
     } on FirebaseAuthException catch (e) {
-      throw e.toAuthError();
+      throw e.toAuthException();
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -73,14 +90,15 @@ class MyFirebaseAuth implements IAuth {
   Future<void> registerWithEmail(
       String email, String password, String displayName) async {
     try {
+      /// Register Firebase
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
     } on FirebaseAuthException catch (e) {
-      throw e.toAuthError();
+      throw e.toAuthException();
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -100,15 +118,16 @@ class MyFirebaseAuth implements IAuth {
       final userCredential =
           await FirebaseAuth.instance.signInWithCredential(credential);
 
+      /// Première auth avec Google (inscription)
       if (userCredential.additionalUserInfo != null &&
           userCredential.additionalUserInfo!.isNewUser) {
         return true;
       }
       return false;
     } on FirebaseAuthException catch (e) {
-      throw e.toAuthError();
+      throw e.toAuthException();
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
@@ -116,33 +135,37 @@ class MyFirebaseAuth implements IAuth {
   Future<bool> updateUsername(String username) async {
     try {
       final user = FirebaseAuth.instance.currentUser;
+
+      /// Mise à jour du pseudo user
       if (user != null) {
         user.updateDisplayName(username);
         return true;
       }
       return false;
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
   @override
   Future<void> resetPassword(String email) async {
     try {
+      /// Envoi d'email mdp oublié
       await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e) {
-      throw e.toAuthError();
+      throw e.toAuthException();
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 
   @override
   Future<void> signout() async {
     try {
+      /// Signout
       await FirebaseAuth.instance.signOut();
     } catch (e) {
-      throw AuthException.unknownError();
+      throw AppException.unknownError();
     }
   }
 }

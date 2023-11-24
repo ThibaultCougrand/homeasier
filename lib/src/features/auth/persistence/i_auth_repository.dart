@@ -1,5 +1,5 @@
-import 'package:homeasier/src/features/auth/data/auth_repository.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
+import 'package:homeasier/src/features/auth/persistence/auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_auth_repository.g.dart';
