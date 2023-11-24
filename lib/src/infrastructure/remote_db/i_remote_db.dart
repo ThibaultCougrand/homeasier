@@ -5,7 +5,7 @@ part 'i_remote_db.g.dart';
 
 abstract class IRemoteDb {
   Future<dynamic> getData(String key);
-  Future<void> setData(String key, Object data);
+  Future<void> setData(String collection, String document, Map<String, dynamic> data);
   Stream<dynamic> watchData(String key);
 }
 

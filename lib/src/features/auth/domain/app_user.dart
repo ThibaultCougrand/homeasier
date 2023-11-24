@@ -7,7 +7,7 @@ class AppUser with _$AppUser {
 
   factory AppUser({
     required String uid,
-    //required String? hashID,
+    String? hashID,
     required String email,
     required String username,
     //required String? photoURL,

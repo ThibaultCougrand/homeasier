@@ -8,7 +8,9 @@ part of 'currency_formatter.dart';
 
 String _$currencyFormatterHash() => r'b9c3363bedfeecf788c61bff8b9537edfbef5328';
 
-/// See also [currencyFormatter].
+/// Gestion des langues de l'i18n
+///
+/// Copied from [currencyFormatter].
 @ProviderFor(currencyFormatter)
 final currencyFormatterProvider = AutoDisposeProvider<NumberFormat>.internal(
   currencyFormatter,

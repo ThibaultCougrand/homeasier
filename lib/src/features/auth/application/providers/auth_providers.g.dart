@@ -8,7 +8,9 @@ part of 'auth_providers.dart';
 
 String _$userHash() => r'eba436b847f95cee80a98f46488e01cc0959cef6';
 
-/// See also [user].
+/// Provider pour le stream des infos user
+///
+/// Copied from [user].
 @ProviderFor(user)
 final userProvider = StreamProvider<AppUser?>.internal(
   user,
@@ -23,7 +25,10 @@ typedef UserRef = StreamProviderRef<AppUser?>;
 String _$isFirstGoogleLoginHash() =>
     r'1997e9dddda62b67425d2570605dc8860312bc53';
 
-/// See also [IsFirstGoogleLogin].
+/// Permet de définir si c'est la première connexion Google de l'utilisateur ou
+/// non
+///
+/// Copied from [IsFirstGoogleLogin].
 @ProviderFor(IsFirstGoogleLogin)
 final isFirstGoogleLoginProvider =
     NotifierProvider<IsFirstGoogleLogin, bool>.internal(

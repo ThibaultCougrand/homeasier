@@ -16,8 +16,8 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$AppUser {
-  String get uid =>
-      throw _privateConstructorUsedError; //required String? hashID,
+  String get uid => throw _privateConstructorUsedError;
+  String? get hashID => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get username => throw _privateConstructorUsedError;
 
@@ -30,7 +30,7 @@ abstract class $AppUserCopyWith<$Res> {
   factory $AppUserCopyWith(AppUser value, $Res Function(AppUser) then) =
       _$AppUserCopyWithImpl<$Res, AppUser>;
   @useResult
-  $Res call({String uid, String email, String username});
+  $Res call({String uid, String? hashID, String email, String username});
 }
 
 /// @nodoc
@@ -47,6 +47,7 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
   @override
   $Res call({
     Object? uid = null,
+    Object? hashID = freezed,
     Object? email = null,
     Object? username = null,
   }) {
@@ -55,6 +56,10 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
+      hashID: freezed == hashID
+          ? _value.hashID
+          : hashID // ignore: cast_nullable_to_non_nullable
+              as String?,
       email: null == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -74,7 +79,7 @@ abstract class _$$_AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
       __$$_AppUserCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String uid, String email, String username});
+  $Res call({String uid, String? hashID, String email, String username});
 }
 
 /// @nodoc
@@ -88,6 +93,7 @@ class __$$_AppUserCopyWithImpl<$Res>
   @override
   $Res call({
     Object? uid = null,
+    Object? hashID = freezed,
     Object? email = null,
     Object? username = null,
   }) {
@@ -96,6 +102,10 @@ class __$$_AppUserCopyWithImpl<$Res>
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
               as String,
+      hashID: freezed == hashID
+          ? _value.hashID
+          : hashID // ignore: cast_nullable_to_non_nullable
+              as String?,
       email: null == email
           ? _value.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -111,11 +121,16 @@ class __$$_AppUserCopyWithImpl<$Res>
 /// @nodoc
 
 class _$_AppUser implements _AppUser {
-  _$_AppUser({required this.uid, required this.email, required this.username});
+  _$_AppUser(
+      {required this.uid,
+      this.hashID,
+      required this.email,
+      required this.username});
 
   @override
   final String uid;
-//required String? hashID,
+  @override
+  final String? hashID;
   @override
   final String email;
   @override
@@ -123,7 +138,7 @@ class _$_AppUser implements _AppUser {
 
   @override
   String toString() {
-    return 'AppUser(uid: $uid, email: $email, username: $username)';
+    return 'AppUser(uid: $uid, hashID: $hashID, email: $email, username: $username)';
   }
 
   @override
@@ -132,13 +147,14 @@ class _$_AppUser implements _AppUser {
         (other.runtimeType == runtimeType &&
             other is _$_AppUser &&
             (identical(other.uid, uid) || other.uid == uid) &&
+            (identical(other.hashID, hashID) || other.hashID == hashID) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.username, username) ||
                 other.username == username));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, uid, email, username);
+  int get hashCode => Object.hash(runtimeType, uid, hashID, email, username);
 
   @JsonKey(ignore: true)
   @override
@@ -150,12 +166,15 @@ class _$_AppUser implements _AppUser {
 abstract class _AppUser implements AppUser {
   factory _AppUser(
       {required final String uid,
+      final String? hashID,
       required final String email,
       required final String username}) = _$_AppUser;
 
   @override
   String get uid;
-  @override //required String? hashID,
+  @override
+  String? get hashID;
+  @override
   String get email;
   @override
   String get username;
