@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class AuthTextButton extends StatelessWidget {
   const AuthTextButton(

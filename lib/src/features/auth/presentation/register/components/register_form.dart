@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/auth_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class RegisterForm extends ConsumerStatefulWidget {
   const RegisterForm({super.key});
@@ -97,7 +97,7 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
               isPassword: true,
             ),
             gapH16,
-            AuthButton(
+            AppRoundedButton(
               onPressed: () => !state.isLoading ? _submitForm() : null,
               text: 'Envoyer'.hardcoded,
               primaryColor: AppColors.register,

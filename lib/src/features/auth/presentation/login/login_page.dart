@@ -23,7 +23,7 @@ class LoginPage extends ConsumerWidget {
 
     ref.listen(
       loginControllerProvider,
-      (_, state) => state.showAlertDialogOnError(context, AppColors.register),
+      (_, state) => state.showAlertDialogOnError(context, AppColors.login),
     );
 
     return Scaffold(

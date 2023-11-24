@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
-class AuthButton extends StatelessWidget {
-  const AuthButton({
+class AppRoundedButton extends StatelessWidget {
+  const AppRoundedButton({
     super.key,
     required this.onPressed,
     required this.text,

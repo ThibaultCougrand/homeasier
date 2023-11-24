@@ -4,13 +4,13 @@ import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/login/controllers/login_controller.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_button.dart';
+import 'package:homeasier/src/validators/auth_formatter.dart';
+import 'package:homeasier/src/validators/auth_validator.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/validators/auth_formatter.dart';
-import 'package:homeasier/src/validators/auth_validator.dart';
 
 class LoginForm extends ConsumerStatefulWidget {
   const LoginForm({super.key});
@@ -84,7 +84,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
                 text: 'Mot de passe oublié ?'.hardcoded,
               ),
             ),
-            AuthButton(
+            AppRoundedButton(
               onPressed: () => !state.isLoading ? _submitForm() : null,
               text: 'Envoyer'.hardcoded,
               primaryColor: AppColors.login,
@@ -93,7 +93,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             gapH8,
             const Divider(),
             gapH8,
-            AuthButton(
+            AppRoundedButton(
               onPressed: () => !state.isLoading
                   ? ref.read(loginControllerProvider.notifier).googleLogin()
                   : null,

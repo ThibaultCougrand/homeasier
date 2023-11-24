@@ -5,7 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/services/market_service.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingHomePage extends ConsumerStatefulWidget {
   const ShoppingHomePage({super.key});

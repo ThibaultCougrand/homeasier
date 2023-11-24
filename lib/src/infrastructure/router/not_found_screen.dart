@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/localization/app_localization_context.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class NotFoundScreen extends StatelessWidget {
   const NotFoundScreen({super.key});

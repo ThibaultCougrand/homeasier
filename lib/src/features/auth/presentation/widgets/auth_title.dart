@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:homeasier/src/widgets/custom_text.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class AuthTitle extends StatelessWidget {
   const AuthTitle({
