@@ -1,27 +1,27 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'google_login_service.dart';
+part of 'google_login_use_case.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$googleLoginServiceHash() =>
-    r'3ae2df2e8a48f6b4499ba76d0280eacbbed0b3cb';
+String _$googleLoginUseCaseHash() =>
+    r'b46905c323874a1ca614358b1178700c00fb1ac6';
 
-/// See also [googleLoginService].
-@ProviderFor(googleLoginService)
-final googleLoginServiceProvider =
+/// See also [googleLoginUseCase].
+@ProviderFor(googleLoginUseCase)
+final googleLoginUseCaseProvider =
     AutoDisposeProvider<GoogleLoginUseCase>.internal(
-  googleLoginService,
-  name: r'googleLoginServiceProvider',
+  googleLoginUseCase,
+  name: r'googleLoginUseCaseProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
       ? null
-      : _$googleLoginServiceHash,
+      : _$googleLoginUseCaseHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef GoogleLoginServiceRef = AutoDisposeProviderRef<GoogleLoginUseCase>;
+typedef GoogleLoginUseCaseRef = AutoDisposeProviderRef<GoogleLoginUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

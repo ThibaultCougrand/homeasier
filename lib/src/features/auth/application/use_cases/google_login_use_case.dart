@@ -5,7 +5,7 @@ import 'package:homeasier/src/features/auth/application/providers/auth_providers
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'google_login_service.g.dart';
+part 'google_login_use_case.g.dart';
 
 class GoogleLoginUseCase {
   GoogleLoginUseCase(this.ref);
@@ -49,6 +49,6 @@ class GoogleLoginUseCase {
 }
 
 @riverpod
-GoogleLoginUseCase googleLoginService(GoogleLoginServiceRef ref) {
+GoogleLoginUseCase googleLoginUseCase(GoogleLoginUseCaseRef ref) {
   return GoogleLoginUseCase(ref);
 }

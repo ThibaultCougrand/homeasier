@@ -1,4 +1,4 @@
-import 'package:homeasier/src/features/auth/application/use_cases/google_login_service.dart';
+import 'package:homeasier/src/features/auth/application/use_cases/google_login_use_case.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,7 +19,7 @@ class LoginController extends _$LoginController {
   }
 
   Future<void> googleLogin() async {
-    final service = ref.read(googleLoginServiceProvider);
+    final service = ref.read(googleLoginUseCaseProvider);
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() => service.googleLogin());
   }
