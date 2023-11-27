@@ -4,8 +4,8 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/register/components/google_username_form.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_header.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
+import 'package:homeasier/src/widgets/image_header.dart';
+import 'package:homeasier/src/widgets/app_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
@@ -39,12 +39,12 @@ class GoogleUsernamePage extends ConsumerWidget {
                           top: 0,
                           left: 0,
                           right: 0,
-                          child: AuthHeader(
+                          child: ImageHeader(
                             height: headerHeight,
                             image: 'assets/images/register_header.png',
                           ),
                         ),
-                        AuthScrollbar(
+                        AppScrollbar(
                           controller: scrollController,
                           color: AppColors.register,
                           child: SingleChildScrollView(

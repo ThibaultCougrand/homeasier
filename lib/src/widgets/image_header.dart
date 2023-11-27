@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 /// Image header pour les pages de login
-class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key, required this.height, required this.image});
+class ImageHeader extends StatelessWidget {
+  const ImageHeader({super.key, required this.height, required this.image});
 
   final double height;
   final String image;

@@ -4,8 +4,8 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/login/components/login_form.dart';
 import 'package:homeasier/src/features/auth/presentation/login/controllers/login_controller.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_header.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_scrollbar.dart';
+import 'package:homeasier/src/widgets/image_header.dart';
+import 'package:homeasier/src/widgets/app_scrollbar.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_title.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
@@ -43,12 +43,12 @@ class LoginPage extends ConsumerWidget {
                           top: 0,
                           left: 0,
                           right: 0,
-                          child: AuthHeader(
+                          child: ImageHeader(
                             height: headerHeight,
                             image: 'assets/images/login_header.png',
                           ),
                         ),
-                        AuthScrollbar(
+                        AppScrollbar(
                           controller: scrollController,
                           color: AppColors.login,
                           child: SingleChildScrollView(

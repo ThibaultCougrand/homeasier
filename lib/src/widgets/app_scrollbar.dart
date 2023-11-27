@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 /// Scrollbar custom pour les pages login
-class AuthScrollbar extends StatelessWidget {
-  const AuthScrollbar({
+class AppScrollbar extends StatelessWidget {
+  const AppScrollbar({
     super.key,
     this.color,
     this.controller,

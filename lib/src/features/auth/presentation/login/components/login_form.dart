@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/login/controllers/login_controller.dart';
@@ -12,6 +11,7 @@ import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_butto
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/google_icon.dart';
 
 class LoginForm extends ConsumerStatefulWidget {
   const LoginForm({super.key});
@@ -103,7 +103,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               text: 'Google'.hardcoded,
               primaryColor: AppColors.login,
               isColorReverse: true,
-              icon: FontAwesome5.google,
+              icon: GoogleIcon.google,
               isLoading: state.isLoading,
             ),
             gapH16

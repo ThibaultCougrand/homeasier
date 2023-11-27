@@ -55,7 +55,7 @@ class AppDialog extends StatelessWidget {
                     actionButtonClick;
                   },
                   text: actionButtonText!,
-                  primaryColor: actionButtonColor ?? AppColors.primary,
+                  primaryColor: actionButtonColor ?? AppColors.home,
                 ),
               if (cancelButtonText != null)
                 AppRoundedButton(
@@ -64,7 +64,7 @@ class AppDialog extends StatelessWidget {
                     Navigator.pop(context);
                   },
                   text: cancelButtonText!,
-                  primaryColor: cancelButtonColor ?? AppColors.primary,
+                  primaryColor: cancelButtonColor ?? AppColors.home,
                   isColorReverse: cancelButtonReverseColor ?? false,
                 ),
             ],
