@@ -18,48 +18,44 @@ class HomeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridTile(
-      child: InkResponse(
-        onTap: onPressed,
-        splashColor: color.withOpacity(0.3),
-        child: Container(
-          margin: const EdgeInsets.only(top: 25, left: 10, right: 10),
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(18.0),
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: <Widget>[
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              Positioned(
-                top: -25,
-                child: Container(
-                  height: 50,
-                  width: 50,
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
+      child: Container(
+        margin: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(18.0),
+        ),
+        child: Material(
+          borderRadius: BorderRadius.circular(18),
+          shadowColor: Colors.transparent,
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onPressed,
+            splashColor: Colors.white.withOpacity(0.3),
+            child: Stack(
+              alignment: Alignment.center,
+              children: <Widget>[
+                Positioned(
+                  right: -25,
                   child: Icon(
                     icon,
-                    color: Colors.white,
-                    size: 30,
+                    color: Colors.white.withOpacity(0.3),
+                    size: 90,
                   ),
                 ),
-              ),
-            ],
+                Positioned(
+                  left: 20,
+                  child: Text(
+                    title,
+                    style: GoogleFonts.nunito(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -12,6 +12,13 @@ enum AppRoute {
   googleUsername,
   home,
   shopping,
+  calendar,
+  task,
+  recipe,
+  budget,
+  birthday,
+  contact,
+  friends,
 }
 
 /// Abstraction du router
