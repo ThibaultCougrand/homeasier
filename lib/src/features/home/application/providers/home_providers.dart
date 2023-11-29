@@ -7,15 +7,15 @@ part 'home_providers.g.dart';
 class HomeGridOrder extends _$HomeGridOrder {
   @override
   FutureOr<List<int>> build() {
-    return initOrder();
+    return init();
   }
 
-  Future<List<int>> initOrder() async {
+  Future<List<int>> init() async {
     final repo = ref.read(homeRepositoryProvider);
     return repo.getHomeGridOrder();
   }
 
-  void updateOrder(List<int> newOrder) {
-    state = AsyncValue.data(newOrder);
+  void change(List<int> newValue) {
+    state = AsyncValue.data(newValue);
   }
 }

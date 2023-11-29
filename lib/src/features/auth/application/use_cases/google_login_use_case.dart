@@ -12,7 +12,7 @@ class GoogleLoginUseCase {
 
   final Ref ref;
 
-  Future<void> googleLogin() async {
+  Future<void> execute() async {
     try {
       final repo = ref.read(authRepositoryProvider);
 
@@ -22,24 +22,6 @@ class GoogleLoginUseCase {
       if (result) {
         ref.read(isFirstGoogleLoginProvider.notifier).change(true);
       }
-    } on IAppException {
-      rethrow;
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  Future<bool> googleUpdateUsername(String username) async {
-    try {
-      final repo = ref.read(authRepositoryProvider);
-
-      final result = await repo.googleUpdateUsername(username);
-
-      ///* Enlève le flag une fois le pseudo modifié
-      if (result) {
-        ref.read(isFirstGoogleLoginProvider.notifier).change(false);
-      }
-      return result;
     } on IAppException {
       rethrow;
     } catch (e) {

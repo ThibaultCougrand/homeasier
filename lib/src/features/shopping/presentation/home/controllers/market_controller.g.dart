@@ -6,7 +6,7 @@ part of 'market_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$marketControllerHash() => r'0bcca27f52315bb5f34bd691c60c3ec62656766b';
+String _$marketControllerHash() => r'2cbf6ffe20073ed08fc06e5f7afde952e884d711';
 
 /// See also [MarketController].
 @ProviderFor(MarketController)

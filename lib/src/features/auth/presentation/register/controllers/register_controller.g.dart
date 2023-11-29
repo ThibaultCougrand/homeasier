@@ -7,7 +7,7 @@ part of 'register_controller.dart';
 // **************************************************************************
 
 String _$registerControllerHash() =>
-    r'c01447bd40de7a9459963171ca438f0555834e39';
+    r'a1899168dd23b1c249f3ae5265aee7609156a2fc';
 
 /// See also [RegisterController].
 @ProviderFor(RegisterController)

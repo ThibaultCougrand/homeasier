@@ -6,7 +6,7 @@ part of 'home_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$homeControllerHash() => r'5dd7e2367e0906f1d4e6f841a6f3fd998eb734d5';
+String _$homeControllerHash() => r'ca73bac31b718fbc6d9f8865067231de0daf1fff';
 
 /// See also [HomeController].
 @ProviderFor(HomeController)

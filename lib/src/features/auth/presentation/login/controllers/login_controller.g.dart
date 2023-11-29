@@ -6,7 +6,7 @@ part of 'login_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$loginControllerHash() => r'24552ee9363b14cb8af8a5e04aa067dddb9d6f68';
+String _$loginControllerHash() => r'846c3694f7e92c68d3288ad1b441397a6ae376c5';
 
 /// See also [LoginController].
 @ProviderFor(LoginController)

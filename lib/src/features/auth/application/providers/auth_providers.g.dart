@@ -23,7 +23,7 @@ final userProvider = StreamProvider<AppUser?>.internal(
 
 typedef UserRef = StreamProviderRef<AppUser?>;
 String _$isFirstGoogleLoginHash() =>
-    r'1997e9dddda62b67425d2570605dc8860312bc53';
+    r'42f06ef6c542f6c3733e25f88fcb47984e4cf37d';
 
 /// Permet de définir si c'est la première connexion Google de l'utilisateur ou
 /// non

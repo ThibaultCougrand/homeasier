@@ -1,5 +1,5 @@
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
-import 'package:homeasier/src/features/home/application/use_case/home_grid_order_use_case.dart';
+import 'package:homeasier/src/features/home/application/use_case/reorder_home_grid_use_case.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'home_controller.g.dart';
@@ -10,9 +10,9 @@ class HomeController extends _$HomeController {
   FutureOr<void> build() {}
 
   Future<void> reorderHomeGrid(int oldIndex, int newIndex) async {
-    final useCase = ref.read(homeGridOrderUseCaseProvider);
+    final useCase = ref.read(reorderHomeGridUseCaseProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => useCase.reorderHomeGrid(oldIndex, newIndex));
+    state = await AsyncValue.guard(() => useCase.execute(oldIndex, newIndex));
   }
 
   Future<void> signOut() async {

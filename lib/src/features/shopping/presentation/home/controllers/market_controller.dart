@@ -8,6 +8,6 @@ class MarketController extends _$MarketController {
   FutureOr<void> build() {}
 
   Future<void> addMarket(String name) async {
-    
+    throw UnimplementedError();
   }
 }

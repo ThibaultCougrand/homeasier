@@ -1,27 +1,26 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'home_grid_order_use_case.dart';
+part of 'i_market_local_repository.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$homeGridOrderUseCaseHash() =>
-    r'ea4d2ba1bd305c66f50094779c568d8d4ea97dc6';
+String _$marketLocalRepositoryHash() =>
+    r'9a988415110448260dd6448dad301b0ae4a38dde';
 
-/// See also [homeGridOrderUseCase].
-@ProviderFor(homeGridOrderUseCase)
-final homeGridOrderUseCaseProvider =
-    AutoDisposeProvider<HomeGridOrderUseCase>.internal(
-  homeGridOrderUseCase,
-  name: r'homeGridOrderUseCaseProvider',
+/// See also [marketLocalRepository].
+@ProviderFor(marketLocalRepository)
+final marketLocalRepositoryProvider = Provider<IMarketLocalRepository>.internal(
+  marketLocalRepository,
+  name: r'marketLocalRepositoryProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
       ? null
-      : _$homeGridOrderUseCaseHash,
+      : _$marketLocalRepositoryHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef HomeGridOrderUseCaseRef = AutoDisposeProviderRef<HomeGridOrderUseCase>;
+typedef MarketLocalRepositoryRef = ProviderRef<IMarketLocalRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

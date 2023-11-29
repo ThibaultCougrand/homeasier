@@ -20,7 +20,7 @@ class IsFirstGoogleLogin extends _$IsFirstGoogleLogin {
     return false;
   }
 
-  void change(bool flag) {
-    state = flag;
+  void change(bool newValue) {
+    state = newValue;
   }
 }

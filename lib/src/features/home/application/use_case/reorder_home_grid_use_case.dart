@@ -1,0 +1,31 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/features/home/application/providers/home_providers.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'reorder_home_grid_use_case.g.dart';
+
+class ReorderHomeGridUseCase {
+  ReorderHomeGridUseCase(this.ref);
+
+  final Ref ref;
+
+  Future<void> execute(int oldIndex, int newIndex) async {
+    final notifier = ref.read(homeGridOrderProvider.notifier);
+    final datas = ref.watch(homeGridOrderProvider);
+
+    if (datas.hasValue && datas.value != null) {
+      final orderList = datas.value!;
+      if (newIndex > oldIndex) {
+        newIndex -= 1;
+      }
+      final item = orderList.removeAt(oldIndex);
+      orderList.insert(newIndex, item);
+      notifier.change(orderList);
+    }
+  }
+}
+
+@riverpod
+ReorderHomeGridUseCase reorderHomeGridUseCase(ReorderHomeGridUseCaseRef ref) {
+  return ReorderHomeGridUseCase(ref);
+}

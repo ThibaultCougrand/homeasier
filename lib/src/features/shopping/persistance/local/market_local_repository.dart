@@ -1,12 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/features/shopping/domain/market.dart';
+import 'package:homeasier/src/features/shopping/persistance/local/i_market_local_repository.dart';
 import 'package:homeasier/src/infrastructure/local_db/i_local_db.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'local_market_repository.g.dart';
-
-class LocalMarketRepository {
-  LocalMarketRepository(this.ref);
+class MarketLocalRepository implements IMarketLocalRepository {
+  MarketLocalRepository(this.ref);
 
   final Ref ref;
 
@@ -14,12 +12,16 @@ class LocalMarketRepository {
   static const String orderKey = 'marketsOrder';
 
   /// Récupère la liste des magasins stockée localement
+  @override
   Future<List<Market>> getMarkets() async {
     final serializedMarket = <Market>[];
-    final markets = await ref.read(localDbProvider).getData(marketsKey)
-        as List<Map<String, String>>?;
+    final markets = await ref.read(localDbProvider).getData(marketsKey);
     if (markets != null && markets.isNotEmpty) {
-      markets.map((market) => serializedMarket.add(Market.fromJson(market)));
+      for (var market in markets) {
+        if (marketsKey is Map<String, dynamic>) {
+          serializedMarket.add(Market.fromJson(market));
+        }
+      }
       return serializedMarket;
     } else {
       return [];
@@ -27,18 +29,14 @@ class LocalMarketRepository {
   }
 
   /// Remplace la liste des magasins stockée localement
-  Future setMarkets(List<Market> markets) async {
+  @override
+  Future<void> setMarkets(List<Market> markets) async {
     final serializedMarket = <Map<String, dynamic>>[];
     if (markets.isNotEmpty) {
-      markets.map((market) => serializedMarket.add(market.toJson()));
+      for (Market market in markets) {
+        serializedMarket.add(market.toJson());
+      }
       ref.read(localDbProvider).setData(marketsKey, serializedMarket);
-    } else {
-      ref.read(localDbProvider).setData(marketsKey, []);
     }
   }
-}
-
-@Riverpod(keepAlive: true)
-LocalMarketRepository localMarketRepository(Ref ref) {
-  return LocalMarketRepository(ref);
 }

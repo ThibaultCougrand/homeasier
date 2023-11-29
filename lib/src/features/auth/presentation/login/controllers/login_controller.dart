@@ -19,8 +19,8 @@ class LoginController extends _$LoginController {
   }
 
   Future<void> googleLogin() async {
-    final service = ref.read(googleLoginUseCaseProvider);
+    final useCase = ref.read(googleLoginUseCaseProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => service.googleLogin());
+    state = await AsyncValue.guard(() => useCase.execute());
   }
 }
