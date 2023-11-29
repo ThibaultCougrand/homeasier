@@ -30,7 +30,8 @@ class HomeButton extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
           onTap: onPressed,
-          splashColor: Colors.white.withOpacity(0.3),
+          splashColor: Colors.transparent,
+          overlayColor: const MaterialStatePropertyAll(Colors.transparent),
           child: Stack(
             alignment: Alignment.center,
             children: <Widget>[
