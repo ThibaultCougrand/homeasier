@@ -8,17 +8,16 @@ class MarketLocalRepository implements IMarketLocalRepository {
 
   final Ref ref;
 
-  static const String marketsKey = 'markets';
-  static const String orderKey = 'marketsOrder';
+  static const String _marketsKey = 'markets';
 
   /// Récupère la liste des magasins stockée localement
   @override
   Future<List<Market>> getMarkets() async {
     final serializedMarket = <Market>[];
-    final markets = await ref.read(localDbProvider).getData(marketsKey);
+    final markets = await ref.read(localDbProvider).getData(_marketsKey);
     if (markets != null && markets.isNotEmpty) {
       for (var market in markets) {
-        if (marketsKey is Map<String, dynamic>) {
+        if (market is Map<String, dynamic>) {
           serializedMarket.add(Market.fromJson(market));
         }
       }
@@ -36,7 +35,7 @@ class MarketLocalRepository implements IMarketLocalRepository {
       for (Market market in markets) {
         serializedMarket.add(market.toJson());
       }
-      ref.read(localDbProvider).setData(marketsKey, serializedMarket);
+      ref.read(localDbProvider).setData(_marketsKey, serializedMarket);
     }
   }
 }

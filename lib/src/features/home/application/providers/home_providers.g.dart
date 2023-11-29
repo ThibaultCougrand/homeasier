@@ -6,7 +6,7 @@ part of 'home_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$homeGridOrderHash() => r'd9a2ee5332734ca6e0c051220467b40ac8e99a1e';
+String _$homeGridOrderHash() => r'7ccc36ae3d2f4ed3dd75ba39f3a419de380c7bbd';
 
 /// See also [HomeGridOrder].
 @ProviderFor(HomeGridOrder)

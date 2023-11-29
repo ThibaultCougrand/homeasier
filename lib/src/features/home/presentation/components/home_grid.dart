@@ -24,6 +24,7 @@ class HomeGrid extends ConsumerWidget {
         return AppScrollbar(
           color: AppColors.home,
           child: ReorderableGridView.builder(
+            physics: const ClampingScrollPhysics(),
             dragWidgetBuilderV2: DragWidgetBuilderV2(
               isScreenshotDragWidget: false,
               builder: (index, child, screenshot) {
