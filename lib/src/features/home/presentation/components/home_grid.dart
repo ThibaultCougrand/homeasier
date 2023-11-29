@@ -8,6 +8,7 @@ import 'package:homeasier/src/features/home/presentation/controllers/home_contro
 import 'package:homeasier/src/features/home/presentation/widgets/home_button.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/widgets/app_scrollbar.dart';
+import 'package:reorderable_grid_view/reorderable_grid_view.dart';
 
 class HomeGrid extends ConsumerWidget {
   const HomeGrid({super.key});
@@ -19,10 +20,18 @@ class HomeGrid extends ConsumerWidget {
     final buttonOrder = ref.watch(homeGridOrderProvider);
 
     return buttonOrder.when(
-      data: (data) {
+      data: (orderGrid) {
         return AppScrollbar(
           color: AppColors.home,
-          child: GridView.builder(
+          child: ReorderableGridView.builder(
+            dragWidgetBuilderV2: DragWidgetBuilderV2(
+              isScreenshotDragWidget: false,
+              builder: (index, child, screenshot) {
+                return child;
+              },
+            ),
+            onReorder: (oldIndex, newIndex) =>
+                controller.reorderHomeGrid(oldIndex, newIndex),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: AppSizes.p12,
@@ -32,36 +41,14 @@ class HomeGrid extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSizes.p12),
             itemCount: HomeButtonData.getDatas.length,
             itemBuilder: (context, index) {
-              final thisItem = HomeButtonData.getOrderedData(data)[index];
+              final thisItem = HomeButtonData.getOrderedData(orderGrid)[index];
 
-              return Draggable(
-                data: index,
-                feedback: Material(
-                  child: HomeButton(
-                    title: thisItem.name,
-                    color: thisItem.color,
-                    icon: thisItem.icon,
-                    onPressed: () => router.pushNamed(context, thisItem.route),
-                  ),
-                ),
-                childWhenDragging: GridTile(
-                  child: Container(),
-                ),
-                child: DragTarget(
-                  onWillAccept: (data) => true,
-                  onAccept: (int oldIndex) {
-                    controller.reorderHomeGrid(oldIndex, index);
-                  },
-                  builder: (context, candidateData, rejectedData) {
-                    return HomeButton(
-                      title: thisItem.name,
-                      color: thisItem.color,
-                      icon: thisItem.icon,
-                      onPressed: () =>
-                          router.pushNamed(context, thisItem.route),
-                    );
-                  },
-                ),
+              return HomeButton(
+                key: ValueKey(thisItem.id),
+                title: thisItem.name,
+                color: thisItem.color,
+                icon: thisItem.icon,
+                onPressed: () => router.pushNamed(context, thisItem.route),
               );
             },
           ),

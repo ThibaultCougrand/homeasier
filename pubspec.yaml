@@ -28,6 +28,7 @@ dependencies:
   cloud_firestore: ^4.12.2
   fluttericon: ^2.0.0
   google_sign_in: ^6.1.6
+  reorderable_grid_view: ^2.2.8
 
 dev_dependencies:
   flutter_test:

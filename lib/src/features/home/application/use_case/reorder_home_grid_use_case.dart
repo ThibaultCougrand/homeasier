@@ -15,9 +15,6 @@ class ReorderHomeGridUseCase {
 
     if (datas.hasValue && datas.value != null) {
       final orderList = datas.value!;
-      if (newIndex > oldIndex) {
-        newIndex -= 1;
-      }
       final item = orderList.removeAt(oldIndex);
       orderList.insert(newIndex, item);
       notifier.change(orderList);

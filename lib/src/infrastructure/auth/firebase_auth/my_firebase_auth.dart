@@ -9,7 +9,6 @@ import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
 /// Implémentation de Firebase Auth
 class MyFirebaseAuth implements IAuth {
-
   /// Récupère les infos de utilisateur connecté
   @override
   AppUser? getUser() {
@@ -86,6 +85,9 @@ class MyFirebaseAuth implements IAuth {
         password: password,
       );
     } on FirebaseAuthException catch (e) {
+      print(e);
+      // INVALID_LOGIN_CREDENTIALS
+      // An internal error has occurred. [ INVALID_LOGIN_CREDENTIALS ]
       throw e.toAuthException();
     } catch (e) {
       throw AppException.unknownError();
