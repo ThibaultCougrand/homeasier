@@ -5,6 +5,7 @@ import 'package:homeasier/src/features/auth/application/providers/auth_providers
 import 'package:homeasier/src/features/home/presentation/animations/home_slider_animation.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_grid.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';
+import 'package:homeasier/src/features/home/presentation/widgets/home_burger.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
 import 'package:homeasier/src/widgets/image_header.dart';
@@ -15,7 +16,6 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.read(routerProvider);
-    final animationController = ref.watch(homeSliderAnimationProvider.notifier);
 
     actionAfterBuild((_) {
       if (ref.read(isFirstGoogleLoginProvider)) {
@@ -33,18 +33,10 @@ class HomePage extends ConsumerWidget {
               height: constraints.maxHeight,
               child: Stack(
                 children: [
-                  Positioned(
+                  const Positioned(
                     top: 20,
                     left: 20,
-                    child: FloatingActionButton.small(
-                      splashColor: AppColors.home.withOpacity(0.3),
-                      backgroundColor: Colors.white,
-                      child: const Icon(
-                        Icons.menu_rounded,
-                        color: AppColors.home,
-                      ),
-                      onPressed: () => animationController.toggleSlider(),
-                    ),
+                    child: HomeBurger(),
                   ),
                   const HomeSlider(),
                   Positioned(
