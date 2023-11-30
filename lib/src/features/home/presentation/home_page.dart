@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/auth/application/providers/auth_providers.dart';
-import 'package:homeasier/src/features/home/presentation/animations/home_slider_animation.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_grid.dart';
+import 'package:homeasier/src/features/home/presentation/components/home_post_it.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_burger.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
+import 'package:homeasier/src/widgets/custom_icons_icons.dart';
 import 'package:homeasier/src/widgets/image_header.dart';
 
 class HomePage extends ConsumerWidget {
@@ -28,6 +29,7 @@ class HomePage extends ConsumerWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final double headerHeight = constraints.maxHeight / 3.2;
+            final double headerwidth = constraints.maxWidth;
 
             return SizedBox(
               height: constraints.maxHeight,
@@ -39,6 +41,11 @@ class HomePage extends ConsumerWidget {
                     child: HomeBurger(),
                   ),
                   const HomeSlider(),
+                  Positioned(
+                    top: 20,
+                    right: 20,
+                    child: HomePostIt(openH: headerHeight, openW: headerwidth),
+                  ),
                   Positioned(
                     top: 0,
                     left: 0,

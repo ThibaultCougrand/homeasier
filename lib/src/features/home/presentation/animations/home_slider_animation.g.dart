@@ -7,7 +7,7 @@ part of 'home_slider_animation.dart';
 // **************************************************************************
 
 String _$homeSliderAnimationHash() =>
-    r'd2c348dc91d5feddf3ab90499bd8db70acbddb9b';
+    r'be9de0e0ffc51f6aa80bde80c33fa6cf2454e8f8';
 
 /// See also [HomeSliderAnimation].
 @ProviderFor(HomeSliderAnimation)

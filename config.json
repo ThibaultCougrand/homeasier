@@ -1,11 +1,17 @@
 {
-  "name": "GoogleIcon",
+  "name": "CustomIcons",
   "css_prefix_text": "",
   "css_use_suffix": false,
   "hinting": true,
   "units_per_em": 1000,
   "ascent": 850,
   "glyphs": [
+    {
+      "uid": "8c8239cfa0fa389f10de1fb474ad7dbd",
+      "css": "sticky_note",
+      "code": 62025,
+      "src": "fontawesome5"
+    },
     {
       "uid": "f06fe7ff18d1c591bc1183cb3ab105e9",
       "css": "google-1",

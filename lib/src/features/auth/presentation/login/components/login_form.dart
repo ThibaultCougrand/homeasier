@@ -11,7 +11,7 @@ import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_butto
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/widgets/google_icon.dart';
+import 'package:homeasier/src/widgets/custom_icons_icons.dart';
 
 class LoginForm extends ConsumerStatefulWidget {
   const LoginForm({super.key});
@@ -103,7 +103,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               text: 'Google'.hardcoded,
               primaryColor: AppColors.login,
               isColorReverse: true,
-              icon: GoogleIcon.google,
+              icon: CustomIcons.google,
               isLoading: state.isLoading,
             ),
             gapH16
