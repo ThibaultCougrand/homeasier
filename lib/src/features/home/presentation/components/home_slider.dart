@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/home/presentation/animations/home_slider_animation.dart';
+import 'package:homeasier/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 class HomeSlider extends ConsumerWidget {
@@ -9,6 +10,8 @@ class HomeSlider extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.read(homeControllerProvider.notifier);
+    final animationController = ref.read(homeSliderAnimationProvider.notifier);
     final animationValue = ref.watch(homeSliderAnimationProvider);
 
     return AnimatedPositioned(
@@ -21,7 +24,7 @@ class HomeSlider extends ConsumerWidget {
         duration: const Duration(milliseconds: 300),
         curve: Curves.decelerate,
         child: Container(
-          height: 210,
+          height: 240,
           width: 260,
           decoration: BoxDecoration(
             color: Colors.white,
@@ -36,7 +39,7 @@ class HomeSlider extends ConsumerWidget {
           ),
           child: Column(
             children: [
-              const SizedBox(height: 70),
+              const SizedBox(height: 60),
               ListTile(
                 leading: const Icon(
                   Icons.account_circle_rounded,
@@ -54,6 +57,20 @@ class HomeSlider extends ConsumerWidget {
                 ),
                 title: Text(
                   "Paramètres".hardcoded,
+                  style: const TextStyle(color: AppColors.home),
+                ),
+              ),
+              ListTile(
+                onTap: () {
+                  controller.signOut();
+                  animationController.toggleSlider();
+                },
+                leading: const Icon(
+                  Icons.power_settings_new_rounded,
+                  color: AppColors.home,
+                ),
+                title: Text(
+                  "Déconnexion".hardcoded,
                   style: const TextStyle(color: AppColors.home),
                 ),
               ),
