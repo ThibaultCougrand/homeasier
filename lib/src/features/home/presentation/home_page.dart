@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/auth/application/providers/auth_providers.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_grid.dart';
-import 'package:homeasier/src/features/home/presentation/components/home_post_it.dart';
+import 'package:homeasier/src/features/home/presentation/components/home_post_it_button.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_burger.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
-import 'package:homeasier/src/widgets/custom_icons_icons.dart';
 import 'package:homeasier/src/widgets/image_header.dart';
 
 class HomePage extends ConsumerWidget {
@@ -42,9 +40,12 @@ class HomePage extends ConsumerWidget {
                   ),
                   const HomeSlider(),
                   Positioned(
-                    top: 20,
+                    top: 16,
                     right: 20,
-                    child: HomePostIt(openH: headerHeight, openW: headerwidth),
+                    child: HomePostItButton(
+                      openH: headerHeight - 16,
+                      openW: headerwidth - 36,
+                    ),
                   ),
                   Positioned(
                     top: 0,

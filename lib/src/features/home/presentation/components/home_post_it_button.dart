@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/home/presentation/animations/home_post_it_animation.dart';
+import 'package:homeasier/src/features/home/presentation/components/home_post_it_content.dart';
 import 'package:homeasier/src/widgets/custom_icons_icons.dart';
 
-class HomePostIt extends ConsumerWidget {
-  const HomePostIt({super.key, required this.openH, required this.openW});
+class HomePostItButton extends ConsumerWidget {
+  const HomePostItButton({super.key, required this.openH, required this.openW});
 
   final double openH;
   final double openW;
@@ -27,17 +28,23 @@ class HomePostIt extends ConsumerWidget {
       child: SizedBox(
         height: 50,
         width: 50,
-        child: GestureDetector(
-          onTap: () => animationController.toogleAnim(
-            openH - 20,
-            openW - 40,
-            animationDuration,
-          ),
-          child: const Icon(
-            CustomIcons.postit,
-            color: Colors.white,
-          ),
-        ),
+        child: animationValue.isOpen
+            ? HomePostItContent(
+                openH: openH,
+                openW: openW,
+                animationDuration: animationDuration,
+              )
+            : GestureDetector(
+                onTap: () => animationController.toogleAnim(
+                  openH,
+                  openW,
+                  animationDuration,
+                ),
+                child: const Icon(
+                  CustomIcons.postit,
+                  color: Colors.white,
+                ),
+              ),
       ),
     );
   }
