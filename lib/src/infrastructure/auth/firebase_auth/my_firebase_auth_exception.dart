@@ -7,6 +7,9 @@ extension MyFirebaseAuthException on FirebaseAuthException {
   /// Méthode pour convertir une Exception FirebaseAuth en AppException
   IAppException toAuthException() {
     switch (code) {
+      case 'INVALID_LOGIN_CREDENTIALS':
+        return AuthException.invalidCredential();
+      
       case 'email-already-in-use':
         return AuthException.emailAlreadyInUse();
 

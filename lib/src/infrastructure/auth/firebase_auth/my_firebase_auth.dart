@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth_exception.dart';
 import 'package:homeasier/src/infrastructure/auth/google_sign_in/my_google_sign_in.dart';
@@ -135,6 +136,8 @@ class MyFirebaseAuth implements IAuth {
       return false;
     } on FirebaseAuthException catch (e) {
       throw e.toAuthException();
+    } on AuthException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
