@@ -80,7 +80,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             Align(
               alignment: Alignment.centerRight,
               child: AuthTextButton(
-                onPressed: () => state.isLoading
+                onPressed: () => !state.isLoading
                     ? router.pushNamed(context, AppRoute.password.name)
                     : null,
                 color: AppColors.login,
