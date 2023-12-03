@@ -28,6 +28,9 @@ class HomePage extends ConsumerWidget {
           builder: (context, constraints) {
             final double headerHeight = constraints.maxHeight / 3.2;
             final double headerwidth = constraints.maxWidth;
+            final double postItHeigh =
+                headerHeight - 16 >= 220 ? headerHeight - 16 : 220;
+            final postItWidth = headerwidth - 36;
 
             return SizedBox(
               height: constraints.maxHeight,
@@ -43,8 +46,8 @@ class HomePage extends ConsumerWidget {
                     top: 16,
                     right: 20,
                     child: HomePostItButton(
-                      openH: headerHeight - 16,
-                      openW: headerwidth - 36,
+                      openH: postItHeigh,
+                      openW: postItWidth,
                     ),
                   ),
                   Positioned(

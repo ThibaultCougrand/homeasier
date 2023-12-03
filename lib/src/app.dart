@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/app_localization_context.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
@@ -25,18 +26,18 @@ class MyApp extends ConsumerWidget {
         onGenerateTitle: (BuildContext context) => context.loc.appTitle,
         theme: ThemeData(
           useMaterial3: true,
-          /*primarySwatch: Colors.grey,
-          appBarTheme: const AppBarTheme(
-            backgroundColor: Colors.black87,
-            foregroundColor: Colors.white,
-            elevation: 0,
-          ),
+          //primarySwatch: Colors.grey,
+          // appBarTheme: const AppBarTheme(
+          //   backgroundColor: Colors.black87,
+          //   foregroundColor: Colors.white,
+          //   elevation: 0,
+          // ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black, // background (button) color
-              foregroundColor: Colors.white, // foreground (text) color
+              backgroundColor: Colors.white, // background (button) color
+              foregroundColor: AppColors.home, // foreground (text) color
             ),
-          ),*/
+          ),
         ),
       ),
     );

@@ -7,29 +7,33 @@ part 'home_post_it_animation.freezed.dart';
 part 'home_post_it_animation.g.dart';
 
 @riverpod
-class HomePostItAnimation extends _$HomePostItAnimation {
+class HomePostItContainerAnimation extends _$HomePostItContainerAnimation {
   @override
-  HomePostItAnimationValue build() {
-    return HomePostItAnimationValue(isOpen: false, height: 50, width: 50);
+  HomePostItContainerAnimationValue build() {
+    return HomePostItContainerAnimationValue(onTransit: false, isOpen: false, height: 50, width: 50);
   }
 
   void toogleAnim(double openH, double openW, Duration duration) {
     if (state.isOpen) {
-      state = state.copyWith(isOpen: false, height: 50, width: 50);
-    } else {
-      state = state.copyWith(height: openH, width: openW);
+      state = state.copyWith(onTransit: true, height: 50, width: 50);
       Timer(duration, () {
-        state = state.copyWith(isOpen: true);
+        state = state.copyWith(onTransit: false, isOpen: false);
+      });
+    } else {
+      state = state.copyWith(onTransit: true, height: openH, width: openW);
+      Timer(duration, () {
+        state = state.copyWith(onTransit: false, isOpen: true);
       });
     }
   }
 }
 
 @freezed
-class HomePostItAnimationValue with _$HomePostItAnimationValue {
-  factory HomePostItAnimationValue({
+class HomePostItContainerAnimationValue with _$HomePostItContainerAnimationValue {
+  factory HomePostItContainerAnimationValue({
+    required bool onTransit,
     required bool isOpen,
     required double height,
     required double width,
-  }) = _HomePostItAnimationValue;
+  }) = _HomePostItContainerAnimationValue;
 }
