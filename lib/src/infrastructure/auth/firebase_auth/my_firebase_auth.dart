@@ -85,7 +85,6 @@ class MyFirebaseAuth implements IAuth {
         password: password,
       );
     } on FirebaseAuthException catch (e) {
-      print(e);
       // INVALID_LOGIN_CREDENTIALS
       // An internal error has occurred. [ INVALID_LOGIN_CREDENTIALS ]
       throw e.toAuthException();
@@ -149,7 +148,7 @@ class MyFirebaseAuth implements IAuth {
 
       ///* Mise à jour du pseudo user
       if (user != null) {
-        user.updateDisplayName(username);
+        await user.updateDisplayName(username);
         return true;
       }
       return false;

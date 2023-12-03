@@ -34,7 +34,7 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<void> login(String email, String password) async {
     try {
-      ref.read(authProvider).loginWithEmail(email, password);
+      await ref.read(authProvider).loginWithEmail(email, password);
     } on IAppException {
       rethrow;
     } catch (e) {
@@ -46,7 +46,7 @@ class AuthRepository implements IAuthRepository {
   Future<void> register(
       String email, String password, String displayName) async {
     try {
-      ref.read(authProvider).registerWithEmail(email, password, displayName);
+      await ref.read(authProvider).registerWithEmail(email, password, displayName);
     } on IAppException {
       rethrow;
     } catch (e) {
@@ -68,7 +68,7 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<bool> googleUpdateUsername(String username) async {
     try {
-      return ref.read(authProvider).updateUsername(username);
+      return await ref.read(authProvider).updateUsername(username);
     } on IAppException {
       rethrow;
     } catch (e) {
@@ -88,7 +88,7 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<void> signout() async {
     try {
-      ref.read(authProvider).signout();
+      await ref.read(authProvider).signout();
     } on IAppException {
       rethrow;
     } catch (e) {
