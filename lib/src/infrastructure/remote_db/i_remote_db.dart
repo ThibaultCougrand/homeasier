@@ -1,4 +1,3 @@
-import 'package:homeasier/src/infrastructure/remote_db/firestore/app_document.dart';
 import 'package:homeasier/src/infrastructure/remote_db/firestore/my_firestore.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -9,10 +8,11 @@ enum RequestedCollection {
 }
 
 abstract class IRemoteDb {
-  Future<List<AppDocument>> getDocsByUser(String userId, String collection);
-  Future<List<AppDocument>> getDocsBySharedUser(
+  Future<List<Map<String, dynamic>>> getDocsByUser(
       String userId, String collection);
-  Future<List<AppDocument>> getDocsToSubCollection(
+  Future<List<Map<String, dynamic>>> getDocsBySharedUser(
+      String userId, String collection);
+  Future<List<Map<String, dynamic>>> getDocsToSubCollection(
       String collection, String documentId, String subCollection);
 }
 

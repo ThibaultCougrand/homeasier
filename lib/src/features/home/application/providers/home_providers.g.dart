@@ -22,12 +22,12 @@ final homeGridOrderProvider =
 );
 
 typedef _$HomeGridOrder = AsyncNotifier<List<int>>;
-String _$postItListHash() => r'0f6547ebc6bcebf06fb34214018c5c7a040c4d04';
+String _$postItListHash() => r'a0c5e7d846836f7d197349eb0944b1a8f0ee80d7';
 
 /// See also [PostItList].
 @ProviderFor(PostItList)
 final postItListProvider =
-    AutoDisposeAsyncNotifierProvider<PostItList, List<PostIt>>.internal(
+    AsyncNotifierProvider<PostItList, List<PostIt>>.internal(
   PostItList.new,
   name: r'postItListProvider',
   debugGetCreateSourceHash:
@@ -36,6 +36,6 @@ final postItListProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$PostItList = AutoDisposeAsyncNotifier<List<PostIt>>;
+typedef _$PostItList = AsyncNotifier<List<PostIt>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

@@ -22,7 +22,7 @@ class HomeGridOrder extends _$HomeGridOrder {
   }
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 class PostItList extends _$PostItList {
   @override
   FutureOr<List<PostIt>> build() {

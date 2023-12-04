@@ -1,14 +1,28 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
-import 'package:homeasier/src/infrastructure/remote_db/firestore/app_document.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
 class MyFirestore implements IRemoteDb {
+  Map<String, dynamic> _serializeDocument(DocumentSnapshot doc) {
+    final document = <String, dynamic>{};
+    document['id'] = doc.id;
+    (doc.data() as Map<String, dynamic>).forEach((key, value) {
+      if (value is Timestamp) {
+        document[key] = value.toDate().toString();
+      } else {
+        document[key] = value;
+      }
+    });
+    return document;
+  }
+
   @override
-  Future<List<AppDocument>> getDocsByUser(
-      String userId, String collection) async {
+  Future<List<Map<String, dynamic>>> getDocsByUser(
+    String userId,
+    String collection,
+  ) async {
     try {
-      final result = <AppDocument>[];
+      final result = <Map<String, dynamic>>[];
 
       final snapshot = await FirebaseFirestore.instance
           .collection(collection)
@@ -16,7 +30,7 @@ class MyFirestore implements IRemoteDb {
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
-        result.add(AppDocument(doc.id, doc.data() as Map<String, dynamic>));
+        result.add(_serializeDocument(doc));
       }
 
       return result;
@@ -26,9 +40,12 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<List<AppDocument>> getDocsBySharedUser(String userId, String collection) async {
+  Future<List<Map<String, dynamic>>> getDocsBySharedUser(
+    String userId,
+    String collection,
+  ) async {
     try {
-      final result = <AppDocument>[];
+      final result = <Map<String, dynamic>>[];
 
       final snapshot = await FirebaseFirestore.instance
           .collection(collection)
@@ -36,7 +53,7 @@ class MyFirestore implements IRemoteDb {
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
-        result.add(AppDocument(doc.id, doc.data() as Map<String, dynamic>));
+        result.add(_serializeDocument(doc));
       }
 
       return result;
@@ -46,10 +63,13 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<List<AppDocument>> getDocsToSubCollection(
-      String collection, String documentId, String subCollection) async {
+  Future<List<Map<String, dynamic>>> getDocsToSubCollection(
+    String collection,
+    String documentId,
+    String subCollection,
+  ) async {
     try {
-      final result = <AppDocument>[];
+      final result = <Map<String, dynamic>>[];
 
       final snapshot = await FirebaseFirestore.instance
           .collection(collection)
@@ -58,7 +78,9 @@ class MyFirestore implements IRemoteDb {
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
-        result.add(AppDocument(doc.id, doc.data() as Map<String, dynamic>));
+        final document = _serializeDocument(doc);
+        document['parentId'] = documentId;
+        result.add(document);
       }
 
       return result;

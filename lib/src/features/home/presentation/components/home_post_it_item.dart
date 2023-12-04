@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
+import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 class HomePostItItem extends StatelessWidget {
   const HomePostItItem({super.key, required this.postIt});
@@ -107,7 +108,7 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: !widget.isNew && widget.postIt != null
-                      ? Text(widget.postIt!.author)
+                      ? Text("Par ".hardcoded + widget.postIt!.author)
                       : Container(),
                 ),
               ),

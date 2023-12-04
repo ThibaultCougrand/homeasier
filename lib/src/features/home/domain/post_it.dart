@@ -11,7 +11,7 @@ class PostIt with _$PostIt {
     required String text,
     required String author,
     required DateTime updatedAt,
-
+    required String parentId,
   }) = _PostIt;
 
   factory PostIt.fromJson(Map<String, dynamic> json) => _$PostItFromJson(json);
