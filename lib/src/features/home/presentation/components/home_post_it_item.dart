@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
-import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/features/home/domain/post_it.dart';
 
 class HomePostItItem extends StatelessWidget {
-  const HomePostItItem({super.key, required this.text});
+  const HomePostItItem({super.key, required this.postIt});
 
-  final String text;
+  final PostIt postIt;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => showDialog(
         context: context,
-        builder: (context) => HomeBigPostItItem(text: text),
+        builder: (context) => HomeBigPostItItem(postIt: postIt),
       ),
+      // TODO : mettre en place l'animation D&D pour delete
+      onVerticalDragStart: (details) {},
+      onVerticalDragCancel: () {},
+      onVerticalDragEnd: (details) {},
       child: Container(
         height: 100,
         width: 110,
@@ -22,7 +26,7 @@ class HomePostItItem extends StatelessWidget {
         color: AppColors.budget,
         child: Center(
             child: Text(
-          text,
+          postIt.text,
           textAlign: TextAlign.center,
         )),
       ),
@@ -31,9 +35,13 @@ class HomePostItItem extends StatelessWidget {
 }
 
 class HomeBigPostItItem extends StatefulWidget {
-  const HomeBigPostItItem({super.key, required this.text, this.isNew = false});
+  const HomeBigPostItItem({
+    super.key,
+    this.postIt,
+    this.isNew = false,
+  });
 
-  final String text;
+  final PostIt? postIt;
   final bool isNew;
 
   @override
@@ -45,7 +53,9 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
 
   @override
   void initState() {
-    textController.text = widget.text;
+    if (!widget.isNew && widget.postIt != null) {
+      textController.text = widget.postIt!.text;
+    }
     super.initState();
   }
 
@@ -96,8 +106,9 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
                 padding: const EdgeInsets.all(10),
                 child: Align(
                   alignment: Alignment.centerRight,
-                  child:
-                      widget.isNew ? Container() : Text("Signature".hardcoded),
+                  child: !widget.isNew && widget.postIt != null
+                      ? Text(widget.postIt!.author)
+                      : Container(),
                 ),
               ),
             ],

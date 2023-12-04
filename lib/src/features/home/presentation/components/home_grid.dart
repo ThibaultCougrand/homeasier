@@ -56,6 +56,7 @@ class HomeGrid extends ConsumerWidget {
           ),
         );
       },
+      // TODO : erreur custom
       error: (error, stackTrace) => Container(),
       loading: () => const Center(child: CircularProgressIndicator()),
     );

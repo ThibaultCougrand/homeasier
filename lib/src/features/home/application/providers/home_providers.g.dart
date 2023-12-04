@@ -22,5 +22,20 @@ final homeGridOrderProvider =
 );
 
 typedef _$HomeGridOrder = AsyncNotifier<List<int>>;
+String _$postItListHash() => r'0f6547ebc6bcebf06fb34214018c5c7a040c4d04';
+
+/// See also [PostItList].
+@ProviderFor(PostItList)
+final postItListProvider =
+    AutoDisposeAsyncNotifierProvider<PostItList, List<PostIt>>.internal(
+  PostItList.new,
+  name: r'postItListProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$postItListHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$PostItList = AutoDisposeAsyncNotifier<List<PostIt>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

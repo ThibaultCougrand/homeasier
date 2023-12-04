@@ -1,0 +1,21 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'post_it.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_$_PostIt _$$_PostItFromJson(Map<String, dynamic> json) => _$_PostIt(
+      id: json['id'] as String? ?? "",
+      text: json['text'] as String,
+      author: json['author'] as String,
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
+    );
+
+Map<String, dynamic> _$$_PostItToJson(_$_PostIt instance) => <String, dynamic>{
+      'id': instance.id,
+      'text': instance.text,
+      'author': instance.author,
+      'updatedAt': instance.updatedAt.toIso8601String(),
+    };

@@ -15,6 +15,10 @@ class HomeController extends _$HomeController {
     state = await AsyncValue.guard(() => useCase.execute(oldIndex, newIndex));
   }
 
+  Future<void> createPostIt(String text) async {
+  
+  }
+
   Future<void> signOut() async {
     final repo = ref.read(authRepositoryProvider);
     state = const AsyncValue.loading();
