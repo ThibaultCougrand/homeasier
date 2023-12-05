@@ -9,6 +9,13 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   HomePostItRemoteRepository(this.ref);
 
   final Ref ref;
+  static const String collection = "post-it";
+  String? myParentDocId;
+
+  @override
+  String? getMyParentDocId() {
+    return myParentDocId;
+  }
 
   @override
   Future<List<PostIt>> fetchPostIt() async {
@@ -17,16 +24,20 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
 
       final user = ref.read(authRepositoryProvider).getUser();
       if (user != null) {
-        final myPostItDoc =
-            await ref.read(remoteDbProvider).getDocsByUser(user.uid, 'post-it');
+        final myPostItDoc = await ref
+            .read(remoteDbProvider)
+            .getDocsByUser(user.uid, collection);
+
+        myParentDocId = myPostItDoc.first['id'];
+
         final mySharedPostItDoc = await ref
             .read(remoteDbProvider)
-            .getDocsBySharedUser(user.uid, 'post-it');
+            .getDocsBySharedUser(user.uid, collection);
 
         for (Map<String, dynamic> doc in myPostItDoc + mySharedPostItDoc) {
           final list = await ref
               .read(remoteDbProvider)
-              .getDocsToSubCollection('post-it', doc['id'], 'post-it');
+              .getDocsToSubCollection(collection, doc['id'], collection);
 
           for (Map<String, dynamic> doc in list) {
             allPostIt.add(PostIt.fromJson(doc));
@@ -35,6 +46,49 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
       }
 
       return allPostIt;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<String> setPostIt(PostIt postIt) async {
+    try {
+      final data = <String, dynamic>{
+        'text': postIt.text,
+        'author': postIt.author,
+        'updatedAt': postIt.updatedAt,
+      };
+
+      return await ref
+          .read(remoteDbProvider)
+          .setDocToSubCollection(collection, postIt.parentId, collection, data);
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> updatePostIt(PostIt postIt) async {
+    try {
+      final data = <String, dynamic>{
+        'text': postIt.text,
+        'author': postIt.author,
+        'updatedAt': postIt.updatedAt,
+      };
+
+      await ref.read(remoteDbProvider).updateDocToSubCollection(
+          collection, postIt.parentId, collection, postIt.id, data);
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> deletePostIt(PostIt postIt) async {
+    try {
+      ref.read(remoteDbProvider).deleteDocToSubCollection(
+          collection, postIt.parentId, collection, postIt.id);
     } catch (e) {
       throw AppException.unknownError();
     }

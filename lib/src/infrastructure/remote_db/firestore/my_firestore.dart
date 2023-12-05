@@ -3,6 +3,12 @@ import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
 class MyFirestore implements IRemoteDb {
+  MyFirestore() {
+    db = FirebaseFirestore.instance;
+  }
+
+  late FirebaseFirestore db;
+
   Map<String, dynamic> _serializeDocument(DocumentSnapshot doc) {
     final document = <String, dynamic>{};
     document['id'] = doc.id;
@@ -24,7 +30,7 @@ class MyFirestore implements IRemoteDb {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await FirebaseFirestore.instance
+      final snapshot = await db
           .collection(collection)
           .where('userId', isEqualTo: userId)
           .get();
@@ -47,7 +53,7 @@ class MyFirestore implements IRemoteDb {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await FirebaseFirestore.instance
+      final snapshot = await db
           .collection(collection)
           .where('sharedWith', arrayContains: userId)
           .get();
@@ -71,7 +77,7 @@ class MyFirestore implements IRemoteDb {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await FirebaseFirestore.instance
+      final snapshot = await db
           .collection(collection)
           .doc(documentId)
           .collection(subCollection)
@@ -84,6 +90,102 @@ class MyFirestore implements IRemoteDb {
       }
 
       return result;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<String> setDocToCollection(
+    String collection,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      final newDoc = await db.collection(collection).add(data);
+      return newDoc.id;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<String> setDocToSubCollection(
+    String collection,
+    String documentId,
+    String subCollection,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      final newDoc = await db
+          .collection(collection)
+          .doc(documentId)
+          .collection(subCollection)
+          .add(data);
+      return newDoc.id;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> updateDocToCollection(
+    String collection,
+    String documentId,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      await db.collection(collection).doc(documentId).set(data);
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> updateDocToSubCollection(
+    String collection,
+    String parentDocumentId,
+    String subCollection,
+    String documentId,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      await db
+          .collection(collection)
+          .doc(parentDocumentId)
+          .collection(subCollection)
+          .doc(documentId)
+          .set(data);
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> deleteDocToCollection(
+    String collection,
+    String documentId,
+  ) async {
+    try {
+      await db.collection(collection).doc(documentId).delete();
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> deleteDocToSubCollection(
+    String collection,
+    String parentDocumentId,
+    String subCollection,
+    String documentId,
+  ) async {
+    try {
+      await db
+          .collection(collection)
+          .doc(parentDocumentId)
+          .collection(subCollection)
+          .doc(documentId)
+          .delete();
     } catch (e) {
       throw AppException.unknownError();
     }

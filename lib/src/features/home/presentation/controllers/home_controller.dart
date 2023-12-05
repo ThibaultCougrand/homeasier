@@ -1,4 +1,5 @@
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
+import 'package:homeasier/src/features/home/application/use_case/add_post_it_use_case.dart';
 import 'package:homeasier/src/features/home/application/use_case/reorder_home_grid_use_case.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -15,8 +16,10 @@ class HomeController extends _$HomeController {
     state = await AsyncValue.guard(() => useCase.execute(oldIndex, newIndex));
   }
 
-  Future<void> createPostIt(String text) async {
-  
+  Future<void> addPostIt(String text) async {
+    final useCase = ref.read(addPostItUseCaseProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() => useCase.execute(text));
   }
 
   Future<void> signOut() async {

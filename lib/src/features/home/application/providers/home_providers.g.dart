@@ -22,7 +22,7 @@ final homeGridOrderProvider =
 );
 
 typedef _$HomeGridOrder = AsyncNotifier<List<int>>;
-String _$postItListHash() => r'a0c5e7d846836f7d197349eb0944b1a8f0ee80d7';
+String _$postItListHash() => r'd53b0aad33514bc227d00dbe0ccabee8a94a16c2';
 
 /// See also [PostItList].
 @ProviderFor(PostItList)

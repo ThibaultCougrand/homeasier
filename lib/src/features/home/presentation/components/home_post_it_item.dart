@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
+import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
+import 'package:homeasier/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/utils/async_value_ui.dart';
 
 class HomePostItItem extends StatelessWidget {
   const HomePostItItem({super.key, required this.postIt});
@@ -35,7 +39,7 @@ class HomePostItItem extends StatelessWidget {
   }
 }
 
-class HomeBigPostItItem extends StatefulWidget {
+class HomeBigPostItItem extends ConsumerStatefulWidget {
   const HomeBigPostItItem({
     super.key,
     this.postIt,
@@ -46,10 +50,11 @@ class HomeBigPostItItem extends StatefulWidget {
   final bool isNew;
 
   @override
-  State<HomeBigPostItItem> createState() => _HomeBigPostItItemState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _HomeBigPostItItemState();
 }
 
-class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
+class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
   final textController = TextEditingController();
 
   @override
@@ -62,6 +67,13 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(
+      homeControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.home),
+    );
+    final controller = ref.read(homeControllerProvider.notifier);
+    final state = ref.watch(homeControllerProvider);
+
     return SimpleDialog(
       backgroundColor: Colors.transparent,
       children: [
@@ -80,11 +92,21 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
                       icon: const Icon(Icons.delete_rounded),
                     )
                   else
-                    Container(),
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.check_rounded),
-                  ),
+                    gapH48,
+                  if (textController.text.isNotEmpty)
+                    IconButton(
+                      onPressed: () async {
+                        if (widget.isNew && !state.isLoading) {
+                          await controller.addPostIt(textController.text);
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.check_rounded),
+                    )
+                  else
+                    gapH48,
                 ],
               ),
               Padding(
@@ -93,6 +115,11 @@ class _HomeBigPostItItemState extends State<HomeBigPostItItem> {
                 child: Center(
                   child: TextField(
                     controller: textController,
+                    onChanged: (value) {
+                      if (value.isEmpty || value.length == 1) {
+                        setState(() {});
+                      }
+                    },
                     textAlign: TextAlign.center,
                     minLines: 5,
                     maxLines: 8,

@@ -29,12 +29,24 @@ class PostItList extends _$PostItList {
     return init();
   }
 
-  Future<List<PostIt>> init() async {
-    final repo = ref.read(homePostItRemoteRepositoryProvider);
-    return repo.fetchPostIt();
+  List<PostIt> _sortList(List<PostIt> list) {
+    list.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return list;
   }
 
-  void change(List<PostIt> newValue) {
-    state = AsyncValue.data(newValue);
+  Future<List<PostIt>> init() async {
+    final repo = ref.read(homePostItRemoteRepositoryProvider);
+    final list = await repo.fetchPostIt();
+    _sortList(list);
+    return list;
+  }
+
+  void addPostIt(PostIt newPostIt) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.add(newPostIt);
+      state = AsyncValue.data(stateCopy);
+      _sortList(state.value!);
+    }
   }
 }

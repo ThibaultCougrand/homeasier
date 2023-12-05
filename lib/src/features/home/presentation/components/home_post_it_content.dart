@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/home/application/providers/home_providers.dart';
 import 'package:homeasier/src/features/home/presentation/animations/home_post_it_animation.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_post_it_item.dart';
@@ -36,14 +37,20 @@ class HomePostItContent extends ConsumerWidget {
                 color: Colors.transparent,
               ),
               ElevatedButton.icon(
-                onPressed: () => showDialog(
-                  context: context,
-                  builder: (context) => const HomeBigPostItItem(
-                    isNew: true,
-                  ),
-                ),
+                onPressed: () {
+                  if (postItList.hasValue) {
+                    showDialog(
+                      context: context,
+                      builder: (context) => const HomeBigPostItItem(
+                        isNew: true,
+                      ),
+                    );
+                  }
+                },
                 icon: const Icon(Icons.add_rounded),
-                label: Text("Nouveau Post-it".hardcoded),
+                label: postItList.isLoading
+                    ? const CircularProgressIndicator(color: AppColors.home)
+                    : Text("Nouveau Post-it".hardcoded),
               ),
               IconButton(
                 onPressed: () => animationController.toogleAnim(
