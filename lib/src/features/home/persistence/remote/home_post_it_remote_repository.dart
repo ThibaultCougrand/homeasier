@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';

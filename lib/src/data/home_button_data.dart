@@ -4,12 +4,13 @@ import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 class HomeButtonData {
-  HomeButtonData(this.id, this.name, this.color, this.icon, this.route);
+  HomeButtonData(this.id, this.name, this.color, this.icon, this.route, this.isDisabled);
   final int id;
   final String name;
   final Color color;
   final IconData icon;
   final String route;
+  final bool isDisabled;
 
   static List<HomeButtonData> get getDatas {
     return [
@@ -19,6 +20,7 @@ class HomeButtonData {
         AppColors.shopping,
         Icons.shopping_cart_outlined,
         AppRoute.shopping.name,
+        false,
       ),
       HomeButtonData(
         2,
@@ -26,6 +28,7 @@ class HomeButtonData {
         AppColors.calendar,
         Icons.calendar_month_outlined,
         AppRoute.calendar.name,
+        true,
       ),
       HomeButtonData(
         3,
@@ -33,6 +36,7 @@ class HomeButtonData {
         AppColors.task,
         Icons.task_alt_outlined,
         AppRoute.task.name,
+        true,
       ),
       HomeButtonData(
         4,
@@ -40,6 +44,7 @@ class HomeButtonData {
         AppColors.recipe,
         Icons.local_dining_outlined,
         AppRoute.recipe.name,
+        true,
       ),
       HomeButtonData(
         5,
@@ -47,6 +52,7 @@ class HomeButtonData {
         AppColors.budget,
         Icons.euro_outlined,
         AppRoute.budget.name,
+        true,
       ),
       HomeButtonData(
         6,
@@ -54,6 +60,7 @@ class HomeButtonData {
         AppColors.birthday,
         Icons.cake_outlined,
         AppRoute.birthday.name,
+        true,
       ),
       HomeButtonData(
         7,
@@ -61,6 +68,7 @@ class HomeButtonData {
         AppColors.contact,
         Icons.contact_page_outlined,
         AppRoute.contact.name,
+        true,
       ),
       HomeButtonData(
         8,
@@ -68,6 +76,7 @@ class HomeButtonData {
         AppColors.friends,
         Icons.group_outlined,
         AppRoute.friends.name,
+        true,
       ),
     ];
   }

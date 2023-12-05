@@ -48,9 +48,12 @@ class HomeGrid extends ConsumerWidget {
               return HomeButton(
                 key: ValueKey(thisItem.id),
                 title: thisItem.name,
-                color: thisItem.color,
+                color:
+                    thisItem.isDisabled ? AppColors.disabled : thisItem.color,
                 icon: thisItem.icon,
-                onPressed: () => router.pushNamed(context, thisItem.route),
+                onPressed: () => thisItem.isDisabled
+                    ? null
+                    : router.pushNamed(context, thisItem.route),
               );
             },
           ),
