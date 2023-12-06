@@ -100,7 +100,9 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
                     )
                   else
                     gapH48,
-                  if (textController.text.isNotEmpty)
+                  if ((widget.isNew && textController.text.isNotEmpty) ||
+                      (widget.postIt != null &&
+                          widget.postIt!.text != textController.text))
                     IconButton(
                       onPressed: () async {
                         if (widget.isNew && !state.isLoading) {
@@ -131,9 +133,7 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
                   child: TextField(
                     controller: textController,
                     onChanged: (value) {
-                      if (value.isEmpty || value.length == 1) {
                         setState(() {});
-                      }
                     },
                     textAlign: TextAlign.center,
                     minLines: 5,

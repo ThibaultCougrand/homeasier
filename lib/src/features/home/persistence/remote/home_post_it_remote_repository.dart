@@ -12,6 +12,14 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   static const String collection = "post-it";
   String? myParentDocId;
 
+  Future<String> _createDocPostItParent(String uid) async {
+    final data = <String, dynamic>{
+      "userId": uid,
+      "sharedWith": [],
+    };
+    return ref.read(remoteDbProvider).setDocToCollection(collection, data);
+  }
+
   @override
   String? getMyParentDocId() {
     return myParentDocId;
@@ -28,7 +36,11 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
             .read(remoteDbProvider)
             .getDocsByUser(user.uid, collection);
 
-        myParentDocId = myPostItDoc.first['id'];
+        if (myPostItDoc.isNotEmpty) {
+          myParentDocId = myPostItDoc.first['id'];
+        } else {
+          myParentDocId = await _createDocPostItParent(user.uid);
+        }
 
         final mySharedPostItDoc = await ref
             .read(remoteDbProvider)
