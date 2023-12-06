@@ -86,9 +86,16 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  if (!widget.isNew)
+                  if (!widget.isNew && widget.postIt != null)
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        if (!state.isLoading) {
+                          controller.deletePostIt(widget.postIt!);
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        }
+                      },
                       icon: const Icon(Icons.delete_rounded),
                     )
                   else
@@ -98,6 +105,14 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
                       onPressed: () async {
                         if (widget.isNew && !state.isLoading) {
                           await controller.addPostIt(textController.text);
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        } else if (!widget.isNew &&
+                            widget.postIt != null &&
+                            !state.isLoading) {
+                          await controller.updatePostIt(
+                              textController.text, widget.postIt!);
                           if (context.mounted) {
                             Navigator.pop(context);
                           }

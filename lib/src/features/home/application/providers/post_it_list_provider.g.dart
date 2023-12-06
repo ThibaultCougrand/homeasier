@@ -1,0 +1,25 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'post_it_list_provider.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+String _$postItListHash() => r'b3da135c34d4baeb7bca28d70b4987cd81515799';
+
+/// See also [PostItList].
+@ProviderFor(PostItList)
+final postItListProvider =
+    AsyncNotifierProvider<PostItList, List<PostIt>>.internal(
+  PostItList.new,
+  name: r'postItListProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$postItListHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$PostItList = AsyncNotifier<List<PostIt>>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

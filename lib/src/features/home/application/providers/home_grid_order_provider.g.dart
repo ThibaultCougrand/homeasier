@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'home_providers.dart';
+part of 'home_grid_order_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -22,20 +22,5 @@ final homeGridOrderProvider =
 );
 
 typedef _$HomeGridOrder = AsyncNotifier<List<int>>;
-String _$postItListHash() => r'd53b0aad33514bc227d00dbe0ccabee8a94a16c2';
-
-/// See also [PostItList].
-@ProviderFor(PostItList)
-final postItListProvider =
-    AsyncNotifierProvider<PostItList, List<PostIt>>.internal(
-  PostItList.new,
-  name: r'postItListProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$postItListHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$PostItList = AsyncNotifier<List<PostIt>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

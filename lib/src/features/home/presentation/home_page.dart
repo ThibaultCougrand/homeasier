@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/auth/application/providers/auth_providers.dart';
-import 'package:homeasier/src/features/home/application/providers/home_providers.dart';
+import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_grid.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_post_it_button.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';

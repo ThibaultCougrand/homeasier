@@ -1,26 +1,8 @@
 import 'package:homeasier/src/features/home/domain/post_it.dart';
-import 'package:homeasier/src/features/home/persistence/local/i_home_grid_order_local_repository.dart';
 import 'package:homeasier/src/features/home/persistence/remote/i_home_post_it_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'home_providers.g.dart';
-
-@Riverpod(keepAlive: true)
-class HomeGridOrder extends _$HomeGridOrder {
-  @override
-  FutureOr<List<int>> build() {
-    return init();
-  }
-
-  Future<List<int>> init() async {
-    final repo = ref.read(homeGridOrderLocalRepositoryProvider);
-    return repo.getHomeGridOrder();
-  }
-
-  void change(List<int> newValue) {
-    state = AsyncValue.data(newValue);
-  }
-}
+part 'post_it_list_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 class PostItList extends _$PostItList {
@@ -47,6 +29,23 @@ class PostItList extends _$PostItList {
       stateCopy.add(newPostIt);
       state = AsyncValue.data(stateCopy);
       _sortList(state.value!);
+    }
+  }
+
+  void updatePostIt(PostIt newPostIt) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy[stateCopy.indexWhere((e) => e.id == newPostIt.id)] = newPostIt;
+      state = AsyncValue.data(stateCopy);
+      _sortList(state.value!);
+    }
+  }
+
+  void deletePostIt(String id) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.removeAt(stateCopy.indexWhere((e) => e.id == id));
+      state = AsyncValue.data(stateCopy);
     }
   }
 }
