@@ -10,12 +10,19 @@ import 'package:homeasier/src/infrastructure/auth/i_auth.dart';
 
 /// Implémentation de Firebase Auth
 class MyFirebaseAuth implements IAuth {
+  MyFirebaseAuth(this.firebaseAuth);
+
+  final FirebaseAuth firebaseAuth;
+
+  int retryCount = 0;
+  final maxRetryCount = 3;
+
   /// Récupère les infos de utilisateur connecté
   @override
   AppUser? getUser() {
     try {
       ///* Récupère l'user Firebase
-      final user = FirebaseAuth.instance.currentUser;
+      final user = firebaseAuth.currentUser;
 
       if (user == null) {
         return null;
@@ -40,7 +47,7 @@ class MyFirebaseAuth implements IAuth {
     StreamController<AppUser?> controller = StreamController();
 
     ///* Factorise l'user du stream
-    FirebaseAuth.instance.authStateChanges().listen((user) {
+    firebaseAuth.authStateChanges().listen((user) {
       if (user != null) {
         controller.add(AppUser(
           uid: user.uid,
@@ -61,7 +68,7 @@ class MyFirebaseAuth implements IAuth {
     StreamController<AppUser?> controller = StreamController();
 
     ///* Factorise l'user du stream
-    FirebaseAuth.instance.userChanges().listen((user) {
+    firebaseAuth.userChanges().listen((user) {
       if (user != null) {
         controller.add(AppUser(
           uid: user.uid,
@@ -81,7 +88,7 @@ class MyFirebaseAuth implements IAuth {
   Future<void> loginWithEmail(String email, String password) async {
     try {
       ///* Login Firebase
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
+      await firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -100,12 +107,19 @@ class MyFirebaseAuth implements IAuth {
       String email, String password, String displayName) async {
     try {
       ///* Register Firebase
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      await firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+      try {
+        await updateUsername(displayName);
+      } catch (e) {
+        await _deleteUserOnRegisterFailed();
+      }
     } on FirebaseAuthException catch (e) {
       throw e.toAuthException();
+    } on AuthException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -126,7 +140,7 @@ class MyFirebaseAuth implements IAuth {
 
       ///* Connexion de l'utilisateur à Firebase
       final userCredential =
-          await FirebaseAuth.instance.signInWithCredential(credential);
+          await firebaseAuth.signInWithCredential(credential);
 
       ///* Première auth avec Google (inscription)
       if (userCredential.additionalUserInfo != null &&
@@ -147,14 +161,15 @@ class MyFirebaseAuth implements IAuth {
   @override
   Future<bool> updateUsername(String username) async {
     try {
-      final user = FirebaseAuth.instance.currentUser;
+      final user = firebaseAuth.currentUser;
 
       ///* Mise à jour du pseudo user
       if (user != null) {
         await user.updateDisplayName(username);
         return true;
+      } else {
+        throw '';
       }
-      return false;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -165,7 +180,7 @@ class MyFirebaseAuth implements IAuth {
   Future<void> resetPassword(String email) async {
     try {
       ///* Envoi d'email mdp oublié
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      await firebaseAuth.sendPasswordResetEmail(email: email);
     } on FirebaseAuthException catch (e) {
       throw e.toAuthException();
     } catch (e) {
@@ -178,9 +193,34 @@ class MyFirebaseAuth implements IAuth {
   Future<void> signout() async {
     try {
       ///* Signout
-      await FirebaseAuth.instance.signOut();
+      await firebaseAuth.signOut();
     } catch (e) {
       throw AppException.unknownError();
+    }
+  }
+
+  Future<void> _deleteUserOnRegisterFailed() async {
+    try {
+      final user = firebaseAuth.currentUser;
+
+      if (user != null) {
+        await user.delete();
+        throw AuthException.userDeletedWhenRegisterFaild();
+      } else {
+        throw AppException.unknownError();
+      }
+    } on AuthException {
+      rethrow;
+    } on AppException {
+      rethrow;
+    } catch (e) {
+      if (retryCount < maxRetryCount) {
+        retryCount++;
+        await _deleteUserOnRegisterFailed();
+      } else {
+        retryCount = 0;
+        throw AuthException.errorDeleteUserWhenRegisterFaild();
+      }
     }
   }
 }

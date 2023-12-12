@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:homeasier/src/features/auth/domain/app_user.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -20,5 +21,5 @@ abstract class IAuth {
 
 @Riverpod(keepAlive: true)
 IAuth auth(AuthRef ref) {
-  return MyFirebaseAuth();
+  return MyFirebaseAuth(FirebaseAuth.instance);
 }

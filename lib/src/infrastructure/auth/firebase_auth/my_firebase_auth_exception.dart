@@ -9,7 +9,7 @@ extension MyFirebaseAuthException on FirebaseAuthException {
     switch (code) {
       case 'INVALID_LOGIN_CREDENTIALS':
         return AuthException.invalidCredential();
-      
+
       case 'email-already-in-use':
         return AuthException.emailAlreadyInUse();
 
@@ -42,6 +42,9 @@ extension MyFirebaseAuthException on FirebaseAuthException {
 
       case 'too-many-requests':
         return AuthException.tooManyRequests();
+
+      case 'requires-recent-login':
+        return AuthException.requiresRecentLogin();
 
       default:
         return AppException.unknownError();

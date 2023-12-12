@@ -28,7 +28,7 @@ class HomeButtonData {
         AppColors.calendar,
         Icons.calendar_month_outlined,
         AppRoute.calendar.name,
-        true,
+        false,
       ),
       HomeButtonData(
         3,

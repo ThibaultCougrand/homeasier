@@ -8,8 +8,17 @@ part 'app_exception.freezed.dart';
 @freezed
 class AppException extends IAppException with _$AppException {
   AppException._();
+
   /// Erreur inconnue
   factory AppException.unknownError() = _UnknownError;
+
+  // @override
+  // String get code {
+  //   return when(
+  //     unknownError: () =>
+  //         "unknown-error",
+  //   );
+  // }
 
   /// Récupère le message associé à l'erreur
   @override

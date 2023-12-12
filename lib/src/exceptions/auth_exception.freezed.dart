@@ -31,6 +31,9 @@ mixin _$AuthException {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -48,6 +51,9 @@ mixin _$AuthException {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -65,6 +71,9 @@ mixin _$AuthException {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -85,6 +94,11 @@ mixin _$AuthException {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -103,6 +117,11 @@ mixin _$AuthException {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -121,6 +140,11 @@ mixin _$AuthException {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -190,6 +214,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return emailAlreadyInUse();
   }
@@ -210,6 +237,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return emailAlreadyInUse?.call();
   }
@@ -230,6 +260,9 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (emailAlreadyInUse != null) {
@@ -256,6 +289,11 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return emailAlreadyInUse(this);
   }
@@ -277,6 +315,11 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return emailAlreadyInUse?.call(this);
   }
@@ -298,6 +341,11 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (emailAlreadyInUse != null) {
@@ -359,6 +407,9 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return credentialAlreadyInUse();
   }
@@ -379,6 +430,9 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return credentialAlreadyInUse?.call();
   }
@@ -399,6 +453,9 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (credentialAlreadyInUse != null) {
@@ -425,6 +482,11 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return credentialAlreadyInUse(this);
   }
@@ -446,6 +508,11 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return credentialAlreadyInUse?.call(this);
   }
@@ -467,6 +534,11 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (credentialAlreadyInUse != null) {
@@ -527,6 +599,9 @@ class _$_InvalidEmail extends _InvalidEmail {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return invalidEmail();
   }
@@ -547,6 +622,9 @@ class _$_InvalidEmail extends _InvalidEmail {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return invalidEmail?.call();
   }
@@ -567,6 +645,9 @@ class _$_InvalidEmail extends _InvalidEmail {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (invalidEmail != null) {
@@ -593,6 +674,11 @@ class _$_InvalidEmail extends _InvalidEmail {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return invalidEmail(this);
   }
@@ -614,6 +700,11 @@ class _$_InvalidEmail extends _InvalidEmail {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return invalidEmail?.call(this);
   }
@@ -635,6 +726,11 @@ class _$_InvalidEmail extends _InvalidEmail {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (invalidEmail != null) {
@@ -695,6 +791,9 @@ class _$_UserDisabled extends _UserDisabled {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return userDisabled();
   }
@@ -715,6 +814,9 @@ class _$_UserDisabled extends _UserDisabled {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return userDisabled?.call();
   }
@@ -735,6 +837,9 @@ class _$_UserDisabled extends _UserDisabled {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (userDisabled != null) {
@@ -761,6 +866,11 @@ class _$_UserDisabled extends _UserDisabled {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return userDisabled(this);
   }
@@ -782,6 +892,11 @@ class _$_UserDisabled extends _UserDisabled {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return userDisabled?.call(this);
   }
@@ -803,6 +918,11 @@ class _$_UserDisabled extends _UserDisabled {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (userDisabled != null) {
@@ -863,6 +983,9 @@ class _$_UserNotFound extends _UserNotFound {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return userNotFound();
   }
@@ -883,6 +1006,9 @@ class _$_UserNotFound extends _UserNotFound {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return userNotFound?.call();
   }
@@ -903,6 +1029,9 @@ class _$_UserNotFound extends _UserNotFound {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (userNotFound != null) {
@@ -929,6 +1058,11 @@ class _$_UserNotFound extends _UserNotFound {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return userNotFound(this);
   }
@@ -950,6 +1084,11 @@ class _$_UserNotFound extends _UserNotFound {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return userNotFound?.call(this);
   }
@@ -971,6 +1110,11 @@ class _$_UserNotFound extends _UserNotFound {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (userNotFound != null) {
@@ -1031,6 +1175,9 @@ class _$_WrongPassword extends _WrongPassword {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return wrongPassword();
   }
@@ -1051,6 +1198,9 @@ class _$_WrongPassword extends _WrongPassword {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return wrongPassword?.call();
   }
@@ -1071,6 +1221,9 @@ class _$_WrongPassword extends _WrongPassword {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (wrongPassword != null) {
@@ -1097,6 +1250,11 @@ class _$_WrongPassword extends _WrongPassword {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return wrongPassword(this);
   }
@@ -1118,6 +1276,11 @@ class _$_WrongPassword extends _WrongPassword {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return wrongPassword?.call(this);
   }
@@ -1139,6 +1302,11 @@ class _$_WrongPassword extends _WrongPassword {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (wrongPassword != null) {
@@ -1199,6 +1367,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return operationNotAllowed();
   }
@@ -1219,6 +1390,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return operationNotAllowed?.call();
   }
@@ -1239,6 +1413,9 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (operationNotAllowed != null) {
@@ -1265,6 +1442,11 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return operationNotAllowed(this);
   }
@@ -1286,6 +1468,11 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return operationNotAllowed?.call(this);
   }
@@ -1307,6 +1494,11 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (operationNotAllowed != null) {
@@ -1367,6 +1559,9 @@ class _$_WeakPassword extends _WeakPassword {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return weakPassword();
   }
@@ -1387,6 +1582,9 @@ class _$_WeakPassword extends _WeakPassword {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return weakPassword?.call();
   }
@@ -1407,6 +1605,9 @@ class _$_WeakPassword extends _WeakPassword {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (weakPassword != null) {
@@ -1433,6 +1634,11 @@ class _$_WeakPassword extends _WeakPassword {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return weakPassword(this);
   }
@@ -1454,6 +1660,11 @@ class _$_WeakPassword extends _WeakPassword {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return weakPassword?.call(this);
   }
@@ -1475,6 +1686,11 @@ class _$_WeakPassword extends _WeakPassword {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (weakPassword != null) {
@@ -1540,6 +1756,9 @@ class _$_AccountExistsWithDifferentCredential
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return accountExistsWithDifferentCredential();
   }
@@ -1560,6 +1779,9 @@ class _$_AccountExistsWithDifferentCredential
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return accountExistsWithDifferentCredential?.call();
   }
@@ -1580,6 +1802,9 @@ class _$_AccountExistsWithDifferentCredential
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (accountExistsWithDifferentCredential != null) {
@@ -1606,6 +1831,11 @@ class _$_AccountExistsWithDifferentCredential
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return accountExistsWithDifferentCredential(this);
   }
@@ -1627,6 +1857,11 @@ class _$_AccountExistsWithDifferentCredential
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return accountExistsWithDifferentCredential?.call(this);
   }
@@ -1648,6 +1883,11 @@ class _$_AccountExistsWithDifferentCredential
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (accountExistsWithDifferentCredential != null) {
@@ -1709,6 +1949,9 @@ class _$_InvalidCredential extends _InvalidCredential {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return invalidCredential();
   }
@@ -1729,6 +1972,9 @@ class _$_InvalidCredential extends _InvalidCredential {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return invalidCredential?.call();
   }
@@ -1749,6 +1995,9 @@ class _$_InvalidCredential extends _InvalidCredential {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (invalidCredential != null) {
@@ -1775,6 +2024,11 @@ class _$_InvalidCredential extends _InvalidCredential {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return invalidCredential(this);
   }
@@ -1796,6 +2050,11 @@ class _$_InvalidCredential extends _InvalidCredential {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return invalidCredential?.call(this);
   }
@@ -1817,6 +2076,11 @@ class _$_InvalidCredential extends _InvalidCredential {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (invalidCredential != null) {
@@ -1877,6 +2141,9 @@ class _$_TooManyRequests extends _TooManyRequests {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return tooManyRequests();
   }
@@ -1897,6 +2164,9 @@ class _$_TooManyRequests extends _TooManyRequests {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return tooManyRequests?.call();
   }
@@ -1917,6 +2187,9 @@ class _$_TooManyRequests extends _TooManyRequests {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (tooManyRequests != null) {
@@ -1943,6 +2216,11 @@ class _$_TooManyRequests extends _TooManyRequests {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return tooManyRequests(this);
   }
@@ -1964,6 +2242,11 @@ class _$_TooManyRequests extends _TooManyRequests {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return tooManyRequests?.call(this);
   }
@@ -1985,6 +2268,11 @@ class _$_TooManyRequests extends _TooManyRequests {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (tooManyRequests != null) {
@@ -2045,6 +2333,9 @@ class _$_GoogleExit extends _GoogleExit {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return googleExit();
   }
@@ -2065,6 +2356,9 @@ class _$_GoogleExit extends _GoogleExit {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return googleExit?.call();
   }
@@ -2085,6 +2379,9 @@ class _$_GoogleExit extends _GoogleExit {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (googleExit != null) {
@@ -2111,6 +2408,11 @@ class _$_GoogleExit extends _GoogleExit {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return googleExit(this);
   }
@@ -2132,6 +2434,11 @@ class _$_GoogleExit extends _GoogleExit {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return googleExit?.call(this);
   }
@@ -2153,6 +2460,11 @@ class _$_GoogleExit extends _GoogleExit {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (googleExit != null) {
@@ -2213,6 +2525,9 @@ class _$_GoogleError extends _GoogleError {
     required TResult Function() tooManyRequests,
     required TResult Function() googleExit,
     required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
   }) {
     return googleError();
   }
@@ -2233,6 +2548,9 @@ class _$_GoogleError extends _GoogleError {
     TResult? Function()? tooManyRequests,
     TResult? Function()? googleExit,
     TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
   }) {
     return googleError?.call();
   }
@@ -2253,6 +2571,9 @@ class _$_GoogleError extends _GoogleError {
     TResult Function()? tooManyRequests,
     TResult Function()? googleExit,
     TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (googleError != null) {
@@ -2279,6 +2600,11 @@ class _$_GoogleError extends _GoogleError {
     required TResult Function(_TooManyRequests value) tooManyRequests,
     required TResult Function(_GoogleExit value) googleExit,
     required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
   }) {
     return googleError(this);
   }
@@ -2300,6 +2626,11 @@ class _$_GoogleError extends _GoogleError {
     TResult? Function(_TooManyRequests value)? tooManyRequests,
     TResult? Function(_GoogleExit value)? googleExit,
     TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
   }) {
     return googleError?.call(this);
   }
@@ -2321,6 +2652,11 @@ class _$_GoogleError extends _GoogleError {
     TResult Function(_TooManyRequests value)? tooManyRequests,
     TResult Function(_GoogleExit value)? googleExit,
     TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
     required TResult orElse(),
   }) {
     if (googleError != null) {
@@ -2333,4 +2669,589 @@ class _$_GoogleError extends _GoogleError {
 abstract class _GoogleError extends AuthException {
   factory _GoogleError() = _$_GoogleError;
   _GoogleError._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_RequiresRecentLoginCopyWith<$Res> {
+  factory _$$_RequiresRecentLoginCopyWith(_$_RequiresRecentLogin value,
+          $Res Function(_$_RequiresRecentLogin) then) =
+      __$$_RequiresRecentLoginCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_RequiresRecentLoginCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_RequiresRecentLogin>
+    implements _$$_RequiresRecentLoginCopyWith<$Res> {
+  __$$_RequiresRecentLoginCopyWithImpl(_$_RequiresRecentLogin _value,
+      $Res Function(_$_RequiresRecentLogin) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_RequiresRecentLogin extends _RequiresRecentLogin {
+  _$_RequiresRecentLogin() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$_RequiresRecentLogin);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
+  }) {
+    return requiresRecentLogin();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
+  }) {
+    return requiresRecentLogin?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (requiresRecentLogin != null) {
+      return requiresRecentLogin();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
+  }) {
+    return requiresRecentLogin(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+  }) {
+    return requiresRecentLogin?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (requiresRecentLogin != null) {
+      return requiresRecentLogin(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _RequiresRecentLogin extends AuthException {
+  factory _RequiresRecentLogin() = _$_RequiresRecentLogin;
+  _RequiresRecentLogin._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_ErrorDeleteUserWhenRegisterFaildCopyWith<$Res> {
+  factory _$$_ErrorDeleteUserWhenRegisterFaildCopyWith(
+          _$_ErrorDeleteUserWhenRegisterFaild value,
+          $Res Function(_$_ErrorDeleteUserWhenRegisterFaild) then) =
+      __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res,
+        _$_ErrorDeleteUserWhenRegisterFaild>
+    implements _$$_ErrorDeleteUserWhenRegisterFaildCopyWith<$Res> {
+  __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl(
+      _$_ErrorDeleteUserWhenRegisterFaild _value,
+      $Res Function(_$_ErrorDeleteUserWhenRegisterFaild) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_ErrorDeleteUserWhenRegisterFaild
+    extends _ErrorDeleteUserWhenRegisterFaild {
+  _$_ErrorDeleteUserWhenRegisterFaild() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_ErrorDeleteUserWhenRegisterFaild);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
+  }) {
+    return errorDeleteUserWhenRegisterFaild();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
+  }) {
+    return errorDeleteUserWhenRegisterFaild?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (errorDeleteUserWhenRegisterFaild != null) {
+      return errorDeleteUserWhenRegisterFaild();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
+  }) {
+    return errorDeleteUserWhenRegisterFaild(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+  }) {
+    return errorDeleteUserWhenRegisterFaild?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (errorDeleteUserWhenRegisterFaild != null) {
+      return errorDeleteUserWhenRegisterFaild(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ErrorDeleteUserWhenRegisterFaild extends AuthException {
+  factory _ErrorDeleteUserWhenRegisterFaild() =
+      _$_ErrorDeleteUserWhenRegisterFaild;
+  _ErrorDeleteUserWhenRegisterFaild._() : super._();
+}
+
+/// @nodoc
+abstract class _$$_UserDeletedWhenRegisterFaildCopyWith<$Res> {
+  factory _$$_UserDeletedWhenRegisterFaildCopyWith(
+          _$_UserDeletedWhenRegisterFaild value,
+          $Res Function(_$_UserDeletedWhenRegisterFaild) then) =
+      __$$_UserDeletedWhenRegisterFaildCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$_UserDeletedWhenRegisterFaildCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserDeletedWhenRegisterFaild>
+    implements _$$_UserDeletedWhenRegisterFaildCopyWith<$Res> {
+  __$$_UserDeletedWhenRegisterFaildCopyWithImpl(
+      _$_UserDeletedWhenRegisterFaild _value,
+      $Res Function(_$_UserDeletedWhenRegisterFaild) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$_UserDeletedWhenRegisterFaild extends _UserDeletedWhenRegisterFaild {
+  _$_UserDeletedWhenRegisterFaild() : super._();
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_UserDeletedWhenRegisterFaild);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() emailAlreadyInUse,
+    required TResult Function() credentialAlreadyInUse,
+    required TResult Function() invalidEmail,
+    required TResult Function() userDisabled,
+    required TResult Function() userNotFound,
+    required TResult Function() wrongPassword,
+    required TResult Function() operationNotAllowed,
+    required TResult Function() weakPassword,
+    required TResult Function() accountExistsWithDifferentCredential,
+    required TResult Function() invalidCredential,
+    required TResult Function() tooManyRequests,
+    required TResult Function() googleExit,
+    required TResult Function() googleError,
+    required TResult Function() requiresRecentLogin,
+    required TResult Function() errorDeleteUserWhenRegisterFaild,
+    required TResult Function() userDeletedWhenRegisterFaild,
+  }) {
+    return userDeletedWhenRegisterFaild();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? emailAlreadyInUse,
+    TResult? Function()? credentialAlreadyInUse,
+    TResult? Function()? invalidEmail,
+    TResult? Function()? userDisabled,
+    TResult? Function()? userNotFound,
+    TResult? Function()? wrongPassword,
+    TResult? Function()? operationNotAllowed,
+    TResult? Function()? weakPassword,
+    TResult? Function()? accountExistsWithDifferentCredential,
+    TResult? Function()? invalidCredential,
+    TResult? Function()? tooManyRequests,
+    TResult? Function()? googleExit,
+    TResult? Function()? googleError,
+    TResult? Function()? requiresRecentLogin,
+    TResult? Function()? errorDeleteUserWhenRegisterFaild,
+    TResult? Function()? userDeletedWhenRegisterFaild,
+  }) {
+    return userDeletedWhenRegisterFaild?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? emailAlreadyInUse,
+    TResult Function()? credentialAlreadyInUse,
+    TResult Function()? invalidEmail,
+    TResult Function()? userDisabled,
+    TResult Function()? userNotFound,
+    TResult Function()? wrongPassword,
+    TResult Function()? operationNotAllowed,
+    TResult Function()? weakPassword,
+    TResult Function()? accountExistsWithDifferentCredential,
+    TResult Function()? invalidCredential,
+    TResult Function()? tooManyRequests,
+    TResult Function()? googleExit,
+    TResult Function()? googleError,
+    TResult Function()? requiresRecentLogin,
+    TResult Function()? errorDeleteUserWhenRegisterFaild,
+    TResult Function()? userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (userDeletedWhenRegisterFaild != null) {
+      return userDeletedWhenRegisterFaild();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_EmailAlreadyInUse value) emailAlreadyInUse,
+    required TResult Function(_CredentialAlreadyInUse value)
+        credentialAlreadyInUse,
+    required TResult Function(_InvalidEmail value) invalidEmail,
+    required TResult Function(_UserDisabled value) userDisabled,
+    required TResult Function(_UserNotFound value) userNotFound,
+    required TResult Function(_WrongPassword value) wrongPassword,
+    required TResult Function(_OperationNotAllowed value) operationNotAllowed,
+    required TResult Function(_WeakPassword value) weakPassword,
+    required TResult Function(_AccountExistsWithDifferentCredential value)
+        accountExistsWithDifferentCredential,
+    required TResult Function(_InvalidCredential value) invalidCredential,
+    required TResult Function(_TooManyRequests value) tooManyRequests,
+    required TResult Function(_GoogleExit value) googleExit,
+    required TResult Function(_GoogleError value) googleError,
+    required TResult Function(_RequiresRecentLogin value) requiresRecentLogin,
+    required TResult Function(_ErrorDeleteUserWhenRegisterFaild value)
+        errorDeleteUserWhenRegisterFaild,
+    required TResult Function(_UserDeletedWhenRegisterFaild value)
+        userDeletedWhenRegisterFaild,
+  }) {
+    return userDeletedWhenRegisterFaild(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult? Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult? Function(_InvalidEmail value)? invalidEmail,
+    TResult? Function(_UserDisabled value)? userDisabled,
+    TResult? Function(_UserNotFound value)? userNotFound,
+    TResult? Function(_WrongPassword value)? wrongPassword,
+    TResult? Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult? Function(_WeakPassword value)? weakPassword,
+    TResult? Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult? Function(_InvalidCredential value)? invalidCredential,
+    TResult? Function(_TooManyRequests value)? tooManyRequests,
+    TResult? Function(_GoogleExit value)? googleExit,
+    TResult? Function(_GoogleError value)? googleError,
+    TResult? Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult? Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult? Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+  }) {
+    return userDeletedWhenRegisterFaild?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_EmailAlreadyInUse value)? emailAlreadyInUse,
+    TResult Function(_CredentialAlreadyInUse value)? credentialAlreadyInUse,
+    TResult Function(_InvalidEmail value)? invalidEmail,
+    TResult Function(_UserDisabled value)? userDisabled,
+    TResult Function(_UserNotFound value)? userNotFound,
+    TResult Function(_WrongPassword value)? wrongPassword,
+    TResult Function(_OperationNotAllowed value)? operationNotAllowed,
+    TResult Function(_WeakPassword value)? weakPassword,
+    TResult Function(_AccountExistsWithDifferentCredential value)?
+        accountExistsWithDifferentCredential,
+    TResult Function(_InvalidCredential value)? invalidCredential,
+    TResult Function(_TooManyRequests value)? tooManyRequests,
+    TResult Function(_GoogleExit value)? googleExit,
+    TResult Function(_GoogleError value)? googleError,
+    TResult Function(_RequiresRecentLogin value)? requiresRecentLogin,
+    TResult Function(_ErrorDeleteUserWhenRegisterFaild value)?
+        errorDeleteUserWhenRegisterFaild,
+    TResult Function(_UserDeletedWhenRegisterFaild value)?
+        userDeletedWhenRegisterFaild,
+    required TResult orElse(),
+  }) {
+    if (userDeletedWhenRegisterFaild != null) {
+      return userDeletedWhenRegisterFaild(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _UserDeletedWhenRegisterFaild extends AuthException {
+  factory _UserDeletedWhenRegisterFaild() = _$_UserDeletedWhenRegisterFaild;
+  _UserDeletedWhenRegisterFaild._() : super._();
 }

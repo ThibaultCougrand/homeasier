@@ -8,33 +8,56 @@ part 'auth_exception.freezed.dart';
 @freezed
 class AuthException extends IAppException with _$AuthException {
   AuthException._();
+
   /// Email déjà utilisé
   factory AuthException.emailAlreadyInUse() = _EmailAlreadyInUse;
+
   /// Combinaison email mdp déjà utilisé
   factory AuthException.credentialAlreadyInUse() = _CredentialAlreadyInUse;
+
   /// Email invalide
   factory AuthException.invalidEmail() = _InvalidEmail;
+
   /// Utilisateur désactivé
   factory AuthException.userDisabled() = _UserDisabled;
+
   /// Utilisateur inconnu
   factory AuthException.userNotFound() = _UserNotFound;
+
   /// Mauvais mot de passe
   factory AuthException.wrongPassword() = _WrongPassword;
+
   /// Opération non authorisé
   factory AuthException.operationNotAllowed() = _OperationNotAllowed;
+
   /// Mdp trop faible
   factory AuthException.weakPassword() = _WeakPassword;
+
   /// Compte existant avec un autre fournisseur
   factory AuthException.accountExistsWithDifferentCredential() =
       _AccountExistsWithDifferentCredential;
+
   /// Identifiants invalides
   factory AuthException.invalidCredential() = _InvalidCredential;
+
   /// Trop de requêtes
   factory AuthException.tooManyRequests() = _TooManyRequests;
+
   /// Login Google interrompu
   factory AuthException.googleExit() = _GoogleExit;
+
   /// Erreur login Google
   factory AuthException.googleError() = _GoogleError;
+
+  /// Erreur de supression de compte car dernoère connextion trop lointaine
+  factory AuthException.requiresRecentLogin() = _RequiresRecentLogin;
+
+  /// Erreur absolue lors de la suppression de l'utilisateur
+  factory AuthException.errorDeleteUserWhenRegisterFaild() =
+      _ErrorDeleteUserWhenRegisterFaild;
+
+  factory AuthException.userDeletedWhenRegisterFaild() =
+      _UserDeletedWhenRegisterFaild;
 
   /// Récupère le message associé à l'erreur
   @override
@@ -78,6 +101,15 @@ class AuthException extends IAppException with _$AuthException {
               .hardcoded,
       googleError: () =>
           "Échec de la récupération des informations d'authentification depuis Google. Veuillez vérifier votre connexion réseau et réessayer. Si le problème persiste, assurez-vous que les autorisations de connexion Google sont correctement configurées."
+              .hardcoded,
+      requiresRecentLogin: () =>
+          "Votre dernière connexion est trop ancienne pour effectuer cette action. Veuillez vous reconnecter pour continuer la suppression de votre compte."
+              .hardcoded,
+      errorDeleteUserWhenRegisterFaild: () =>
+          "Une erreur s'est produite lors de votre inscription. Pour des raisons de sécurité, veuillez contacter le support technique pour débloquer ou supprimer le compte créé."
+              .hardcoded,
+      userDeletedWhenRegisterFaild: () =>
+          "Votre tentative d'inscription a échoué. Veuillez vérifier votre connexion Internet et réessayer. Si le problème persiste, n'hésitez pas à nous contacter pour assistance."
               .hardcoded,
     );
   }
