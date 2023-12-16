@@ -5,12 +5,16 @@ import 'package:homeasier/src/infrastructure/auth/i_google_auth.dart';
 
 /// Implémentation de Google Signin
 class MyGoogleSignIn implements IGoogleAuth {
+  MyGoogleSignIn(this._googleSignIn);
+
+  final GoogleSignIn _googleSignIn;
+
   /// Méthode de login Google
   @override
   Future<GoogleCredential> signInWithGoogle() async {
     try {
       ///* Déclenche l'authentification google
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
 
       ///* Récupère les résultat de la requête google
       final GoogleSignInAuthentication? googleAuth =
