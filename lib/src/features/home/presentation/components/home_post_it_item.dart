@@ -56,6 +56,7 @@ class HomeBigPostItItem extends ConsumerStatefulWidget {
 
 class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
   final textController = TextEditingController();
+  final int _maxLengthPostItContent = 150;
 
   @override
   void initState() {
@@ -133,7 +134,7 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
                   child: TextField(
                     controller: textController,
                     onChanged: (value) {
-                        setState(() {});
+                      setState(() {});
                     },
                     textAlign: TextAlign.center,
                     minLines: 5,
@@ -142,6 +143,7 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                     ),
+                    maxLength: _maxLengthPostItContent,
                   ),
                 ),
               ),
