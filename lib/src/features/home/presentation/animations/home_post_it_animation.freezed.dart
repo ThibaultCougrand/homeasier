@@ -20,6 +20,7 @@ mixin _$HomePostItContainerAnimationValue {
   bool get isOpen => throw _privateConstructorUsedError;
   double get height => throw _privateConstructorUsedError;
   double get width => throw _privateConstructorUsedError;
+  Duration get duration => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $HomePostItContainerAnimationValueCopyWith<HomePostItContainerAnimationValue>
@@ -34,7 +35,12 @@ abstract class $HomePostItContainerAnimationValueCopyWith<$Res> {
       _$HomePostItContainerAnimationValueCopyWithImpl<$Res,
           HomePostItContainerAnimationValue>;
   @useResult
-  $Res call({bool onTransit, bool isOpen, double height, double width});
+  $Res call(
+      {bool onTransit,
+      bool isOpen,
+      double height,
+      double width,
+      Duration duration});
 }
 
 /// @nodoc
@@ -55,6 +61,7 @@ class _$HomePostItContainerAnimationValueCopyWithImpl<$Res,
     Object? isOpen = null,
     Object? height = null,
     Object? width = null,
+    Object? duration = null,
   }) {
     return _then(_value.copyWith(
       onTransit: null == onTransit
@@ -73,6 +80,10 @@ class _$HomePostItContainerAnimationValueCopyWithImpl<$Res,
           ? _value.width
           : width // ignore: cast_nullable_to_non_nullable
               as double,
+      duration: null == duration
+          ? _value.duration
+          : duration // ignore: cast_nullable_to_non_nullable
+              as Duration,
     ) as $Val);
   }
 }
@@ -86,7 +97,12 @@ abstract class _$$_HomePostItContainerAnimationValueCopyWith<$Res>
       __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({bool onTransit, bool isOpen, double height, double width});
+  $Res call(
+      {bool onTransit,
+      bool isOpen,
+      double height,
+      double width,
+      Duration duration});
 }
 
 /// @nodoc
@@ -106,6 +122,7 @@ class __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>
     Object? isOpen = null,
     Object? height = null,
     Object? width = null,
+    Object? duration = null,
   }) {
     return _then(_$_HomePostItContainerAnimationValue(
       onTransit: null == onTransit
@@ -124,6 +141,10 @@ class __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>
           ? _value.width
           : width // ignore: cast_nullable_to_non_nullable
               as double,
+      duration: null == duration
+          ? _value.duration
+          : duration // ignore: cast_nullable_to_non_nullable
+              as Duration,
     ));
   }
 }
@@ -136,7 +157,8 @@ class _$_HomePostItContainerAnimationValue
       {required this.onTransit,
       required this.isOpen,
       required this.height,
-      required this.width});
+      required this.width,
+      this.duration = const Duration(milliseconds: 300)});
 
   @override
   final bool onTransit;
@@ -146,10 +168,13 @@ class _$_HomePostItContainerAnimationValue
   final double height;
   @override
   final double width;
+  @override
+  @JsonKey()
+  final Duration duration;
 
   @override
   String toString() {
-    return 'HomePostItContainerAnimationValue(onTransit: $onTransit, isOpen: $isOpen, height: $height, width: $width)';
+    return 'HomePostItContainerAnimationValue(onTransit: $onTransit, isOpen: $isOpen, height: $height, width: $width, duration: $duration)';
   }
 
   @override
@@ -161,12 +186,14 @@ class _$_HomePostItContainerAnimationValue
                 other.onTransit == onTransit) &&
             (identical(other.isOpen, isOpen) || other.isOpen == isOpen) &&
             (identical(other.height, height) || other.height == height) &&
-            (identical(other.width, width) || other.width == width));
+            (identical(other.width, width) || other.width == width) &&
+            (identical(other.duration, duration) ||
+                other.duration == duration));
   }
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, onTransit, isOpen, height, width);
+      Object.hash(runtimeType, onTransit, isOpen, height, width, duration);
 
   @JsonKey(ignore: true)
   @override
@@ -183,7 +210,8 @@ abstract class _HomePostItContainerAnimationValue
       {required final bool onTransit,
       required final bool isOpen,
       required final double height,
-      required final double width}) = _$_HomePostItContainerAnimationValue;
+      required final double width,
+      final Duration duration}) = _$_HomePostItContainerAnimationValue;
 
   @override
   bool get onTransit;
@@ -193,6 +221,8 @@ abstract class _HomePostItContainerAnimationValue
   double get height;
   @override
   double get width;
+  @override
+  Duration get duration;
   @override
   @JsonKey(ignore: true)
   _$$_HomePostItContainerAnimationValueCopyWith<

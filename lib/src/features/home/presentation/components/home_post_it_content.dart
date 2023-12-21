@@ -11,12 +11,10 @@ class HomePostItContent extends ConsumerWidget {
     super.key,
     required this.openH,
     required this.openW,
-    required this.animationDuration,
   });
 
   final double openH;
   final double openW;
-  final Duration animationDuration;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,7 +54,6 @@ class HomePostItContent extends ConsumerWidget {
                 onPressed: () => animationController.toogleAnim(
                   openH,
                   openW,
-                  animationDuration,
                 ),
                 icon: const Icon(Icons.close_rounded, color: Colors.white),
               ),

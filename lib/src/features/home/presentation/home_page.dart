@@ -4,7 +4,7 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/features/auth/application/providers/auth_providers.dart';
 import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_grid.dart';
-import 'package:homeasier/src/features/home/presentation/components/home_post_it_button.dart';
+import 'package:homeasier/src/features/home/presentation/components/home_post_it_container.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';
 import 'package:homeasier/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:homeasier/src/features/home/presentation/widgets/home_burger.dart';
@@ -55,7 +55,7 @@ class HomePage extends ConsumerWidget {
                   Positioned(
                     top: 16,
                     right: 20,
-                    child: HomePostItButton(
+                    child: HomePostItContainer(
                       openH: postItHeigh,
                       openW: postItWidth,
                     ),

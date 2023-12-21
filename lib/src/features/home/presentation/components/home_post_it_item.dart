@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
@@ -6,6 +7,7 @@ import 'package:homeasier/src/features/home/domain/post_it.dart';
 import 'package:homeasier/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class HomePostItItem extends StatelessWidget {
   const HomePostItItem({super.key, required this.postIt});
@@ -14,26 +16,33 @@ class HomePostItItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return GestureDetector(
       onTap: () => showDialog(
         context: context,
         builder: (context) => HomeBigPostItItem(postIt: postIt),
       ),
-      // TODO : mettre en place l'animation D&D pour delete
-      onVerticalDragStart: (details) {},
+      onVerticalDragUpdate: (details) {
+        
+        if (details.delta.dy > 0) {
+        
+        }
+      },
       onVerticalDragCancel: () {},
       onVerticalDragEnd: (details) {},
       child: Container(
-        height: 100,
+        height: 110,
         width: 110,
         margin: const EdgeInsets.only(right: 10),
         padding: const EdgeInsets.all(10),
         color: AppColors.budget,
         child: Center(
-            child: Text(
-          postIt.text,
-          textAlign: TextAlign.center,
-        )),
+          child: BodyText(
+            postIt.text,
+            center: true,
+            size: 13,
+          ),
+        ),
       ),
     );
   }

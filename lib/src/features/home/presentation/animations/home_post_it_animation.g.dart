@@ -7,7 +7,7 @@ part of 'home_post_it_animation.dart';
 // **************************************************************************
 
 String _$homePostItContainerAnimationHash() =>
-    r'0f2c66fbcafea3e8d3cb8eecda05022f4fe1ab97';
+    r'e350056f9fbc1f6adb04a182d73f01e897adf24e';
 
 /// See also [HomePostItContainerAnimation].
 @ProviderFor(HomePostItContainerAnimation)
