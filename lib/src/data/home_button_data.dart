@@ -4,7 +4,8 @@ import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 class HomeButtonData {
-  HomeButtonData(this.id, this.name, this.color, this.icon, this.route, this.isDisabled);
+  HomeButtonData(
+      this.id, this.name, this.color, this.icon, this.route, this.isDisabled);
   final int id;
   final String name;
   final Color color;
@@ -28,7 +29,7 @@ class HomeButtonData {
         AppColors.calendar,
         Icons.calendar_month_outlined,
         AppRoute.calendar.name,
-        false,
+        true,
       ),
       HomeButtonData(
         3,

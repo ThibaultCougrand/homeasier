@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
 import 'package:homeasier/src/features/home/persistence/remote/i_home_post_it_remote_repository.dart';
@@ -19,6 +20,8 @@ class DeletePostItUseCase {
       await repo.deletePostIt(postIt);
 
       ref.read(postItListProvider.notifier).deletePostIt(postIt.id);
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }

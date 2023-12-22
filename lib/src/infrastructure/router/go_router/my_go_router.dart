@@ -83,7 +83,7 @@ class MyGoRouter implements IRouter {
             GoRoute(
               path: 'calendar',
               name: AppRoute.calendar.name,
-              builder: (context, state) => GoogleUsernamePage(),
+              builder: (context, state) => const ShoppingHomePage(),
               routes: const [],
             ),
             GoRoute(

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/infrastructure/remote_db/firestore/my_firestore_exception.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
 class MyFirestore implements IRemoteDb {
@@ -40,6 +41,8 @@ class MyFirestore implements IRemoteDb {
       }
 
       return result;
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -63,6 +66,8 @@ class MyFirestore implements IRemoteDb {
       }
 
       return result;
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -90,6 +95,8 @@ class MyFirestore implements IRemoteDb {
       }
 
       return result;
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -103,6 +110,8 @@ class MyFirestore implements IRemoteDb {
     try {
       final newDoc = await db.collection(collection).add(data);
       return newDoc.id;
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -122,6 +131,8 @@ class MyFirestore implements IRemoteDb {
           .collection(subCollection)
           .add(data);
       return newDoc.id;
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -135,6 +146,8 @@ class MyFirestore implements IRemoteDb {
   ) async {
     try {
       await db.collection(collection).doc(documentId).set(data);
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -155,6 +168,8 @@ class MyFirestore implements IRemoteDb {
           .collection(subCollection)
           .doc(documentId)
           .set(data);
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -167,6 +182,8 @@ class MyFirestore implements IRemoteDb {
   ) async {
     try {
       await db.collection(collection).doc(documentId).delete();
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -186,6 +203,8 @@ class MyFirestore implements IRemoteDb {
           .collection(subCollection)
           .doc(documentId)
           .delete();
+    } on FirebaseException catch (e) {
+      throw e.toRemoteDbException();
     } catch (e) {
       throw AppException.unknownError();
     }

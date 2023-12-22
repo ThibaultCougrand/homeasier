@@ -1,38 +1,39 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
 import 'package:homeasier/src/features/home/persistence/remote/i_home_post_it_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'update_post_it_use_case.g.dart';
+part 'add_post_it_use_case.g.dart';
 
-class UpdatePostItUseCase {
-  UpdatePostItUseCase(this.ref);
+class AddPostItUseCase {
+  AddPostItUseCase(this.ref);
 
   final Ref ref;
 
-  Future<void> execute(String text, PostIt postIt) async {
+  Future<void> execute(String text) async {
     try {
       final repo = ref.read(homePostItRemoteRepositoryProvider);
-      // TODO : création des erreurs
-      final user = ref.read(authRepositoryProvider).getUser();
-      if (user == null) {
-        throw AppException.unknownError();
-      }
+      final user = ref.read(authRepositoryProvider).getUser()!;
+      final parentDocId = await repo.getMyParentDocId();
 
-      PostIt newPostIt = PostIt(
-        id: postIt.id,
+      PostIt postIt = PostIt(
         text: text,
         author: user.username,
         updatedAt: DateTime.now(),
-        parentId: postIt.parentId,
+        parentId: parentDocId,
       );
 
-      await repo.updatePostIt(newPostIt);
+      final postItID = await repo.setPostIt(postIt);
 
-      ref.read(postItListProvider.notifier).updatePostIt(newPostIt);
+      postIt = postIt.copyWith(id: postItID);
+
+      ref.read(postItListProvider.notifier).addPostIt(postIt);
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -40,6 +41,6 @@ class UpdatePostItUseCase {
 }
 
 @riverpod
-UpdatePostItUseCase updatePostItUseCase(UpdatePostItUseCaseRef ref) {
-  return UpdatePostItUseCase(ref);
+AddPostItUseCase addPostItUseCase(AddPostItUseCaseRef ref) {
+  return AddPostItUseCase(ref);
 }

@@ -5,6 +5,7 @@ import 'package:homeasier/src/features/home/application/providers/post_it_list_p
 import 'package:homeasier/src/features/home/presentation/animations/home_post_it_animation.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_post_it_item.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 
 class HomePostItContent extends ConsumerWidget {
   const HomePostItContent({
@@ -21,6 +22,7 @@ class HomePostItContent extends ConsumerWidget {
     final animationController =
         ref.read(homePostItContainerAnimationProvider.notifier);
     final postItList = ref.watch(postItListProvider);
+    final postItListNotifier = ref.read(postItListProvider.notifier);
 
     return Column(
       children: [
@@ -72,8 +74,20 @@ class HomePostItContent extends ConsumerWidget {
                   itemBuilder: (context, index) =>
                       HomePostItItem(postIt: data[index]),
                 ),
-                // TODO : erreur custom
-                error: (error, stackTrace) => Container(),
+                error: (error, stackTrace) => Column(
+                  children: [
+                    BodyText(
+                      error.toString(),
+                      center: true,
+                      color: Colors.white,
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: () => postItListNotifier.build(),
+                      icon: const Icon(Icons.refresh_rounded),
+                      label: Text("Recharger".hardcoded),
+                    ),
+                  ],
+                ),
                 loading: () => const Center(
                   child: CircularProgressIndicator(
                     color: Colors.white,

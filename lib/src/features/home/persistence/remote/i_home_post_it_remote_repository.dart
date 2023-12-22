@@ -5,7 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'i_home_post_it_remote_repository.g.dart';
 
 abstract class IHomePostItRemoteRepository {
-  String? getMyParentDocId();
+  Future<String> getMyParentDocId();
   Future<List<PostIt>> fetchPostIt();
   Future<String> setPostIt(PostIt postIt);
   Future<void> updatePostIt(PostIt postIt);

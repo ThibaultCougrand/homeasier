@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
@@ -65,7 +64,7 @@ class HomeBigPostItItem extends ConsumerStatefulWidget {
 
 class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
   final textController = TextEditingController();
-  final int _maxLengthPostItContent = 150;
+  final int _maxLengthPostItContent = 160;
 
   @override
   void initState() {

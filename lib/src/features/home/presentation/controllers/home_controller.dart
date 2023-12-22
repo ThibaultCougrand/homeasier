@@ -1,8 +1,8 @@
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
-import 'package:homeasier/src/features/home/application/use_case/add_post_it_use_case.dart';
-import 'package:homeasier/src/features/home/application/use_case/delete_post_it_use_case.dart';
+import 'package:homeasier/src/features/home/application/use_case/post-it/add_post_it_use_case.dart';
+import 'package:homeasier/src/features/home/application/use_case/post-it/delete_post_it_use_case.dart';
 import 'package:homeasier/src/features/home/application/use_case/reorder_home_grid_use_case.dart';
-import 'package:homeasier/src/features/home/application/use_case/update_post_it_use_case.dart';
+import 'package:homeasier/src/features/home/application/use_case/post-it/update_post_it_use_case.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

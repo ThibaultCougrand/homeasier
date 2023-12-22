@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';
 import 'package:homeasier/src/features/home/persistence/remote/i_home_post_it_remote_repository.dart';
@@ -9,7 +10,8 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   HomePostItRemoteRepository(this.ref);
 
   final Ref ref;
-  static const String collection = "post-it";
+  static const String collection = "post-its";
+  static const String subCollection = "post-it";
   String? myParentDocId;
 
   Future<String> _createDocPostItParent(String uid) async {
@@ -21,8 +23,21 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   }
 
   @override
-  String? getMyParentDocId() {
-    return myParentDocId;
+  Future<String> getMyParentDocId({
+    List<Map<String, dynamic>>? myPostItDoc,
+  }) async {
+    if (myParentDocId == null) {
+      final user = ref.read(authRepositoryProvider).getUser()!;
+      myPostItDoc ??=
+          await ref.read(remoteDbProvider).getDocsByUser(user.uid, collection);
+
+      if (myPostItDoc.isNotEmpty) {
+        myParentDocId = myPostItDoc.first['id'];
+      } else {
+        myParentDocId = await _createDocPostItParent(user.uid);
+      }
+    }
+    return myParentDocId!;
   }
 
   @override
@@ -30,34 +45,29 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
     try {
       final allPostIt = <PostIt>[];
 
-      final user = ref.read(authRepositoryProvider).getUser();
-      if (user != null) {
-        final myPostItDoc = await ref
+      final user = ref.read(authRepositoryProvider).getUser()!;
+      final myPostItDoc =
+          await ref.read(remoteDbProvider).getDocsByUser(user.uid, collection);
+
+      getMyParentDocId(myPostItDoc: myPostItDoc);
+
+      final mySharedPostItDoc = await ref
+          .read(remoteDbProvider)
+          .getDocsBySharedUser(user.uid, collection);
+
+      for (Map<String, dynamic> doc in myPostItDoc + mySharedPostItDoc) {
+        final list = await ref
             .read(remoteDbProvider)
-            .getDocsByUser(user.uid, collection);
+            .getDocsToSubCollection(collection, doc['id'], subCollection);
 
-        if (myPostItDoc.isNotEmpty) {
-          myParentDocId = myPostItDoc.first['id'];
-        } else {
-          myParentDocId = await _createDocPostItParent(user.uid);
-        }
-
-        final mySharedPostItDoc = await ref
-            .read(remoteDbProvider)
-            .getDocsBySharedUser(user.uid, collection);
-
-        for (Map<String, dynamic> doc in myPostItDoc + mySharedPostItDoc) {
-          final list = await ref
-              .read(remoteDbProvider)
-              .getDocsToSubCollection(collection, doc['id'], collection);
-
-          for (Map<String, dynamic> doc in list) {
-            allPostIt.add(PostIt.fromJson(doc));
-          }
+        for (Map<String, dynamic> doc in list) {
+          allPostIt.add(PostIt.fromJson(doc));
         }
       }
 
       return allPostIt;
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -72,9 +82,10 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
         'updatedAt': postIt.updatedAt,
       };
 
-      return await ref
-          .read(remoteDbProvider)
-          .setDocToSubCollection(collection, postIt.parentId, collection, data);
+      return await ref.read(remoteDbProvider).setDocToSubCollection(
+          collection, postIt.parentId, subCollection, data);
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -90,7 +101,9 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
       };
 
       await ref.read(remoteDbProvider).updateDocToSubCollection(
-          collection, postIt.parentId, collection, postIt.id, data);
+          collection, postIt.parentId, subCollection, postIt.id, data);
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
@@ -100,7 +113,9 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   Future<void> deletePostIt(PostIt postIt) async {
     try {
       ref.read(remoteDbProvider).deleteDocToSubCollection(
-          collection, postIt.parentId, collection, postIt.id);
+          collection, postIt.parentId, subCollection, postIt.id);
+    } on IAppException {
+      rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
