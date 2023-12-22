@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/infrastructure/local_db/i_local_db.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sembast/sembast.dart';
@@ -25,16 +26,29 @@ class MySembast implements ILocalDb {
 
   @override
   Future getData(String key) async {
-    return await store.record(key).get(db);
+    try {
+      return await store.record(key).get(db);
+    } catch(e) {
+      throw AppException.unknownError();
+    }
+    
   }
 
   @override
   Future<void> setData(String key, data) {
-    return store.record(key).put(db, data);
+    try {
+      return store.record(key).put(db, data);
+    } catch(e) {
+      throw AppException.unknownError();
+    }
   }
 
   @override
   Stream watchData(String key) {
-    return store.record(key).onSnapshot(db);
+    try {
+      return store.record(key).onSnapshot(db);
+    } catch(e) {
+      throw AppException.unknownError();
+    }
   }
 }
