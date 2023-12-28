@@ -5,11 +5,20 @@ import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
 class MyFirestore implements IRemoteDb {
   MyFirestore() {
-    db = FirebaseFirestore.instance;
+    _db = FirebaseFirestore.instance;
   }
 
-  late FirebaseFirestore db;
+  late FirebaseFirestore _db;
 
+  /// Méthode pour adapter le format des documents Firestore (DocumentSnapshot)
+  /// à un format adapté à Flutter (Map<String, dynamic>) avec au passage une
+  /// conversion des Timestamp en DateTime.
+  ///
+  /// Paramètres :
+  /// - `doc`: Document format Firestore
+  ///
+  /// Retour :
+  /// - `Map<String, dynamic>` : Document sérialisé
   Map<String, dynamic> _serializeDocument(DocumentSnapshot doc) {
     final document = <String, dynamic>{};
     document['id'] = doc.id;
@@ -25,15 +34,15 @@ class MyFirestore implements IRemoteDb {
 
   @override
   Future<List<Map<String, dynamic>>> getDocsByUser(
-    String userId,
+    String userID,
     String collection,
   ) async {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await db
+      final snapshot = await _db
           .collection(collection)
-          .where('userId', isEqualTo: userId)
+          .where('userId', isEqualTo: userID)
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
@@ -50,15 +59,15 @@ class MyFirestore implements IRemoteDb {
 
   @override
   Future<List<Map<String, dynamic>>> getDocsBySharedUser(
-    String userId,
+    String userID,
     String collection,
   ) async {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await db
+      final snapshot = await _db
           .collection(collection)
-          .where('sharedWith', arrayContains: userId)
+          .where('sharedWith', arrayContains: userID)
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
@@ -76,21 +85,21 @@ class MyFirestore implements IRemoteDb {
   @override
   Future<List<Map<String, dynamic>>> getDocsToSubCollection(
     String collection,
-    String documentId,
+    String documentID,
     String subCollection,
   ) async {
     try {
       final result = <Map<String, dynamic>>[];
 
-      final snapshot = await db
+      final snapshot = await _db
           .collection(collection)
-          .doc(documentId)
+          .doc(documentID)
           .collection(subCollection)
           .get();
 
       for (DocumentSnapshot doc in snapshot.docs) {
         final document = _serializeDocument(doc);
-        document['parentId'] = documentId;
+        document['parentId'] = documentID;
         result.add(document);
       }
 
@@ -108,7 +117,7 @@ class MyFirestore implements IRemoteDb {
     Map<String, dynamic> data,
   ) async {
     try {
-      final newDoc = await db.collection(collection).add(data);
+      final newDoc = await _db.collection(collection).add(data);
       return newDoc.id;
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
@@ -120,14 +129,14 @@ class MyFirestore implements IRemoteDb {
   @override
   Future<String> setDocToSubCollection(
     String collection,
-    String documentId,
+    String documentID,
     String subCollection,
     Map<String, dynamic> data,
   ) async {
     try {
-      final newDoc = await db
+      final newDoc = await _db
           .collection(collection)
-          .doc(documentId)
+          .doc(documentID)
           .collection(subCollection)
           .add(data);
       return newDoc.id;
@@ -141,11 +150,11 @@ class MyFirestore implements IRemoteDb {
   @override
   Future<void> updateDocToCollection(
     String collection,
-    String documentId,
+    String documentID,
     Map<String, dynamic> data,
   ) async {
     try {
-      await db.collection(collection).doc(documentId).set(data);
+      await _db.collection(collection).doc(documentID).set(data);
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
     } catch (e) {
@@ -156,17 +165,17 @@ class MyFirestore implements IRemoteDb {
   @override
   Future<void> updateDocToSubCollection(
     String collection,
-    String parentDocumentId,
+    String parentDocumentID,
     String subCollection,
-    String documentId,
+    String documentID,
     Map<String, dynamic> data,
   ) async {
     try {
-      await db
+      await _db
           .collection(collection)
-          .doc(parentDocumentId)
+          .doc(parentDocumentID)
           .collection(subCollection)
-          .doc(documentId)
+          .doc(documentID)
           .set(data);
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
@@ -181,7 +190,7 @@ class MyFirestore implements IRemoteDb {
     String documentId,
   ) async {
     try {
-      await db.collection(collection).doc(documentId).delete();
+      await _db.collection(collection).doc(documentId).delete();
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
     } catch (e) {
@@ -197,7 +206,7 @@ class MyFirestore implements IRemoteDb {
     String documentId,
   ) async {
     try {
-      await db
+      await _db
           .collection(collection)
           .doc(parentDocumentId)
           .collection(subCollection)

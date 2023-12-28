@@ -18,10 +18,9 @@ class MyFirebaseAuth implements IAuth {
   final MyGoogleSignIn _googleSignIn;
   final MyGoogleAuthProvider _googleAuthProvider;
 
-  int retryCount = 0;
-  final maxRetryCount = 3;
+  int _retryCount = 0;
+  final _maxRetryCount = 3;
 
-  /// Récupère les infos de utilisateur connecté
   @override
   AppUser? getUser() {
     try {
@@ -43,7 +42,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Récupère l'état de connexion de l'utilisateur en continu
   @override
   Stream<AppUser?> getAuthState() {
     StreamController<AppUser?> controller = StreamController();
@@ -64,7 +62,6 @@ class MyFirebaseAuth implements IAuth {
     return controller.stream;
   }
 
-  /// Récupère les infos de l'utilisateur en continu
   @override
   Stream<AppUser?> getUserState() {
     StreamController<AppUser?> controller = StreamController();
@@ -85,7 +82,6 @@ class MyFirebaseAuth implements IAuth {
     return controller.stream;
   }
 
-  /// Login Firebase avec Email et Mot de passe
   @override
   Future<void> loginWithEmail(String email, String password) async {
     try {
@@ -101,7 +97,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Register Firebase avec Email et Mot de passe
   @override
   Future<void> registerWithEmail(
       String email, String password, String displayName) async {
@@ -111,6 +106,8 @@ class MyFirebaseAuth implements IAuth {
         email: email,
         password: password,
       );
+
+      ///* Met à jour le pseudo et supprime le compte en cas d'echec
       try {
         await updateUsername(displayName);
       } catch (e) {
@@ -125,7 +122,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Login Google
   @override
   Future<bool> loginWithGoogle() async {
     try {
@@ -156,7 +152,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Mise à jour du pseudo Firebase
   @override
   Future<bool> updateUsername(String username) async {
     try {
@@ -174,7 +169,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Envoi de mail de reset de mot de passe
   @override
   Future<void> resetPassword(String email) async {
     try {
@@ -187,7 +181,6 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
-  /// Signout Firebase
   @override
   Future<void> signout() async {
     try {
@@ -198,6 +191,11 @@ class MyFirebaseAuth implements IAuth {
     }
   }
 
+  /// Supprime l'utilisateur créer en cas d'inscription réussi mais de MàJ du
+  /// pseudo échoué
+  ///
+  /// Retour :
+  /// - `Future<void>`
   Future<void> _deleteUserOnRegisterFailed() async {
     try {
       final user = _firebaseAuth.currentUser;
@@ -213,11 +211,11 @@ class MyFirebaseAuth implements IAuth {
     } on AppException {
       rethrow;
     } catch (e) {
-      if (retryCount < maxRetryCount) {
-        retryCount++;
+      if (_retryCount < _maxRetryCount) {
+        _retryCount++;
         await _deleteUserOnRegisterFailed();
       } else {
-        retryCount = 0;
+        _retryCount = 0;
         throw AuthException.errorDeleteUserWhenRegisterFaild();
       }
     }

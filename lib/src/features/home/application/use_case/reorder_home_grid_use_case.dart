@@ -20,9 +20,13 @@ class ReorderHomeGridUseCase {
 
       if (datas.hasValue && datas.value != null) {
         final orderList = datas.value!;
+        //* Retrait de lancienne position du bouton changé
         final item = orderList.removeAt(oldIndex);
+        //* On l'ajoute à la nouvelle position
         orderList.insert(newIndex, item);
+        //* On met à jour dans la DB
         await repo.setHomeGridOrder(orderList);
+        //* On met à jour le provider
         notifier.change(orderList);
       }
     } on IAppException {

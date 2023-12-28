@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
-import 'package:homeasier/src/exceptions/remote_db_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/domain/post_it.dart';

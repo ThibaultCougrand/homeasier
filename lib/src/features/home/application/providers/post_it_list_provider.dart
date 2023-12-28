@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'post_it_list_provider.g.dart';
 
+/// Provider notifier qui stoque la liste des post it de la page home
 @Riverpod(keepAlive: true)
 class PostItList extends _$PostItList {
   @override
@@ -11,11 +12,13 @@ class PostItList extends _$PostItList {
     return init();
   }
 
+  /// Ordone la liste des post it par dâte de modification
   List<PostIt> _sortList(List<PostIt> list) {
     list.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     return list;
   }
 
+  /// Initialisation du provider
   Future<List<PostIt>> init() async {
     final repo = ref.read(homePostItRemoteRepositoryProvider);
     final list = await repo.fetchPostIt();
@@ -23,6 +26,7 @@ class PostItList extends _$PostItList {
     return list;
   }
 
+  /// Ajout d'un post it à la liste
   void addPostIt(PostIt newPostIt) {
     if (state.hasValue) {
       final stateCopy = state.value!;
@@ -32,6 +36,7 @@ class PostItList extends _$PostItList {
     }
   }
 
+  /// Modification d'un post it
   void updatePostIt(PostIt newPostIt) {
     if (state.hasValue) {
       final stateCopy = state.value!;
@@ -41,6 +46,7 @@ class PostItList extends _$PostItList {
     }
   }
 
+  /// Suppression d'un post it de la liste
   void deletePostIt(String id) {
     if (state.hasValue) {
       final stateCopy = state.value!;

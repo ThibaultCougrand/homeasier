@@ -18,8 +18,11 @@ class AddPostItUseCase {
     try {
       final repo = ref.read(homePostItRemoteRepositoryProvider);
       final user = ref.read(authRepositoryProvider).getUser()!;
+      
+      //* Récupère l'ID du document parent
       final parentDocId = await repo.getMyParentDocId();
 
+      //* Serialisation du nouveau post it
       PostIt postIt = PostIt(
         text: text,
         author: user.username,
@@ -27,10 +30,13 @@ class AddPostItUseCase {
         parentId: parentDocId,
       );
 
+      //* Enregistre le post it en DB et récupère son ID
       final postItID = await repo.setPostIt(postIt);
-
+      
+      //* Ajoute l'ID au post it serialisé
       postIt = postIt.copyWith(id: postItID);
-
+      
+      //* Ajoute le post it au provider
       ref.read(postItListProvider.notifier).addPostIt(postIt);
     } on IAppException {
       rethrow;

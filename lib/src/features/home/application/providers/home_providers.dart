@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'home_providers.g.dart';
 
+/// Provider notifier pour stoquer l'ordre des boutons de la page home
 @Riverpod(keepAlive: true)
 class HomeGridOrder extends _$HomeGridOrder {
   @override

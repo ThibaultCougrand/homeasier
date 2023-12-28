@@ -7,37 +7,35 @@ import 'package:homeasier/src/features/home/persistence/remote/i_home_post_it_re
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 
 class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
-  HomePostItRemoteRepository(this.ref);
+  HomePostItRemoteRepository(this._ref);
 
-  final Ref ref;
-  static const String collection = "post-its";
-  static const String subCollection = "post-it";
-  String? myParentDocId;
-
-  Future<String> _createDocPostItParent(String uid) async {
-    final data = <String, dynamic>{
-      "userId": uid,
-      "sharedWith": [],
-    };
-    return ref.read(remoteDbProvider).setDocToCollection(collection, data);
-  }
+  final Ref _ref;
+  static const String _collection = "post-its";
+  static const String _subCollection = "post-it";
+  String? _myParentDocId;
 
   @override
   Future<String> getMyParentDocId({
     List<Map<String, dynamic>>? myPostItDoc,
   }) async {
-    if (myParentDocId == null) {
-      final user = ref.read(authRepositoryProvider).getUser()!;
-      myPostItDoc ??=
-          await ref.read(remoteDbProvider).getDocsByUser(user.uid, collection);
+    //* Si l'ID n'a pas déjà été stocké
+    if (_myParentDocId == null) {
+      final user = _ref.read(authRepositoryProvider).getUser()!;
 
+      //* Récupère le document parent du paramètre ou en DB
+      myPostItDoc ??= await _ref
+          .read(remoteDbProvider)
+          .getDocsByUser(user.uid, _collection);
+
+      //* Si il existe on stoque l'ID
       if (myPostItDoc.isNotEmpty) {
-        myParentDocId = myPostItDoc.first['id'];
+        _myParentDocId = myPostItDoc.first['id'];
+      //* Sinon on le créé
       } else {
-        myParentDocId = await _createDocPostItParent(user.uid);
+        _myParentDocId = await _createDocPostItParent(user.uid);
       }
     }
-    return myParentDocId!;
+    return _myParentDocId!;
   }
 
   @override
@@ -45,21 +43,28 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
     try {
       final allPostIt = <PostIt>[];
 
-      final user = ref.read(authRepositoryProvider).getUser()!;
-      final myPostItDoc =
-          await ref.read(remoteDbProvider).getDocsByUser(user.uid, collection);
+      final user = _ref.read(authRepositoryProvider).getUser()!;
+      //* On récupère le document parent de l'utilisateur
+      final myPostItDoc = await _ref
+          .read(remoteDbProvider)
+          .getDocsByUser(user.uid, _collection);
 
+      //* On lance cette fonction pour gérer la création du document si il 
+      //* n'existe pas et pour stoquer l'ID
       getMyParentDocId(myPostItDoc: myPostItDoc);
 
-      final mySharedPostItDoc = await ref
+      //* On récupère les documents parents partagés
+      final mySharedPostItDoc = await _ref
           .read(remoteDbProvider)
-          .getDocsBySharedUser(user.uid, collection);
+          .getDocsBySharedUser(user.uid, _collection);
 
+      //* Pour chaque document parents on récupère tous les post it
       for (Map<String, dynamic> doc in myPostItDoc + mySharedPostItDoc) {
-        final list = await ref
+        final list = await _ref
             .read(remoteDbProvider)
-            .getDocsToSubCollection(collection, doc['id'], subCollection);
+            .getDocsToSubCollection(_collection, doc['id'], _subCollection);
 
+        //* Et on les sérialises
         for (Map<String, dynamic> doc in list) {
           allPostIt.add(PostIt.fromJson(doc));
         }
@@ -76,14 +81,16 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   @override
   Future<String> setPostIt(PostIt postIt) async {
     try {
+      //* On désérialises le post it
       final data = <String, dynamic>{
         'text': postIt.text,
         'author': postIt.author,
         'updatedAt': postIt.updatedAt,
       };
 
-      return await ref.read(remoteDbProvider).setDocToSubCollection(
-          collection, postIt.parentId, subCollection, data);
+      //* On l'envoie en DB
+      return await _ref.read(remoteDbProvider).setDocToSubCollection(
+          _collection, postIt.parentId, _subCollection, data);
     } on IAppException {
       rethrow;
     } catch (e) {
@@ -94,14 +101,16 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   @override
   Future<void> updatePostIt(PostIt postIt) async {
     try {
+      //* On désérialises le post it
       final data = <String, dynamic>{
         'text': postIt.text,
         'author': postIt.author,
         'updatedAt': postIt.updatedAt,
       };
 
-      await ref.read(remoteDbProvider).updateDocToSubCollection(
-          collection, postIt.parentId, subCollection, postIt.id, data);
+      //* On l'envoie en DB
+      await _ref.read(remoteDbProvider).updateDocToSubCollection(
+          _collection, postIt.parentId, _subCollection, postIt.id, data);
     } on IAppException {
       rethrow;
     } catch (e) {
@@ -112,12 +121,31 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   @override
   Future<void> deletePostIt(PostIt postIt) async {
     try {
-      ref.read(remoteDbProvider).deleteDocToSubCollection(
-          collection, postIt.parentId, subCollection, postIt.id);
+      //* On supprime le post it en DB
+      _ref.read(remoteDbProvider).deleteDocToSubCollection(
+          _collection, postIt.parentId, _subCollection, postIt.id);
     } on IAppException {
       rethrow;
     } catch (e) {
       throw AppException.unknownError();
     }
+  }
+
+  /// Créer un nouveau document parent de post it
+  ///
+  /// Paramètres :
+  /// - `uid` : Identifiant utilisateur
+  ///
+  /// Retour :
+  /// - `Future<String>` : Identifiant du nouveau document
+  Future<String> _createDocPostItParent(String uid) async {
+    //* Les datas du document
+    final data = <String, dynamic>{
+      "userId": uid,
+      "sharedWith": [],
+    };
+    
+    //* On le créé en DB
+    return _ref.read(remoteDbProvider).setDocToCollection(_collection, data);
   }
 }
