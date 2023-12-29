@@ -104,6 +104,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               primaryColor: AppColors.login,
               isColorReverse: true,
               icon: CustomIcons.google,
+              iconIsLeftStick: true,
               isLoading: state.isLoading,
             ),
             gapH16

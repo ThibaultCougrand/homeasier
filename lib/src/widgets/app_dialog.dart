@@ -41,7 +41,7 @@ class AppDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       contentPadding: const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
       children: [
-        if (title != null) Heading1(title!, center: centeredTitle),
+        if (title != null) Heading1(title!, isCenter: centeredTitle),
         if (title != null && subTitle != null) gapH12,
         if (subTitle != null) BodyText(subTitle!),
         if (title != null || subTitle != null) gapH20,

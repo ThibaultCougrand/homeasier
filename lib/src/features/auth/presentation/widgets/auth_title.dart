@@ -18,7 +18,7 @@ class AuthTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Heading1(text, center: true),
+        Heading1(text, isCenter: true),
         BigHeading(bigText, center: true, color: color),
       ],
     );

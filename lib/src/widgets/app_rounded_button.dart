@@ -7,18 +7,22 @@ class AppRoundedButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     required this.text,
+    this.textIsBold = false,
     required this.primaryColor,
     this.isColorReverse = false,
     this.isLoading = false,
     this.icon,
+    this.iconIsLeftStick = false,
   });
 
   final void Function() onPressed;
   final String text;
+  final bool textIsBold;
   final Color primaryColor;
   final bool isColorReverse;
   final bool isLoading;
   final IconData? icon;
+  final bool iconIsLeftStick;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,9 @@ class AppRoundedButton extends StatelessWidget {
             side: BorderSide(color: primaryColor),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: iconIsLeftStick
+                ? MainAxisAlignment.spaceBetween
+                : MainAxisAlignment.center,
             children: [
               !isLoading
                   ? Icon(
@@ -51,7 +57,7 @@ class AppRoundedButton extends StatelessWidget {
                       text,
                       color: isColorReverse ? primaryColor : Colors.white,
                       size: 20,
-                      isBold: true,
+                      isBold: textIsBold,
                     )
                   : CircularProgressIndicator(
                       color: isColorReverse ? primaryColor : Colors.white,

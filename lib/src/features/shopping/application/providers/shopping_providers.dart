@@ -12,8 +12,22 @@ class MarketList extends _$MarketList {
   }
 
   Future<List<Market>> init() async {
-    final repo = ref.read(marketLocalRepositoryProvider);
-    return repo.getMarkets();
+    final markets = [
+      Market(
+        id: 1,
+        name: "Auchan",
+        position: 1,
+        lastUpdate: DateTime.now(),
+      ),
+      Market(
+        id: 2,
+        name: "Carrefour",
+        position: 2,
+        lastUpdate: DateTime.now(),
+      ),
+    ];
+    markets.sort((a, b) => a.position.compareTo(b.position));
+    return markets;
   }
 
   void change(List<Market> newValue) {

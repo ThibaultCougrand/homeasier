@@ -4,20 +4,28 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 
 /// Titre H1
 class Heading1 extends StatelessWidget {
-  const Heading1(this.value, {super.key, this.color, this.center = false});
+  const Heading1(
+    this.value, {
+    super.key,
+    this.color,
+    this.isCenter = false,
+    this.isBold = true,
+  });
 
   final String value;
   final Color? color;
-  final bool center;
+  final bool isCenter;
+  final bool isBold;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       value,
-      textAlign: center ? TextAlign.center : null,
+      textAlign: isCenter ? TextAlign.center : null,
       style: GoogleFonts.nunito(
         fontSize: AppSizes.p24,
         color: color,
+        fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
       ),
     );
   }

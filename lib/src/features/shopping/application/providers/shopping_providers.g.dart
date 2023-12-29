@@ -6,7 +6,7 @@ part of 'shopping_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$marketListHash() => r'155903bad028ac3a63564a4d34560e86426e8a7a';
+String _$marketListHash() => r'0fdb0dbed166c84085f6405230d8a49d3211af43';
 
 /// See also [MarketList].
 @ProviderFor(MarketList)

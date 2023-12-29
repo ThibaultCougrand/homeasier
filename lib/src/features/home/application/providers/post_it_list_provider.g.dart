@@ -8,7 +8,9 @@ part of 'post_it_list_provider.dart';
 
 String _$postItListHash() => r'b3da135c34d4baeb7bca28d70b4987cd81515799';
 
-/// See also [PostItList].
+/// Provider notifier qui stoque la liste des post it de la page home
+///
+/// Copied from [PostItList].
 @ProviderFor(PostItList)
 final postItListProvider =
     AsyncNotifierProvider<PostItList, List<PostIt>>.internal(

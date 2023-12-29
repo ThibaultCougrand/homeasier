@@ -8,7 +8,9 @@ part of 'home_providers.dart';
 
 String _$homeGridOrderHash() => r'7ccc36ae3d2f4ed3dd75ba39f3a419de380c7bbd';
 
-/// See also [HomeGridOrder].
+/// Provider notifier pour stoquer l'ordre des boutons de la page home
+///
+/// Copied from [HomeGridOrder].
 @ProviderFor(HomeGridOrder)
 final homeGridOrderProvider =
     AsyncNotifierProvider<HomeGridOrder, List<int>>.internal(

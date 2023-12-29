@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_home_item_list.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
-import 'package:homeasier/src/widgets/app_text.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
+import 'package:homeasier/src/widgets/features_home_appbar.dart';
 
 class ShoppingHomePage extends ConsumerStatefulWidget {
   const ShoppingHomePage({super.key});
@@ -22,37 +24,25 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            title: BodyText('Listes de courses'.hardcoded),
-            centerTitle: true,
-            pinned: true,
-            expandedHeight: 250,
-            backgroundColor: AppColors.shopping,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Image.asset(
-                'assets/images/shopping_header.jpg',
-                alignment: Alignment.bottomCenter,
-              ),
-            ),
+          FeaturesHomeAppbar(
+            title: 'Listes de courses'.hardcoded,
+            color: AppColors.shopping,
+            foregroundColor: Colors.white,
+            imagePath: 'assets/images/shopping_header.jpg',
           ),
           SliverList(
             delegate: SliverChildListDelegate([
-              gapH20,
+              gapH16,
               Padding(
-                padding: const EdgeInsets.all(AppSizes.p16),
-                child: ElevatedButton.icon(
-                  style: ButtonStyle(
-                    backgroundColor:
-                        MaterialStateProperty.all(AppColors.shopping),
-                    padding: MaterialStateProperty.all(
-                        const EdgeInsets.symmetric(vertical: AppSizes.p16)),
-                  ),
+                padding: const EdgeInsets.symmetric(horizontal: AppSizes.p32),
+                child: AppRoundedButton(
                   onPressed: () {},
-                  icon: const Icon(Icons.add),
-                  label: BodyText('Magasin'.hardcoded),
+                  text: 'Nouvelle liste'.hardcoded,
+                  primaryColor: AppColors.shopping,
+                  icon: Icons.add,
                 ),
               ),
-              gapH20,
+              gapH8,
             ]),
           ),
           asyncMarkets.when(
@@ -67,7 +57,6 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
               ]),
             ),
             data: (markets) {
-              markets.sort((a, b) => a.position.compareTo(b.position));
               return SliverReorderableList(
                 itemCount: markets.length,
                 onReorder: (oldIndex, newIndex) {
@@ -83,12 +72,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   return ReorderableDragStartListener(
                     index: index,
                     key: Key('$index'),
-                    child: Container(
-                      color: AppColors.shopping,
-                      margin: const EdgeInsets.all(AppSizes.p16),
-                      padding: const EdgeInsets.all(AppSizes.p16),
-                      child: Center(child: BodyText(markets[index].name)),
-                    ),
+                    child: ShoppingHomeItemList(market: markets[index]),
                   );
                 },
               );
