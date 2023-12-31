@@ -8,6 +8,7 @@ import 'package:homeasier/src/widgets/app_text.dart';
 class AppDialog extends StatelessWidget {
   const AppDialog({
     Key? key,
+    this.padding = const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
     this.title,
     this.centeredTitle = true,
     this.subTitle,
@@ -22,6 +23,7 @@ class AppDialog extends StatelessWidget {
     this.cancelButtonClick,
   }) : super(key: key);
 
+  final EdgeInsets padding;
   final String? title;
   final bool centeredTitle;
   final String? subTitle;
@@ -39,7 +41,7 @@ class AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return SimpleDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-      contentPadding: const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
+      contentPadding: padding,
       children: [
         if (title != null) Heading1(title!, isCenter: centeredTitle),
         if (title != null && subTitle != null) gapH12,

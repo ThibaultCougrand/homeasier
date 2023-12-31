@@ -6,7 +6,7 @@ import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/auth/presentation/register/controllers/register_controller.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:homeasier/src/widgets/app_text_field.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/app_formatter.dart';
@@ -34,6 +34,7 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
       final result = await ref
           .read(registerControllerProvider.notifier)
           .googleUpdateUsername(username: username, context: context);
+
       ///* Redirection vers la page home
       if (result && context.mounted) {
         router.goNamed(context, AppRoute.home.name);
@@ -43,7 +44,7 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
 
   @override
   void initState() {
-    ///* Récupère le pseudo Google de l'utilisateur pour l'afficher dans le 
+    ///* Récupère le pseudo Google de l'utilisateur pour l'afficher dans le
     ///* champ input
     _usernameController.text =
         ref.read(authRepositoryProvider).getUser()?.username ?? '';
@@ -69,7 +70,7 @@ class _GoogleUsernameFormState extends ConsumerState<GoogleUsernameForm> {
         child: Column(
           children: [
             gapH16,
-            AuthTextField(
+            AppTextField(
               controller: _usernameController,
               placeholder: 'Pseudo'.hardcoded,
               primaryColor: AppColors.register,

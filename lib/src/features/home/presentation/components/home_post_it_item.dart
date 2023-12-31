@@ -34,7 +34,7 @@ class HomePostItItem extends StatelessWidget {
         width: 110,
         margin: const EdgeInsets.only(right: 10),
         padding: const EdgeInsets.all(10),
-        color: AppColors.budget,
+        color: AppColors.postIt,
         child: Center(
           child: BodyText(
             postIt.text,
@@ -87,7 +87,7 @@ class _HomeBigPostItItemState extends ConsumerState<HomeBigPostItItem> {
       backgroundColor: Colors.transparent,
       children: [
         Container(
-          color: AppColors.budget,
+          color: AppColors.postIt,
           constraints: const BoxConstraints(maxHeight: 350),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

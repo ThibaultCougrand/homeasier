@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// Champs input pour les formulaires d'Auth
-class AuthTextField extends StatefulWidget {
-  const AuthTextField({
+class AppTextField extends StatefulWidget {
+  const AppTextField({
     super.key,
     this.controller,
     required this.placeholder,
@@ -28,10 +28,10 @@ class AuthTextField extends StatefulWidget {
   final bool isLoading;
 
   @override
-  State<AuthTextField> createState() => _AuthTextFieldState();
+  State<AppTextField> createState() => _AppTextFieldState();
 }
 
-class _AuthTextFieldState extends State<AuthTextField> {
+class _AppTextFieldState extends State<AppTextField> {
   bool isVisible = false;
 
   @override

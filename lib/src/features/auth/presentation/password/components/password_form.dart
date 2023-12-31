@@ -5,7 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/auth/presentation/password/controllers/password_controller.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:homeasier/src/widgets/app_text_field.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/app_formatter.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
@@ -29,6 +29,7 @@ class _PasswordFormState extends ConsumerState<PasswordForm> {
       await ref
           .read(passwordControllerProvider.notifier)
           .resetPassword(email: email);
+
       ///* Affiche une Popup en cas de réussite
       if (context.mounted && !ref.read(passwordControllerProvider).hasError) {
         showDialog(
@@ -60,7 +61,7 @@ class _PasswordFormState extends ConsumerState<PasswordForm> {
       child: Column(
         children: [
           gapH16,
-          AuthTextField(
+          AppTextField(
             controller: _emailController,
             placeholder: 'Adresse Email'.hardcoded,
             primaryColor: AppColors.password,

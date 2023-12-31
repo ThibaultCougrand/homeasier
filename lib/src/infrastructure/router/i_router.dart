@@ -12,6 +12,7 @@ enum AppRoute {
   googleUsername,
   home,
   shopping,
+  shoppingList,
   calendar,
   task,
   recipe,

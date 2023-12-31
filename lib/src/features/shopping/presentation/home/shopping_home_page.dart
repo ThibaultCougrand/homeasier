@@ -4,6 +4,7 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_home_item_list.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_new_market.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/features_home_appbar.dart';
@@ -36,7 +37,12 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSizes.p32),
                 child: AppRoundedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => const ShoppingNewMarket(),
+                    );
+                  },
                   text: 'Nouvelle liste'.hardcoded,
                   primaryColor: AppColors.shopping,
                   icon: Icons.add,

@@ -8,7 +8,7 @@ import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/validators/auth_validator.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_button.dart';
-import 'package:homeasier/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:homeasier/src/widgets/app_text_field.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/custom_icons_icons.dart';
@@ -57,7 +57,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
         child: Column(
           children: [
             gapH16,
-            AuthTextField(
+            AppTextField(
               controller: _emailController,
               placeholder: 'Adresse Email'.hardcoded,
               primaryColor: AppColors.login,
@@ -69,7 +69,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
               isLoading: state.isLoading,
             ),
             gapH16,
-            AuthTextField(
+            AppTextField(
               controller: _passwordController,
               placeholder: 'Mot de passe'.hardcoded,
               primaryColor: AppColors.login,

@@ -47,9 +47,12 @@ class AppRoundedButton extends StatelessWidget {
                 : MainAxisAlignment.center,
             children: [
               !isLoading
-                  ? Icon(
-                      icon,
-                      color: isColorReverse ? primaryColor : Colors.white,
+                  ? Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: Icon(
+                        icon,
+                        color: isColorReverse ? primaryColor : Colors.white,
+                      ),
                     )
                   : const Icon(null),
               !isLoading

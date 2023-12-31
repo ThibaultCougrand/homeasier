@@ -1,5 +1,4 @@
 import 'package:homeasier/src/features/shopping/domain/market.dart';
-import 'package:homeasier/src/features/shopping/persistance/local/i_market_local_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_providers.g.dart';

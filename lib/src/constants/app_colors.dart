@@ -8,6 +8,7 @@ class AppColors {
   static const register = Color(0xFF2B468B);
   static const password = Color(0xFF7499F1);
   static const home = Color(0xFF3C8F7D);
+  static const postIt = Color(0xFFF7CC7E);
   static const shopping = Color(0xFFB74B41);
   static const calendar = Color(0xFFF1A350);
   static const task = Color(0xFF79C3E2);
