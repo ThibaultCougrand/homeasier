@@ -20,7 +20,7 @@ class ShoppingHomePage extends ConsumerStatefulWidget {
 class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
   @override
   Widget build(BuildContext context) {
-    final asyncMarkets = ref.watch(shoppingListListProvider);
+    final shoppingList = ref.watch(shoppingListListProvider);
 
     return Scaffold(
       body: CustomScrollView(
@@ -51,7 +51,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
               gapH8,
             ]),
           ),
-          asyncMarkets.when(
+          shoppingList.when(
             loading: () => SliverList(
               delegate: SliverChildListDelegate([
                 const Center(child: CircularProgressIndicator()),
@@ -59,7 +59,10 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
             ),
             error: (error, stackTrace) => SliverList(
               delegate: SliverChildListDelegate([
-                Center(child: ErrorWidget(error)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Center(child: Text(error.toString())),
+                ),
               ]),
             ),
             data: (markets) {

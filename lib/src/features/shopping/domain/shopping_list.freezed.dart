@@ -20,10 +20,11 @@ ShoppingList _$ShoppingListFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ShoppingList {
-  int get id => throw _privateConstructorUsedError;
+  String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   int get position => throw _privateConstructorUsedError;
   DateTime get lastUpdate => throw _privateConstructorUsedError;
+  List<String> get sharedWith => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -37,7 +38,12 @@ abstract class $ShoppingListCopyWith<$Res> {
           ShoppingList value, $Res Function(ShoppingList) then) =
       _$ShoppingListCopyWithImpl<$Res, ShoppingList>;
   @useResult
-  $Res call({int id, String name, int position, DateTime lastUpdate});
+  $Res call(
+      {String id,
+      String name,
+      int position,
+      DateTime lastUpdate,
+      List<String> sharedWith});
 }
 
 /// @nodoc
@@ -57,12 +63,13 @@ class _$ShoppingListCopyWithImpl<$Res, $Val extends ShoppingList>
     Object? name = null,
     Object? position = null,
     Object? lastUpdate = null,
+    Object? sharedWith = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
+              as String,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -75,6 +82,10 @@ class _$ShoppingListCopyWithImpl<$Res, $Val extends ShoppingList>
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
               as DateTime,
+      sharedWith: null == sharedWith
+          ? _value.sharedWith
+          : sharedWith // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ) as $Val);
   }
 }
@@ -87,7 +98,12 @@ abstract class _$$_ShoppingListCopyWith<$Res>
       __$$_ShoppingListCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, int position, DateTime lastUpdate});
+  $Res call(
+      {String id,
+      String name,
+      int position,
+      DateTime lastUpdate,
+      List<String> sharedWith});
 }
 
 /// @nodoc
@@ -105,12 +121,13 @@ class __$$_ShoppingListCopyWithImpl<$Res>
     Object? name = null,
     Object? position = null,
     Object? lastUpdate = null,
+    Object? sharedWith = null,
   }) {
     return _then(_$_ShoppingList(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
+              as String,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -123,6 +140,10 @@ class __$$_ShoppingListCopyWithImpl<$Res>
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
               as DateTime,
+      sharedWith: null == sharedWith
+          ? _value._sharedWith
+          : sharedWith // ignore: cast_nullable_to_non_nullable
+              as List<String>,
     ));
   }
 }
@@ -134,23 +155,32 @@ class _$_ShoppingList implements _ShoppingList {
       {required this.id,
       required this.name,
       required this.position,
-      required this.lastUpdate});
+      required this.lastUpdate,
+      required final List<String> sharedWith})
+      : _sharedWith = sharedWith;
 
   factory _$_ShoppingList.fromJson(Map<String, dynamic> json) =>
       _$$_ShoppingListFromJson(json);
 
   @override
-  final int id;
+  final String id;
   @override
   final String name;
   @override
   final int position;
   @override
   final DateTime lastUpdate;
+  final List<String> _sharedWith;
+  @override
+  List<String> get sharedWith {
+    if (_sharedWith is EqualUnmodifiableListView) return _sharedWith;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_sharedWith);
+  }
 
   @override
   String toString() {
-    return 'ShoppingList(id: $id, name: $name, position: $position, lastUpdate: $lastUpdate)';
+    return 'ShoppingList(id: $id, name: $name, position: $position, lastUpdate: $lastUpdate, sharedWith: $sharedWith)';
   }
 
   @override
@@ -163,12 +193,15 @@ class _$_ShoppingList implements _ShoppingList {
             (identical(other.position, position) ||
                 other.position == position) &&
             (identical(other.lastUpdate, lastUpdate) ||
-                other.lastUpdate == lastUpdate));
+                other.lastUpdate == lastUpdate) &&
+            const DeepCollectionEquality()
+                .equals(other._sharedWith, _sharedWith));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, position, lastUpdate);
+  int get hashCode => Object.hash(runtimeType, id, name, position, lastUpdate,
+      const DeepCollectionEquality().hash(_sharedWith));
 
   @JsonKey(ignore: true)
   @override
@@ -186,22 +219,25 @@ class _$_ShoppingList implements _ShoppingList {
 
 abstract class _ShoppingList implements ShoppingList {
   factory _ShoppingList(
-      {required final int id,
+      {required final String id,
       required final String name,
       required final int position,
-      required final DateTime lastUpdate}) = _$_ShoppingList;
+      required final DateTime lastUpdate,
+      required final List<String> sharedWith}) = _$_ShoppingList;
 
   factory _ShoppingList.fromJson(Map<String, dynamic> json) =
       _$_ShoppingList.fromJson;
 
   @override
-  int get id;
+  String get id;
   @override
   String get name;
   @override
   int get position;
   @override
   DateTime get lastUpdate;
+  @override
+  List<String> get sharedWith;
   @override
   @JsonKey(ignore: true)
   _$$_ShoppingListCopyWith<_$_ShoppingList> get copyWith =>

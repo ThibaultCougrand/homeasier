@@ -1,20 +1,67 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
+import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/i_shopping_list_remote_repository.dart';
+import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
+import 'package:homeasier/src/infrastructure/remote_db/query_filter.dart';
 
 class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
-  ShoppingListRemoteRepository(this.ref);
+  ShoppingListRemoteRepository(this._ref);
 
-  final Ref ref;
+  final Ref _ref;
+  static const String _collection = "shopping";
+  static const String _articlesCollection = "articles";
+  static const String _categoryCollection = "category";
 
   @override
-  Future<List<ShoppingList>> fetchMarkets() {
-    // TODO: implement fetchMarkets
-    throw UnimplementedError();
+  Future<List<ShoppingList>> fetchShoppingList() async {
+    try {
+      final allShoppingList = <ShoppingList>[];
+
+      final user = _ref.read(authRepositoryProvider).getUser()!;
+      //* On récupère les listes de courses de l'utilisateur
+      final myShoppingListDocs = await _ref.read(remoteDbProvider).fetchDatas(
+        collection: _collection,
+        filters: [
+          QueryFilter(
+            field: 'userId',
+            operation: QueryOperation.equal,
+            value: user.uid,
+          ),
+        ],
+      );
+
+      //* On récupère les listes de courses partagés
+      final mySharedShoppingListDocs =
+          await _ref.read(remoteDbProvider).fetchDatas(
+        collection: _collection,
+        filters: [
+          QueryFilter(
+            field: 'sharedWith',
+            operation: QueryOperation.arrayContains,
+            value: user.uid,
+          ),
+        ],
+      );
+
+      //* On sérialise toutes les listes de courses
+      for (Map<String, dynamic> doc
+          in myShoppingListDocs + mySharedShoppingListDocs) {
+        allShoppingList.add(ShoppingList.fromJson(doc));
+      }
+
+      return allShoppingList;
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 
   @override
-  Future<String> setMarket(ShoppingList postIt) {
+  Future<String> setShoppingList(ShoppingList postIt) {
     // TODO: implement setMarket
     throw UnimplementedError();
   }

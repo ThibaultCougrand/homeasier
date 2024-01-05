@@ -82,6 +82,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
 
       //* Pour chaque document parents on récupère tous les post it
       for (Map<String, dynamic> doc in myPostItDoc + mySharedPostItDoc) {
+        //TODO : chercher une possible optimisation du nombre de requêtes
         final list = await _ref.read(remoteDbProvider).fetchDatas(
               collection: _collection,
               documentID: doc['id'],
