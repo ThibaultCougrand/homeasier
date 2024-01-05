@@ -23,7 +23,7 @@ class UpdatePostItUseCase {
         id: postIt.id,
         text: text,
         author: user.username,
-        updatedAt: DateTime.now(),
+        lastUpdate: DateTime.now(),
         parentId: postIt.parentId,
       );
 

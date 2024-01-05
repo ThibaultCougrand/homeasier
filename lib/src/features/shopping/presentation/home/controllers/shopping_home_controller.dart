@@ -1,3 +1,4 @@
+import 'package:homeasier/src/features/shopping/application/use_cases/add_shopping_list_use_case.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_home_controller.g.dart';
@@ -7,7 +8,16 @@ class ShoppingHomeController extends _$ShoppingHomeController {
   @override
   FutureOr<void> build() {}
 
-  Future<void> addShoppingList(String name) async {
-    throw UnimplementedError();
+  Future<bool> addShoppingList(String name) async {
+    final useCase = ref.read(addShoppingListUseCaseProvider);
+    state = const AsyncValue.loading();
+    final result = await AsyncValue.guard(() => useCase.execute(name));
+    if (result.hasError) {
+      state = AsyncError(result.error!, result.stackTrace!);
+      return false;
+    } else {
+      state = const AsyncData(null);
+      return true;
+    }
   }
 }

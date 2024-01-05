@@ -28,7 +28,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
         collection: _collection,
         filters: [
           QueryFilter(
-            field: 'userId',
+            field: 'userID',
             operation: QueryOperation.equal,
             value: user.uid,
           ),
@@ -57,7 +57,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
         collection: _collection,
         filters: [
           QueryFilter(
-            field: 'userId',
+            field: 'userID',
             operation: QueryOperation.equal,
             value: user.uid,
           ),
@@ -110,7 +110,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
       final data = <String, dynamic>{
         'text': postIt.text,
         'author': postIt.author,
-        'updatedAt': postIt.updatedAt,
+        'lastUpdate': postIt.lastUpdate,
       };
 
       //* On l'envoie en DB
@@ -134,7 +134,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
       final data = <String, dynamic>{
         'text': postIt.text,
         'author': postIt.author,
-        'updatedAt': postIt.updatedAt,
+        'lastUpdate': postIt.lastUpdate,
       };
 
       //* On l'envoie en DB
@@ -179,7 +179,7 @@ class HomePostItRemoteRepository implements IHomePostItRemoteRepository {
   Future<String> _createDocPostItParent(String uid) async {
     //* Les datas du document
     final data = <String, dynamic>{
-      "userId": uid,
+      "userID": uid,
       "sharedWith": [],
     };
 

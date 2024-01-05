@@ -23,7 +23,7 @@ mixin _$PostIt {
   String get id => throw _privateConstructorUsedError;
   String get text => throw _privateConstructorUsedError;
   String get author => throw _privateConstructorUsedError;
-  DateTime get updatedAt => throw _privateConstructorUsedError;
+  DateTime get lastUpdate => throw _privateConstructorUsedError;
   String get parentId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,7 +40,7 @@ abstract class $PostItCopyWith<$Res> {
       {String id,
       String text,
       String author,
-      DateTime updatedAt,
+      DateTime lastUpdate,
       String parentId});
 }
 
@@ -60,7 +60,7 @@ class _$PostItCopyWithImpl<$Res, $Val extends PostIt>
     Object? id = null,
     Object? text = null,
     Object? author = null,
-    Object? updatedAt = null,
+    Object? lastUpdate = null,
     Object? parentId = null,
   }) {
     return _then(_value.copyWith(
@@ -76,9 +76,9 @@ class _$PostItCopyWithImpl<$Res, $Val extends PostIt>
           ? _value.author
           : author // ignore: cast_nullable_to_non_nullable
               as String,
-      updatedAt: null == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
               as DateTime,
       parentId: null == parentId
           ? _value.parentId
@@ -98,7 +98,7 @@ abstract class _$$_PostItCopyWith<$Res> implements $PostItCopyWith<$Res> {
       {String id,
       String text,
       String author,
-      DateTime updatedAt,
+      DateTime lastUpdate,
       String parentId});
 }
 
@@ -115,7 +115,7 @@ class __$$_PostItCopyWithImpl<$Res>
     Object? id = null,
     Object? text = null,
     Object? author = null,
-    Object? updatedAt = null,
+    Object? lastUpdate = null,
     Object? parentId = null,
   }) {
     return _then(_$_PostIt(
@@ -131,9 +131,9 @@ class __$$_PostItCopyWithImpl<$Res>
           ? _value.author
           : author // ignore: cast_nullable_to_non_nullable
               as String,
-      updatedAt: null == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
               as DateTime,
       parentId: null == parentId
           ? _value.parentId
@@ -150,7 +150,7 @@ class _$_PostIt implements _PostIt {
       {this.id = "",
       required this.text,
       required this.author,
-      required this.updatedAt,
+      required this.lastUpdate,
       required this.parentId});
 
   factory _$_PostIt.fromJson(Map<String, dynamic> json) =>
@@ -164,13 +164,13 @@ class _$_PostIt implements _PostIt {
   @override
   final String author;
   @override
-  final DateTime updatedAt;
+  final DateTime lastUpdate;
   @override
   final String parentId;
 
   @override
   String toString() {
-    return 'PostIt(id: $id, text: $text, author: $author, updatedAt: $updatedAt, parentId: $parentId)';
+    return 'PostIt(id: $id, text: $text, author: $author, lastUpdate: $lastUpdate, parentId: $parentId)';
   }
 
   @override
@@ -181,8 +181,8 @@ class _$_PostIt implements _PostIt {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.text, text) || other.text == text) &&
             (identical(other.author, author) || other.author == author) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
+            (identical(other.lastUpdate, lastUpdate) ||
+                other.lastUpdate == lastUpdate) &&
             (identical(other.parentId, parentId) ||
                 other.parentId == parentId));
   }
@@ -190,7 +190,7 @@ class _$_PostIt implements _PostIt {
   @JsonKey(ignore: true)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, text, author, updatedAt, parentId);
+      Object.hash(runtimeType, id, text, author, lastUpdate, parentId);
 
   @JsonKey(ignore: true)
   @override
@@ -211,7 +211,7 @@ abstract class _PostIt implements PostIt {
       {final String id,
       required final String text,
       required final String author,
-      required final DateTime updatedAt,
+      required final DateTime lastUpdate,
       required final String parentId}) = _$_PostIt;
 
   factory _PostIt.fromJson(Map<String, dynamic> json) = _$_PostIt.fromJson;
@@ -223,7 +223,7 @@ abstract class _PostIt implements PostIt {
   @override
   String get author;
   @override
-  DateTime get updatedAt;
+  DateTime get lastUpdate;
   @override
   String get parentId;
   @override

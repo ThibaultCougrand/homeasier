@@ -10,7 +10,7 @@ _$_PostIt _$$_PostItFromJson(Map<String, dynamic> json) => _$_PostIt(
       id: json['id'] as String? ?? "",
       text: json['text'] as String,
       author: json['author'] as String,
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      lastUpdate: DateTime.parse(json['lastUpdate'] as String),
       parentId: json['parentId'] as String,
     );
 
@@ -18,6 +18,6 @@ Map<String, dynamic> _$$_PostItToJson(_$_PostIt instance) => <String, dynamic>{
       'id': instance.id,
       'text': instance.text,
       'author': instance.author,
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'lastUpdate': instance.lastUpdate.toIso8601String(),
       'parentId': instance.parentId,
     };

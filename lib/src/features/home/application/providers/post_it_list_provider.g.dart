@@ -6,7 +6,7 @@ part of 'post_it_list_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$postItListHash() => r'b3da135c34d4baeb7bca28d70b4987cd81515799';
+String _$postItListHash() => r'd15ce1d18d00562b781ee50e635a4ba9655da017';
 
 /// Provider notifier qui stoque la liste des post it de la page home
 ///

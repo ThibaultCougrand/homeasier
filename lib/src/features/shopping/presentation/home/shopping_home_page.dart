@@ -38,10 +38,12 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                 padding: const EdgeInsets.symmetric(horizontal: AppSizes.p32),
                 child: AppRoundedButton(
                   onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => const ShoppingNewShoppingList(),
-                    );
+                    if (shoppingList.hasValue) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => const ShoppingNewShoppingList(),
+                      );
+                    }
                   },
                   text: 'Nouvelle liste'.hardcoded,
                   primaryColor: AppColors.shopping,

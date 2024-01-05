@@ -26,7 +26,7 @@ class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
         collection: _collection,
         filters: [
           QueryFilter(
-            field: 'userId',
+            field: 'userID',
             operation: QueryOperation.equal,
             value: user.uid,
           ),
@@ -61,8 +61,26 @@ class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
   }
 
   @override
-  Future<String> setShoppingList(ShoppingList postIt) {
-    // TODO: implement setMarket
-    throw UnimplementedError();
+  Future<String> setShoppingList(ShoppingList list) async {
+    try {
+      //* On désérialises la liste de course
+      final data = <String, dynamic>{
+        'name': list.name,
+        'position': list.position,
+        'lastUpdate': list.lastUpdate,
+        'userID': list.userID,
+        'sharedWith': list.sharedWith,
+      };
+
+      //* On l'envoie en DB
+      return await _ref.read(remoteDbProvider).setData(
+            collection: _collection,
+            data: data,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 }

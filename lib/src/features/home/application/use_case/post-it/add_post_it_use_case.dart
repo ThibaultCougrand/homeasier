@@ -26,7 +26,7 @@ class AddPostItUseCase {
       PostIt postIt = PostIt(
         text: text,
         author: user.username,
-        updatedAt: DateTime.now(),
+        lastUpdate: DateTime.now(),
         parentId: parentDocId,
       );
 

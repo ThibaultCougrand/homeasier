@@ -14,7 +14,7 @@ class PostItList extends _$PostItList {
 
   /// Ordone la liste des post it par dâte de modification
   List<PostIt> _sortList(List<PostIt> list) {
-    list.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    list.sort((a, b) => b.lastUpdate.compareTo(a.lastUpdate));
     return list;
   }
 

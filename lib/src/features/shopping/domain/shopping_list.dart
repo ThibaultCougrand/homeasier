@@ -6,10 +6,11 @@ part 'shopping_list.g.dart';
 @freezed
 class ShoppingList with _$ShoppingList {
   factory ShoppingList({
-    required String id,
+    @Default("") String id,
     required String name,
-    required int position,
+    required double position,
     required DateTime lastUpdate,
+    required String userID,
     required List<String> sharedWith,
   }) = _ShoppingList;
 

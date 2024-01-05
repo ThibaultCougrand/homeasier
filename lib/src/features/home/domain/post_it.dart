@@ -10,7 +10,7 @@ class PostIt with _$PostIt {
     @Default("") String id,
     required String text,
     required String author,
-    required DateTime updatedAt,
+    required DateTime lastUpdate,
     required String parentId,
   }) = _PostIt;
 
