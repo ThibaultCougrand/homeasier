@@ -7,7 +7,7 @@ class ShoppingHomeController extends _$ShoppingHomeController {
   @override
   FutureOr<void> build() {}
 
-  Future<void> addMarket(String name) async {
+  Future<void> addShoppingList(String name) async {
     throw UnimplementedError();
   }
 }

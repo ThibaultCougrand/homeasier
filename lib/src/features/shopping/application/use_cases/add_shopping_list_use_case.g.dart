@@ -1,25 +1,28 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'add_market_use_case.dart';
+part of 'add_shopping_list_use_case.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$addMarketUseCaseHash() => r'2ce7c17404842e9ba75f96c111e3946fd5661cd6';
+String _$addShoppingListUseCaseHash() =>
+    r'df353d5f0482d4d75922da179415f701ff764143';
 
-/// See also [addMarketUseCase].
-@ProviderFor(addMarketUseCase)
-final addMarketUseCaseProvider = AutoDisposeProvider<AddMarketUseCase>.internal(
-  addMarketUseCase,
-  name: r'addMarketUseCaseProvider',
+/// See also [addShoppingListUseCase].
+@ProviderFor(addShoppingListUseCase)
+final addShoppingListUseCaseProvider =
+    AutoDisposeProvider<AddShoppingListUseCase>.internal(
+  addShoppingListUseCase,
+  name: r'addShoppingListUseCaseProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
       ? null
-      : _$addMarketUseCaseHash,
+      : _$addShoppingListUseCaseHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef AddMarketUseCaseRef = AutoDisposeProviderRef<AddMarketUseCase>;
+typedef AddShoppingListUseCaseRef
+    = AutoDisposeProviderRef<AddShoppingListUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

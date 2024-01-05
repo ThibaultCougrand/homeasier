@@ -4,7 +4,7 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_home_item_list.dart';
-import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_new_market.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_new_shopping_list.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/features_home_appbar.dart';
@@ -20,7 +20,7 @@ class ShoppingHomePage extends ConsumerStatefulWidget {
 class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
   @override
   Widget build(BuildContext context) {
-    final asyncMarkets = ref.watch(marketListProvider);
+    final asyncMarkets = ref.watch(shoppingListListProvider);
 
     return Scaffold(
       body: CustomScrollView(
@@ -40,7 +40,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   onPressed: () {
                     showDialog(
                       context: context,
-                      builder: (context) => const ShoppingNewMarket(),
+                      builder: (context) => const ShoppingNewShoppingList(),
                     );
                   },
                   text: 'Nouvelle liste'.hardcoded,

@@ -8,7 +8,7 @@ import 'package:homeasier/src/widgets/app_text.dart';
 class AppDialog extends StatelessWidget {
   const AppDialog({
     Key? key,
-    this.padding = const EdgeInsets.symmetric(vertical: 40, horizontal: 40),
+    this.padding = const EdgeInsets.symmetric(vertical: 30, horizontal: 30),
     this.title,
     this.centeredTitle = true,
     this.subTitle,

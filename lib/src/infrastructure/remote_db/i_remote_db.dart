@@ -1,4 +1,5 @@
 import 'package:homeasier/src/infrastructure/remote_db/firestore/my_firestore.dart';
+import 'package:homeasier/src/infrastructure/remote_db/query_filter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_remote_db.g.dart';
@@ -16,39 +17,12 @@ abstract class IRemoteDb {
   ///
   /// Retour :
   /// - `Future<List<Map<String, dynamic>>>` : Liste de documents sérialisés
-  Future<List<Map<String, dynamic>>> getDocsByUser(
-    String userId,
-    String collection,
-  );
-
-  /// Récupère les documents serialisés qui est partagé à l'user n° userID
-  ///
-  /// Paramètres :
-  /// - `userID` : Identifiant utilisateur
-  /// - `collection` : Collection dans laquelle aller chercher
-  ///
-  /// Retour :
-  /// - `Future<List<Map<String, dynamic>>>` : Liste de documents sérialisés
-  Future<List<Map<String, dynamic>>> getDocsBySharedUser(
-    String userId,
-    String collection,
-  );
-
-  /// Récupère les documents serialisés d'une sous collection d'un document n°
-  /// documentID
-  ///
-  /// Paramètres :
-  /// - `collection` : Collection dans laquelle aller chercher
-  /// - `documentID` : ID du docmuent parent
-  /// - `subCollection` : Sous collection des documents à récupérer
-  ///
-  /// Retour :
-  /// - `Future<List<Map<String, dynamic>>>` : Liste de documents sérialisés
-  Future<List<Map<String, dynamic>>> getDocsToSubCollection(
-    String collection,
-    String documentId,
-    String subCollection,
-  );
+  Future<List<Map<String, dynamic>>> fetchDatas({
+    required String collection,
+    String? documentID,
+    String? subCollection,
+    List<QueryFilter>? filters,
+  });
 
   /// Créer un nouveau document dans une collection
   ///
@@ -58,28 +32,12 @@ abstract class IRemoteDb {
   ///
   /// Retour :
   /// - `Future<String>` : ID du nouveau document
-  Future<String> setDocToCollection(
-    String collection,
-    Map<String, dynamic> data,
-  );
-
-  /// Créer un nouveau document dans une sous collection
-  ///
-  /// Paramètres :
-  /// - `collection` : Collection dans laquelle chercher le document
-  /// - `documentID` : Le document qui contient la sous collection
-  /// - `subCollection` : Sous collection dans laquelle écrire le
-  /// document
-  /// - `data` : Les données à écrire dans le document
-  ///
-  /// Retour :
-  /// - `Future<String>` : ID du nouveau document
-  Future<String> setDocToSubCollection(
-    String collection,
-    String documentId,
-    String subCollection,
-    Map<String, dynamic> data,
-  );
+  Future<String> setData({
+    required String collection,
+    String? documentID,
+    String? subCollection,
+    required Map<String, dynamic> data,
+  });
 
   /// Met à jour les données d'un document dans une collection
   ///
@@ -90,31 +48,13 @@ abstract class IRemoteDb {
   ///
   /// Retour :
   /// - `Future<void>`
-  Future<void> updateDocToCollection(
-    String collection,
-    String documentId,
-    Map<String, dynamic> data,
-  );
-
-  /// Met à jour les données d'un document dans une sous collection
-  ///
-  /// Paramètres :
-  /// - `collection` : Collection dans laquelle chercher le document
-  /// - `parentDocumentID` : Le document qui contient la sous collection
-  /// - `subCollection` : Sous collection dans laquelle modifier le
-  /// document
-  /// - `documentID` : Le document à modifier
-  /// - `data` : Les données à écrire dans le document
-  ///
-  /// Retour :
-  /// - `Future<void>`
-  Future<void> updateDocToSubCollection(
-    String collection,
-    String parentDocumentId,
-    String subCollection,
-    String documentId,
-    Map<String, dynamic> data,
-  );
+  Future<void> updateData({
+    required String collection,
+    required String parentDocumentID,
+    String? subCollection,
+    String? documentID,
+    required Map<String, dynamic> data,
+  });
 
   /// Supprime un document dans une collection
   ///
@@ -124,28 +64,12 @@ abstract class IRemoteDb {
   ///
   /// Retour :
   /// - `Future<void>`
-  Future<void> deleteDocToCollection(
-    String collection,
-    String documentId,
-  );
-
-  /// Supprime un document dans une sous collection
-  ///
-  /// Paramètres :
-  /// - `collection` : Collection dans laquelle chercher le document
-  /// - `parentDocumentID` : Le document qui contient la sous collection
-  /// - `subCollection` : Sous collection dans laquelle supprimer le
-  /// document
-  /// - `documentID` : Le document à supprimer
-  ///
-  /// Retour :
-  /// - `Future<void>`
-  Future<void> deleteDocToSubCollection(
-    String collection,
-    String parentDocumentId,
-    String subCollection,
-    String documentId,
-  );
+  Future<void> deleteData({
+    required String collection,
+    required String parentDocumentID,
+    String? subCollection,
+    String? documentID,
+  });
 }
 
 @Riverpod(keepAlive: true)

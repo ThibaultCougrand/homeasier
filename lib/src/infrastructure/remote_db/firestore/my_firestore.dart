@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/infrastructure/remote_db/firestore/firestore_query_mapper.dart';
 import 'package:homeasier/src/infrastructure/remote_db/firestore/my_firestore_exception.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
+import 'package:homeasier/src/infrastructure/remote_db/query_filter.dart';
 
 class MyFirestore implements IRemoteDb {
   MyFirestore() {
@@ -33,23 +35,49 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> getDocsByUser(
-    String userID,
-    String collection,
-  ) async {
+  Future<List<Map<String, dynamic>>> fetchDatas({
+    required String collection,
+    String? documentID,
+    String? subCollection,
+    List<QueryFilter>? filters,
+  }) async {
+    assert(
+      (documentID == null && subCollection == null) ||
+          (documentID != null && subCollection != null),
+      "documentID et subCollection doivent être non-null ou null ensemble.",
+    );
     try {
-      final result = <Map<String, dynamic>>[];
+      Query query;
 
-      final snapshot = await _db
-          .collection(collection)
-          .where('userId', isEqualTo: userID)
-          .get();
-
-      for (DocumentSnapshot doc in snapshot.docs) {
-        result.add(_serializeDocument(doc));
+      // Construire la requête de base pour la collection ou la sous-collection
+      if (documentID == null) {
+        // Requête sur une collection principale
+        query = _db.collection(collection);
+      } else {
+        // Requête sur une sous-collection
+        query = _db
+            .collection(collection)
+            .doc(documentID)
+            .collection(subCollection!);
       }
 
-      return result;
+      // Appliquer les filtres à la requête existante
+      if (filters != null) {
+        query = FirestoreQueryMapper.applyFilters(query, filters);
+      }
+
+      final snapshot = await query.get();
+      final results =
+          snapshot.docs.map((doc) => _serializeDocument(doc)).toList();
+
+      if (documentID != null) {
+        // Ajoutez l'ID parent si c'est une sous-collection
+        for (var document in results) {
+          document['parentId'] = documentID;
+        }
+      }
+
+      return results;
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
     } catch (e) {
@@ -58,66 +86,28 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> getDocsBySharedUser(
-    String userID,
-    String collection,
-  ) async {
+  Future<String> setData({
+    required String collection,
+    String? documentID,
+    String? subCollection,
+    required Map<String, dynamic> data,
+  }) async {
+    assert(
+      (documentID == null && subCollection == null) ||
+          (documentID != null && subCollection != null),
+      "documentID et subCollection doivent être non-null ou null ensemble.",
+    );
     try {
-      final result = <Map<String, dynamic>>[];
-
-      final snapshot = await _db
-          .collection(collection)
-          .where('sharedWith', arrayContains: userID)
-          .get();
-
-      for (DocumentSnapshot doc in snapshot.docs) {
-        result.add(_serializeDocument(doc));
+      DocumentReference<Map<String, dynamic>> newDoc;
+      if (documentID == null) {
+        newDoc = await _db.collection(collection).add(data);
+      } else {
+        newDoc = await _db
+            .collection(collection)
+            .doc(documentID)
+            .collection(subCollection!)
+            .add(data);
       }
-
-      return result;
-    } on FirebaseException catch (e) {
-      throw e.toRemoteDbException();
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  @override
-  Future<List<Map<String, dynamic>>> getDocsToSubCollection(
-    String collection,
-    String documentID,
-    String subCollection,
-  ) async {
-    try {
-      final result = <Map<String, dynamic>>[];
-
-      final snapshot = await _db
-          .collection(collection)
-          .doc(documentID)
-          .collection(subCollection)
-          .get();
-
-      for (DocumentSnapshot doc in snapshot.docs) {
-        final document = _serializeDocument(doc);
-        document['parentId'] = documentID;
-        result.add(document);
-      }
-
-      return result;
-    } on FirebaseException catch (e) {
-      throw e.toRemoteDbException();
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  @override
-  Future<String> setDocToCollection(
-    String collection,
-    Map<String, dynamic> data,
-  ) async {
-    try {
-      final newDoc = await _db.collection(collection).add(data);
       return newDoc.id;
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
@@ -127,19 +117,29 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<String> setDocToSubCollection(
-    String collection,
-    String documentID,
-    String subCollection,
-    Map<String, dynamic> data,
-  ) async {
+  Future<void> updateData({
+    required String collection,
+    required String parentDocumentID,
+    String? subCollection,
+    String? documentID,
+    required Map<String, dynamic> data,
+  }) async {
+    assert(
+      (documentID == null && subCollection == null) ||
+          (documentID != null && subCollection != null),
+      "documentID et subCollection doivent être non-null ou null ensemble.",
+    );
     try {
-      final newDoc = await _db
-          .collection(collection)
-          .doc(documentID)
-          .collection(subCollection)
-          .add(data);
-      return newDoc.id;
+      if (subCollection == null) {
+        await _db.collection(collection).doc(documentID).set(data);
+      } else {
+        await _db
+            .collection(collection)
+            .doc(parentDocumentID)
+            .collection(subCollection)
+            .doc(documentID)
+            .set(data);
+      }
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
     } catch (e) {
@@ -148,70 +148,28 @@ class MyFirestore implements IRemoteDb {
   }
 
   @override
-  Future<void> updateDocToCollection(
-    String collection,
-    String documentID,
-    Map<String, dynamic> data,
-  ) async {
+  Future<void> deleteData({
+    required String collection,
+    required String parentDocumentID,
+    String? subCollection,
+    String? documentID,
+  }) async {
+    assert(
+      (documentID == null && subCollection == null) ||
+          (documentID != null && subCollection != null),
+      "documentID et subCollection doivent être non-null ou null ensemble.",
+    );
     try {
-      await _db.collection(collection).doc(documentID).set(data);
-    } on FirebaseException catch (e) {
-      throw e.toRemoteDbException();
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  @override
-  Future<void> updateDocToSubCollection(
-    String collection,
-    String parentDocumentID,
-    String subCollection,
-    String documentID,
-    Map<String, dynamic> data,
-  ) async {
-    try {
-      await _db
-          .collection(collection)
-          .doc(parentDocumentID)
-          .collection(subCollection)
-          .doc(documentID)
-          .set(data);
-    } on FirebaseException catch (e) {
-      throw e.toRemoteDbException();
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  @override
-  Future<void> deleteDocToCollection(
-    String collection,
-    String documentId,
-  ) async {
-    try {
-      await _db.collection(collection).doc(documentId).delete();
-    } on FirebaseException catch (e) {
-      throw e.toRemoteDbException();
-    } catch (e) {
-      throw AppException.unknownError();
-    }
-  }
-
-  @override
-  Future<void> deleteDocToSubCollection(
-    String collection,
-    String parentDocumentId,
-    String subCollection,
-    String documentId,
-  ) async {
-    try {
-      await _db
-          .collection(collection)
-          .doc(parentDocumentId)
-          .collection(subCollection)
-          .doc(documentId)
-          .delete();
+      if (subCollection == null) {
+        await _db.collection(collection).doc(documentID).delete();
+      } else {
+        await _db
+            .collection(collection)
+            .doc(parentDocumentID)
+            .collection(subCollection)
+            .doc(documentID)
+            .delete();
+      }
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();
     } catch (e) {

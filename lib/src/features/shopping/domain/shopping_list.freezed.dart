@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'market.dart';
+part of 'shopping_list.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -14,12 +14,12 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
-Market _$MarketFromJson(Map<String, dynamic> json) {
-  return _Market.fromJson(json);
+ShoppingList _$ShoppingListFromJson(Map<String, dynamic> json) {
+  return _ShoppingList.fromJson(json);
 }
 
 /// @nodoc
-mixin _$Market {
+mixin _$ShoppingList {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   int get position => throw _privateConstructorUsedError;
@@ -27,21 +27,23 @@ mixin _$Market {
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
-  $MarketCopyWith<Market> get copyWith => throw _privateConstructorUsedError;
+  $ShoppingListCopyWith<ShoppingList> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $MarketCopyWith<$Res> {
-  factory $MarketCopyWith(Market value, $Res Function(Market) then) =
-      _$MarketCopyWithImpl<$Res, Market>;
+abstract class $ShoppingListCopyWith<$Res> {
+  factory $ShoppingListCopyWith(
+          ShoppingList value, $Res Function(ShoppingList) then) =
+      _$ShoppingListCopyWithImpl<$Res, ShoppingList>;
   @useResult
   $Res call({int id, String name, int position, DateTime lastUpdate});
 }
 
 /// @nodoc
-class _$MarketCopyWithImpl<$Res, $Val extends Market>
-    implements $MarketCopyWith<$Res> {
-  _$MarketCopyWithImpl(this._value, this._then);
+class _$ShoppingListCopyWithImpl<$Res, $Val extends ShoppingList>
+    implements $ShoppingListCopyWith<$Res> {
+  _$ShoppingListCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -78,19 +80,22 @@ class _$MarketCopyWithImpl<$Res, $Val extends Market>
 }
 
 /// @nodoc
-abstract class _$$_MarketCopyWith<$Res> implements $MarketCopyWith<$Res> {
-  factory _$$_MarketCopyWith(_$_Market value, $Res Function(_$_Market) then) =
-      __$$_MarketCopyWithImpl<$Res>;
+abstract class _$$_ShoppingListCopyWith<$Res>
+    implements $ShoppingListCopyWith<$Res> {
+  factory _$$_ShoppingListCopyWith(
+          _$_ShoppingList value, $Res Function(_$_ShoppingList) then) =
+      __$$_ShoppingListCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int id, String name, int position, DateTime lastUpdate});
 }
 
 /// @nodoc
-class __$$_MarketCopyWithImpl<$Res>
-    extends _$MarketCopyWithImpl<$Res, _$_Market>
-    implements _$$_MarketCopyWith<$Res> {
-  __$$_MarketCopyWithImpl(_$_Market _value, $Res Function(_$_Market) _then)
+class __$$_ShoppingListCopyWithImpl<$Res>
+    extends _$ShoppingListCopyWithImpl<$Res, _$_ShoppingList>
+    implements _$$_ShoppingListCopyWith<$Res> {
+  __$$_ShoppingListCopyWithImpl(
+      _$_ShoppingList _value, $Res Function(_$_ShoppingList) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -101,7 +106,7 @@ class __$$_MarketCopyWithImpl<$Res>
     Object? position = null,
     Object? lastUpdate = null,
   }) {
-    return _then(_$_Market(
+    return _then(_$_ShoppingList(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -124,15 +129,15 @@ class __$$_MarketCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$_Market implements _Market {
-  _$_Market(
+class _$_ShoppingList implements _ShoppingList {
+  _$_ShoppingList(
       {required this.id,
       required this.name,
       required this.position,
       required this.lastUpdate});
 
-  factory _$_Market.fromJson(Map<String, dynamic> json) =>
-      _$$_MarketFromJson(json);
+  factory _$_ShoppingList.fromJson(Map<String, dynamic> json) =>
+      _$$_ShoppingListFromJson(json);
 
   @override
   final int id;
@@ -145,14 +150,14 @@ class _$_Market implements _Market {
 
   @override
   String toString() {
-    return 'Market(id: $id, name: $name, position: $position, lastUpdate: $lastUpdate)';
+    return 'ShoppingList(id: $id, name: $name, position: $position, lastUpdate: $lastUpdate)';
   }
 
   @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_Market &&
+            other is _$_ShoppingList &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.position, position) ||
@@ -168,25 +173,26 @@ class _$_Market implements _Market {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_MarketCopyWith<_$_Market> get copyWith =>
-      __$$_MarketCopyWithImpl<_$_Market>(this, _$identity);
+  _$$_ShoppingListCopyWith<_$_ShoppingList> get copyWith =>
+      __$$_ShoppingListCopyWithImpl<_$_ShoppingList>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$_MarketToJson(
+    return _$$_ShoppingListToJson(
       this,
     );
   }
 }
 
-abstract class _Market implements Market {
-  factory _Market(
+abstract class _ShoppingList implements ShoppingList {
+  factory _ShoppingList(
       {required final int id,
       required final String name,
       required final int position,
-      required final DateTime lastUpdate}) = _$_Market;
+      required final DateTime lastUpdate}) = _$_ShoppingList;
 
-  factory _Market.fromJson(Map<String, dynamic> json) = _$_Market.fromJson;
+  factory _ShoppingList.fromJson(Map<String, dynamic> json) =
+      _$_ShoppingList.fromJson;
 
   @override
   int get id;
@@ -198,6 +204,6 @@ abstract class _Market implements Market {
   DateTime get lastUpdate;
   @override
   @JsonKey(ignore: true)
-  _$$_MarketCopyWith<_$_Market> get copyWith =>
+  _$$_ShoppingListCopyWith<_$_ShoppingList> get copyWith =>
       throw _privateConstructorUsedError;
 }

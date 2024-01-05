@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/domain/market.dart';
-import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_update_market.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_update_shopping_list.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingHomeItemList extends ConsumerWidget {
   const ShoppingHomeItemList({super.key, required this.market});
 
-  final Market market;
+  final ShoppingList market;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,7 +41,7 @@ class ShoppingHomeItemList extends ConsumerWidget {
               onTap: () {
                 showDialog(
                   context: context,
-                  builder: (context) => const ShoppingUpdateMarket(),
+                  builder: (context) => const ShoppingUpdateShoppingList(),
                 );
               },
               child: Container(

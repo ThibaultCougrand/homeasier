@@ -1,24 +1,24 @@
-import 'package:homeasier/src/features/shopping/domain/market.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_providers.g.dart';
 
 @riverpod
-class MarketList extends _$MarketList {
+class ShoppingListList extends _$ShoppingListList {
   @override
-  FutureOr<List<Market>> build() {
+  FutureOr<List<ShoppingList>> build() {
     return init();
   }
 
-  Future<List<Market>> init() async {
+  Future<List<ShoppingList>> init() async {
     final markets = [
-      Market(
+      ShoppingList(
         id: 1,
         name: "Auchan",
         position: 1,
         lastUpdate: DateTime.now(),
       ),
-      Market(
+      ShoppingList(
         id: 2,
         name: "Carrefour",
         position: 2,
@@ -29,7 +29,7 @@ class MarketList extends _$MarketList {
     return markets;
   }
 
-  void change(List<Market> newValue) {
+  void change(List<ShoppingList> newValue) {
     state = AsyncValue.data(newValue);
   }
 }
