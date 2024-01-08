@@ -1,53 +1,110 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/controllers/shopping_home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/utils/async_value_ui.dart';
+import 'package:homeasier/src/validators/app_formatter.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
 
-class ShoppingUpdateShoppingList extends StatelessWidget {
-  const ShoppingUpdateShoppingList({super.key});
+class ShoppingUpdateShoppingList extends ConsumerStatefulWidget {
+  const ShoppingUpdateShoppingList({super.key, required this.shoppingList});
+
+  final ShoppingList shoppingList;
+
+  @override
+  ConsumerState<ShoppingUpdateShoppingList> createState() =>
+      _ShoppingUpdateShoppingListState();
+}
+
+class _ShoppingUpdateShoppingListState
+    extends ConsumerState<ShoppingUpdateShoppingList> {
+  final _formKey = GlobalKey<FormState>();
+
+  final _nameController = TextEditingController();
+
+  String get name => _nameController.text;
+
+  Future<void> _submitForm(AsyncValue<void> state) async {
+    if (_formKey.currentState!.validate()) {
+      final result = await ref
+          .read(shoppingHomeControllerProvider.notifier)
+          .updateShoppingListName(name, widget.shoppingList);
+      if (context.mounted && result) {
+        Navigator.pop(context);
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    _nameController.text = widget.shoppingList.name;
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AppDialog(
-      padding: const EdgeInsets.only(top: 10, left: 30, right: 30, bottom: 30),
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              onPressed: () {},
-              iconSize: 35,
-              icon: const Icon(
-                Icons.delete_rounded,
-                color: AppColors.shopping,
+    final state = ref.watch(shoppingHomeControllerProvider);
+    ref.listen(
+      shoppingHomeControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.shopping),
+    );
+
+    return Form(
+      key: _formKey,
+      child: AppDialog(
+        padding:
+            const EdgeInsets.only(top: 10, left: 30, right: 30, bottom: 30),
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                onPressed: () {},
+                iconSize: 35,
+                icon: const Icon(
+                  Icons.delete_rounded,
+                  color: AppColors.shopping,
+                ),
               ),
-            ),
-            IconButton(
-              onPressed: () {},
-              iconSize: 35,
-              icon: const Icon(
-                Icons.check_rounded,
-                color: AppColors.shopping,
+              IconButton(
+                onPressed: () => !state.isLoading ? _submitForm(state) : null,
+                iconSize: 35,
+                icon: const Icon(
+                  Icons.check_rounded,
+                  color: AppColors.shopping,
+                ),
               ),
-            ),
-          ],
-        ),
-        gapH16,
-        AppTextField(
-          placeholder: "Nom de la liste".hardcoded,
-          primaryColor: AppColors.shopping,
-        ),
-        gapH16,
-        AppRoundedButton(
-          onPressed: () {},
-          text: "Partage".hardcoded,
-          icon: Icons.group_rounded,
-          primaryColor: AppColors.shopping,
-        ),
-      ],
+            ],
+          ),
+          gapH16,
+          AppTextField(
+            controller: _nameController,
+            placeholder: "Nom de la liste".hardcoded,
+            primaryColor: AppColors.shopping,
+            validator: (value) => NameValidator().validate(value),
+            isLoading: state.isLoading,
+          ),
+          gapH16,
+          AppRoundedButton(
+            onPressed: () {},
+            text: "Partage".hardcoded,
+            icon: Icons.group_rounded,
+            primaryColor: AppColors.shopping,
+          ),
+        ],
+      ),
     );
   }
 }

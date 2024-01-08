@@ -83,4 +83,29 @@ class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
       throw AppException.unknownError();
     }
   }
+
+  @override
+  Future<void> updateShoppingList(ShoppingList list) async {
+    try {
+      //* On désérialises la liste de course
+      final data = <String, dynamic>{
+        'name': list.name,
+        'position': list.position,
+        'lastUpdate': list.lastUpdate,
+        'sharedWith': list.sharedWith,
+        'userID': list.userID,
+      };
+
+      //* On l'envoie en DB
+      await _ref.read(remoteDbProvider).updateData(
+            collection: _collection,
+            parentDocumentID: list.id,
+            data: data,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
 }

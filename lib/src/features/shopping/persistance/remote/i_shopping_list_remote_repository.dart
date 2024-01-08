@@ -7,6 +7,7 @@ part 'i_shopping_list_remote_repository.g.dart';
 abstract class IShoppingListRemoteRepository {
   Future<List<ShoppingList>> fetchShoppingList();
   Future<String> setShoppingList(ShoppingList list);
+  Future<void> updateShoppingList(ShoppingList list);
 }
 
 @Riverpod(keepAlive: true)

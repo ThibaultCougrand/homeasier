@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_providers.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class ShoppingListList extends _$ShoppingListList {
   @override
   FutureOr<List<ShoppingList>> build() {
@@ -26,12 +26,20 @@ class ShoppingListList extends _$ShoppingListList {
   }
 
   /// Ajout d'une liste de course
-  void addPostIt(ShoppingList newList) {
+  void addShoppingList(ShoppingList newList) {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy.add(newList);
       state = AsyncValue.data(stateCopy);
       _sortList(state.value!);
+    }
+  }
+
+  void updateShoppingList(ShoppingList list) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy[stateCopy.indexWhere((e) => e.id == list.id)] = list;
+      state = AsyncValue.data(stateCopy);
     }
   }
 }

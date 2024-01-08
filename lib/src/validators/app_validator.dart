@@ -26,7 +26,7 @@ class NameValidator implements StringValidator {
     if (value.length < 3) {
       return "La saisie doit contenir au moins 3 caractères".hardcoded;
     }
-    if (RegExp(r'[!@#$%^&*(),.?":{}|<> ]').hasMatch(value)) {
+    if (RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
       return "La saisie ne peut pas contenir de caractères spéciaux".hardcoded;
     }
     return null;

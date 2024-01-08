@@ -8,9 +8,9 @@ import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingHomeItemList extends ConsumerWidget {
-  const ShoppingHomeItemList({super.key, required this.market});
+  const ShoppingHomeItemList({super.key, required this.shoppingList});
 
-  final ShoppingList market;
+  final ShoppingList shoppingList;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,7 +31,7 @@ class ShoppingHomeItemList extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(left: AppSizes.p12),
               child: BodyText(
-                market.name,
+                shoppingList.name,
                 color: Colors.white,
                 size: 20,
                 isBold: true,
@@ -41,7 +41,8 @@ class ShoppingHomeItemList extends ConsumerWidget {
               onTap: () {
                 showDialog(
                   context: context,
-                  builder: (context) => const ShoppingUpdateShoppingList(),
+                  builder: (context) =>
+                      ShoppingUpdateShoppingList(shoppingList: shoppingList),
                 );
               },
               child: Container(

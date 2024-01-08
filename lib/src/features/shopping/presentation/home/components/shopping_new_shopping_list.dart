@@ -62,9 +62,6 @@ class _ShoppingNewShoppingListState
             placeholder: "Nom de la liste".hardcoded,
             primaryColor: AppColors.shopping,
             validator: (value) => NameValidator().validate(value),
-            inputFormatters: [
-              ValidatorInputFormatter(validator: SpaceEscapeValidator())
-            ],
             isLoading: state.isLoading,
           ),
           gapH16,

@@ -39,7 +39,7 @@ class AddShoppingListUseCase {
       newList = newList.copyWith(id: listID);
 
       //* Ajoute la liste au provider
-      ref.read(shoppingListListProvider.notifier).addPostIt(newList);
+      ref.read(shoppingListListProvider.notifier).addShoppingList(newList);
     } on IAppException {
       rethrow;
     } catch (e) {

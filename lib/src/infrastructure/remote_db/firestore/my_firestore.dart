@@ -131,14 +131,14 @@ class MyFirestore implements IRemoteDb {
     );
     try {
       if (subCollection == null) {
-        await _db.collection(collection).doc(documentID).set(data);
+        await _db.collection(collection).doc(parentDocumentID).update(data);
       } else {
         await _db
             .collection(collection)
             .doc(parentDocumentID)
             .collection(subCollection)
             .doc(documentID)
-            .set(data);
+            .update(data);
       }
     } on FirebaseException catch (e) {
       throw e.toRemoteDbException();

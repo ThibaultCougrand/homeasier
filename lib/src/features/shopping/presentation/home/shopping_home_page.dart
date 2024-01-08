@@ -67,9 +67,9 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                 ),
               ]),
             ),
-            data: (markets) {
+            data: (allShoppingList) {
               return SliverReorderableList(
-                itemCount: markets.length,
+                itemCount: allShoppingList.length,
                 onReorder: (oldIndex, newIndex) {
                   /*setState(() {
                   if (oldIndex < newIndex) {
@@ -83,7 +83,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   return ReorderableDragStartListener(
                     index: index,
                     key: Key('$index'),
-                    child: ShoppingHomeItemList(market: markets[index]),
+                    child: ShoppingHomeItemList(shoppingList: allShoppingList[index]),
                   );
                 },
               );
