@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
@@ -5,7 +7,9 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_list_providers.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_home_item_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_new_shopping_list.dart';
+import 'package:homeasier/src/features/shopping/presentation/home/controllers/shopping_home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/utils/async_value_ui.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/features_home_appbar.dart';
 
@@ -18,9 +22,16 @@ class ShoppingHomePage extends ConsumerStatefulWidget {
 }
 
 class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
+  bool _isOnDrag = false;
+
   @override
   Widget build(BuildContext context) {
     final shoppingList = ref.watch(shoppingListListProvider);
+    final controller = ref.read(shoppingHomeControllerProvider.notifier);
+    ref.listen(
+      shoppingHomeControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.shopping),
+    );
 
     return Scaffold(
       body: CustomScrollView(
@@ -70,21 +81,31 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
             data: (allShoppingList) {
               return SliverReorderableList(
                 itemCount: allShoppingList.length,
+                onReorderStart: (p0) => setState(() {
+                  _isOnDrag = true;
+                }),
+                onReorderEnd: (p0) => setState(() {
+                  _isOnDrag = false;
+                }),
                 onReorder: (oldIndex, newIndex) {
-                  /*setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
-                  final Market item = markets.removeAt(oldIndex);
-                  markets.insert(newIndex, item);
-                });*/
+                  controller.updateShoppingListPosition(
+                    allShoppingList,
+                    oldIndex,
+                    newIndex,
+                  );
                 },
                 itemBuilder: (context, index) {
-                  return ReorderableDragStartListener(
+                  return ReorderableDelayedDragStartListener(
                     index: index,
                     key: Key('$index'),
-                    child: ShoppingHomeItemList(
-                        shoppingList: allShoppingList[index]),
+                    child: AnimatedPadding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: _isOnDrag ? 15 : 0,
+                      ),
+                      duration: const Duration(milliseconds: 300),
+                      child: ShoppingHomeItemList(
+                          shoppingList: allShoppingList[index]),
+                    ),
                   );
                 },
               );

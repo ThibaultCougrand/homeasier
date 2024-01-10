@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/i_shopping_list_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -42,6 +40,7 @@ class ShoppingListList extends _$ShoppingListList {
       final stateCopy = state.value!;
       stateCopy[stateCopy.indexWhere((e) => e.id == list.id)] = list;
       state = AsyncValue.data(stateCopy);
+      _sortList(state.value!);
     }
   }
 

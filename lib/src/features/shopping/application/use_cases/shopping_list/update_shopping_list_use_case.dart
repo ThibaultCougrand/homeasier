@@ -46,7 +46,48 @@ class UpdateShoppingListPositionUseCase {
 
   final Ref ref;
 
-  Future<void> execute() async {}
+  Future<void> execute(
+    List<ShoppingList> allList,
+    int oldIndex,
+    int newIndex,
+  ) async {
+    final rollbackUpdatedList = allList[oldIndex];
+
+    try {
+      final repo = ref.read(shoppingListRemoteRepositoryProvider);
+      double newPosition;
+
+      if (newIndex == 0) {
+        newPosition = allList[0].position / 2;
+      } else if (newIndex == allList.length - 1) {
+        newPosition = allList[allList.length - 1].position + 0.5;
+      } else {
+        newPosition =
+            (allList[newIndex - 1].position + allList[newIndex].position) / 2;
+      }
+
+      final updatedShoppingList = allList[oldIndex].copyWith(
+        position: newPosition,
+        lastUpdate: DateTime.now(),
+      );
+
+      ref
+          .read(shoppingListListProvider.notifier)
+          .updateShoppingList(updatedShoppingList);
+
+      await repo.updateShoppingList(updatedShoppingList);
+    } on IAppException {
+      ref
+          .read(shoppingListListProvider.notifier)
+          .updateShoppingList(rollbackUpdatedList);
+      rethrow;
+    } catch (e) {
+      ref
+          .read(shoppingListListProvider.notifier)
+          .updateShoppingList(rollbackUpdatedList);
+      throw AppException.unknownError();
+    }
+  }
 }
 
 @riverpod

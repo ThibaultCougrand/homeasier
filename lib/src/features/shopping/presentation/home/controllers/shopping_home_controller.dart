@@ -41,13 +41,24 @@ class ShoppingHomeController extends _$ShoppingHomeController {
     }
   }
 
-    Future<bool> deleteShoppingList(
+  Future<void> updateShoppingListPosition(
+    List<ShoppingList> allList,
+    int oldIndex,
+    int newIndex,
+  ) async {
+    final useCase = ref.read(updateShoppingListPositionUseCaseProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+      () => useCase.execute(allList, oldIndex, newIndex),
+    );
+  }
+
+  Future<bool> deleteShoppingList(
     ShoppingList shoppingList,
   ) async {
     final useCase = ref.read(deleteShoppingListUseCaseProvider);
     state = const AsyncValue.loading();
-    final result =
-        await AsyncValue.guard(() => useCase.execute(shoppingList));
+    final result = await AsyncValue.guard(() => useCase.execute(shoppingList));
     if (result.hasError) {
       state = AsyncError(result.error!, result.stackTrace!);
       return false;
