@@ -88,6 +88,9 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   _isOnDrag = false;
                 }),
                 onReorder: (oldIndex, newIndex) {
+                  if (oldIndex < newIndex) {
+                    newIndex -= 1;
+                  }
                   controller.updateShoppingListPosition(
                     allShoppingList,
                     oldIndex,
