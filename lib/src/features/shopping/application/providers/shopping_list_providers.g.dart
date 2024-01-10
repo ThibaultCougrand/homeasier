@@ -1,12 +1,12 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'shopping_providers.dart';
+part of 'shopping_list_providers.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-String _$shoppingListListHash() => r'c0f05c59cbdb03e97c370396490e6959218e3736';
+String _$shoppingListListHash() => r'dcdccbd54eba20e16cbb87de4625676ae4c3b1cd';
 
 /// See also [ShoppingListList].
 @ProviderFor(ShoppingListList)

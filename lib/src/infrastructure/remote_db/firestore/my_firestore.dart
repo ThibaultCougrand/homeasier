@@ -161,7 +161,7 @@ class MyFirestore implements IRemoteDb {
     );
     try {
       if (subCollection == null) {
-        await _db.collection(collection).doc(documentID).delete();
+        await _db.collection(collection).doc(parentDocumentID).delete();
       } else {
         await _db
             .collection(collection)

@@ -8,6 +8,7 @@ abstract class IShoppingListRemoteRepository {
   Future<List<ShoppingList>> fetchShoppingList();
   Future<String> setShoppingList(ShoppingList list);
   Future<void> updateShoppingList(ShoppingList list);
+  Future<void> deleteShoppingList(ShoppingList list);
 }
 
 @Riverpod(keepAlive: true)

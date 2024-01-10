@@ -5,7 +5,6 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/controllers/shopping_home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
-import 'package:homeasier/src/validators/app_formatter.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_dropdown.dart';

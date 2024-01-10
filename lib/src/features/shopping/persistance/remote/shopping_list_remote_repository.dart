@@ -12,8 +12,6 @@ class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
 
   final Ref _ref;
   static const String _collection = "shopping";
-  static const String _articlesCollection = "articles";
-  static const String _categoryCollection = "category";
 
   @override
   Future<List<ShoppingList>> fetchShoppingList() async {
@@ -101,6 +99,20 @@ class ShoppingListRemoteRepository implements IShoppingListRemoteRepository {
             collection: _collection,
             parentDocumentID: list.id,
             data: data,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> deleteShoppingList(ShoppingList list) async {
+    try {
+      await _ref.read(remoteDbProvider).deleteData(
+            collection: _collection,
+            parentDocumentID: list.id,
           );
     } on IAppException {
       rethrow;

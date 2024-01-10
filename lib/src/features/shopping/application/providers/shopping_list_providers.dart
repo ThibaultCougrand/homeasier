@@ -1,8 +1,10 @@
+import 'dart:ffi';
+
 import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/i_shopping_list_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'shopping_providers.g.dart';
+part 'shopping_list_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 class ShoppingListList extends _$ShoppingListList {
@@ -39,6 +41,14 @@ class ShoppingListList extends _$ShoppingListList {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy[stateCopy.indexWhere((e) => e.id == list.id)] = list;
+      state = AsyncValue.data(stateCopy);
+    }
+  }
+
+  void deleteShoppingList(String id) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.removeAt(stateCopy.indexWhere((e) => e.id == id));
       state = AsyncValue.data(stateCopy);
     }
   }

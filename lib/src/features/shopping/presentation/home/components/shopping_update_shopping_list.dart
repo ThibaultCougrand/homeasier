@@ -6,7 +6,6 @@ import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/controllers/shopping_home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
-import 'package:homeasier/src/validators/app_formatter.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
@@ -30,7 +29,7 @@ class _ShoppingUpdateShoppingListState
 
   String get name => _nameController.text;
 
-  Future<void> _submitForm(AsyncValue<void> state) async {
+  Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
       final result = await ref
           .read(shoppingHomeControllerProvider.notifier)
@@ -38,6 +37,15 @@ class _ShoppingUpdateShoppingListState
       if (context.mounted && result) {
         Navigator.pop(context);
       }
+    }
+  }
+
+  Future<void> _deleteItem() async {
+    final result = await ref
+        .read(shoppingHomeControllerProvider.notifier)
+        .deleteShoppingList(widget.shoppingList);
+    if (context.mounted && result) {
+      Navigator.pop(context);
     }
   }
 
@@ -71,7 +79,9 @@ class _ShoppingUpdateShoppingListState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
-                onPressed: () {},
+                onPressed: () => !state.isLoading
+                    ? _deleteItem()
+                    : null,
                 iconSize: 35,
                 icon: const Icon(
                   Icons.delete_rounded,
@@ -79,7 +89,7 @@ class _ShoppingUpdateShoppingListState
                 ),
               ),
               IconButton(
-                onPressed: () => !state.isLoading ? _submitForm(state) : null,
+                onPressed: () => !state.isLoading ? _submitForm() : null,
                 iconSize: 35,
                 icon: const Icon(
                   Icons.check_rounded,

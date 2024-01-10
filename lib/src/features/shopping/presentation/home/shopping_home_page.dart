@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/features/shopping/application/providers/shopping_list_providers.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_home_item_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_new_shopping_list.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
@@ -83,7 +83,8 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                   return ReorderableDragStartListener(
                     index: index,
                     key: Key('$index'),
-                    child: ShoppingHomeItemList(shoppingList: allShoppingList[index]),
+                    child: ShoppingHomeItemList(
+                        shoppingList: allShoppingList[index]),
                   );
                 },
               );

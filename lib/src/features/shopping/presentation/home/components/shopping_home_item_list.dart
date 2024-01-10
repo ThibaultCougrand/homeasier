@@ -19,6 +19,8 @@ class ShoppingHomeItemList extends ConsumerWidget {
     return GestureDetector(
       onTap: () => router.goNamed(context, AppRoute.shoppingList.name),
       child: Container(
+        width: 200,
+        constraints: const BoxConstraints(maxWidth: 400),
         margin: const EdgeInsets.all(AppSizes.p8),
         padding: const EdgeInsets.all(AppSizes.p8),
         decoration: BoxDecoration(
@@ -28,13 +30,16 @@ class ShoppingHomeItemList extends ConsumerWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(left: AppSizes.p12),
-              child: BodyText(
-                shoppingList.name,
-                color: Colors.white,
-                size: 20,
-                isBold: true,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSizes.p12),
+                child: BodyText(
+                  shoppingList.name,
+                  color: Colors.white,
+                  size: 20,
+                  isBold: true,
+                  overflow: TextOverflow.clip,
+                ),
               ),
             ),
             GestureDetector(

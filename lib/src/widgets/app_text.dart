@@ -61,7 +61,7 @@ class BodyText extends StatelessWidget {
     this.size = 16,
     this.isBold = false,
     this.center = false,
-    this.overflow = false,
+    this.overflow,
   }) : super(key: key);
 
   final String value;
@@ -69,13 +69,13 @@ class BodyText extends StatelessWidget {
   final double? size;
   final bool isBold;
   final bool center;
-  final bool overflow;
+  final TextOverflow? overflow;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       value,
-      overflow: overflow ? TextOverflow.ellipsis : null,
+      overflow: overflow,
       textAlign: center ? TextAlign.center : null,
       style: GoogleFonts.nunito(
         fontSize: size,
