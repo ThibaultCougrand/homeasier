@@ -41,11 +41,19 @@ class _ShoppingUpdateShoppingListState
   }
 
   Future<void> _deleteItem() async {
-    final result = await ref
-        .read(shoppingHomeControllerProvider.notifier)
-        .deleteShoppingList(widget.shoppingList);
-    if (context.mounted && result) {
-      Navigator.pop(context);
+    bool result = true;
+    final bool? confirmation = await showDialog<bool>(
+      context: context,
+      builder: (context) => const ShoppingDeleteConfirmation(),
+    );
+    if (confirmation != null && confirmation) {
+      result = await ref
+          .read(shoppingHomeControllerProvider.notifier)
+          .deleteShoppingList(widget.shoppingList);
+
+      if (context.mounted && result) {
+        Navigator.pop(context);
+      }
     }
   }
 
@@ -79,9 +87,7 @@ class _ShoppingUpdateShoppingListState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
-                onPressed: () => !state.isLoading
-                    ? _deleteItem()
-                    : null,
+                onPressed: () => !state.isLoading ? _deleteItem() : null,
                 iconSize: 35,
                 icon: const Icon(
                   Icons.delete_rounded,
@@ -115,6 +121,23 @@ class _ShoppingUpdateShoppingListState
           ),
         ],
       ),
+    );
+  }
+}
+
+class ShoppingDeleteConfirmation extends StatelessWidget {
+  const ShoppingDeleteConfirmation({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppDialog(
+      title: "Attention".hardcoded,
+      subTitle: "Êtes-vous sûr de vouloir supprimer cette liste ?".hardcoded,
+      actionButtonText: "oui".hardcoded,
+      actionButtonColor: AppColors.shopping,
+      cancelButtonText: "non".hardcoded,
+      cancelButtonColor: AppColors.shopping,
+      cancelButtonReverseColor: true,
     );
   }
 }

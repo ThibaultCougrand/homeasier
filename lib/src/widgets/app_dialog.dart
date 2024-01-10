@@ -51,19 +51,22 @@ class AppDialog extends StatelessWidget {
         if (actionButtonText != null || cancelButtonText != null)
           Column(
             children: [
+              if (actionButtonText != null && children != null) gapH20,
               if (actionButtonText != null)
                 AppRoundedButton(
                   onPressed: () {
                     actionButtonClick;
+                    Navigator.pop(context, true);
                   },
                   text: actionButtonText!,
                   primaryColor: actionButtonColor ?? AppColors.home,
                 ),
+              if (cancelButtonText != null) gapH12,
               if (cancelButtonText != null)
                 AppRoundedButton(
                   onPressed: () {
                     cancelButtonClick;
-                    Navigator.pop(context);
+                    Navigator.pop(context, false);
                   },
                   text: cancelButtonText!,
                   primaryColor: cancelButtonColor ?? AppColors.home,
