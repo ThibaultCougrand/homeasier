@@ -94,14 +94,15 @@ class _ShoppingUpdateShoppingListState
                   color: AppColors.shopping,
                 ),
               ),
-              IconButton(
-                onPressed: () => !state.isLoading ? _submitForm() : null,
-                iconSize: 35,
-                icon: const Icon(
-                  Icons.check_rounded,
-                  color: AppColors.shopping,
+              if (widget.shoppingList.name != name && name.isNotEmpty)
+                IconButton(
+                  onPressed: () => !state.isLoading ? _submitForm() : null,
+                  iconSize: 35,
+                  icon: const Icon(
+                    Icons.check_rounded,
+                    color: AppColors.shopping,
+                  ),
                 ),
-              ),
             ],
           ),
           gapH16,
@@ -110,6 +111,7 @@ class _ShoppingUpdateShoppingListState
             placeholder: "Nom de la liste".hardcoded,
             primaryColor: AppColors.shopping,
             validator: (value) => NameValidator().validate(value),
+            onChanged: (value) => setState(() {}),
             isLoading: state.isLoading,
           ),
           gapH16,
