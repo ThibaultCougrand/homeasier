@@ -17,7 +17,11 @@ class ShoppingHomeItemList extends ConsumerWidget {
     final router = ref.read(routerProvider);
 
     return GestureDetector(
-      onTap: () => router.goNamed(context, AppRoute.shoppingList.name),
+      onTap: () => router.goNamedWithParams(
+        context,
+        AppRoute.shoppingList.name,
+        {'listID': shoppingList.id},
+      ),
       child: Container(
         width: 200,
         constraints: const BoxConstraints(maxWidth: 400),

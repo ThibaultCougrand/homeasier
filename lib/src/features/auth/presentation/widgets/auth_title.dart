@@ -19,7 +19,7 @@ class AuthTitle extends StatelessWidget {
     return Column(
       children: [
         Heading1(text, isCenter: true),
-        BigHeading(bigText, center: true, color: color),
+        BigHeading(bigText, isCenter: true, color: color),
       ],
     );
   }

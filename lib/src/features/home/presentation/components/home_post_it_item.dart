@@ -38,7 +38,7 @@ class HomePostItItem extends StatelessWidget {
         child: Center(
           child: BodyText(
             postIt.text,
-            center: true,
+            isCenter: true,
             size: 13,
           ),
         ),

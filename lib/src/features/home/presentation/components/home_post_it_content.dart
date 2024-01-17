@@ -78,7 +78,7 @@ class HomePostItContent extends ConsumerWidget {
                   children: [
                     BodyText(
                       error.toString(),
-                      center: true,
+                      isCenter: true,
                       color: Colors.white,
                     ),
                     ElevatedButton.icon(

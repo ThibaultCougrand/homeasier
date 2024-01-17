@@ -16,6 +16,10 @@ class AppTextField extends StatefulWidget {
     this.isPassword = false,
     this.isLoading = false,
     this.onChanged,
+    this.hasButton = false,
+    this.iconButton,
+    this.iconButtonColor = Colors.white,
+    this.buttonClick,
   });
 
   final TextEditingController? controller;
@@ -28,6 +32,10 @@ class AppTextField extends StatefulWidget {
   final bool isPassword;
   final bool isLoading;
   final void Function(String)? onChanged;
+  final bool hasButton;
+  final IconData? iconButton;
+  final Color iconButtonColor;
+  final void Function()? buttonClick;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -38,48 +46,82 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    assert(
+      (widget.hasButton == true && widget.iconButton != null) ||
+          (widget.hasButton == false && widget.iconButton == null),
+      "Si un bouton est présent, vous devez ajouter une iconData",
+    );
+
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
-      child: TextFormField(
-        controller: widget.controller,
-        cursorColor: widget.primaryColor,
-        //autovalidateMode: AutovalidateMode.onUserInteraction,
-        autocorrect: false,
-        keyboardType: widget.keyboardType,
-        onEditingComplete: widget.onEditingComplete,
-        validator: widget.validator,
-        inputFormatters: widget.inputFormatters,
-        obscureText: (widget.isPassword && !isVisible),
-        onChanged: widget.onChanged,
-        decoration: InputDecoration(
-          enabled: !widget.isLoading,
-          focusColor: widget.primaryColor,
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: widget.primaryColor),
-            borderRadius: const BorderRadius.all(Radius.circular(30)),
+      child: Stack(
+        children: [
+          TextFormField(
+            controller: widget.controller,
+            cursorColor: widget.primaryColor,
+            //autovalidateMode: AutovalidateMode.onUserInteraction,
+            autocorrect: false,
+            keyboardType: widget.keyboardType,
+            onEditingComplete: widget.onEditingComplete,
+            validator: widget.validator,
+            inputFormatters: widget.inputFormatters,
+            obscureText: (widget.isPassword && !isVisible),
+            onChanged: widget.onChanged,
+            decoration: InputDecoration(
+              enabled: !widget.isLoading,
+              focusColor: widget.primaryColor,
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: widget.primaryColor),
+                borderRadius: const BorderRadius.all(Radius.circular(30)),
+              ),
+              border: OutlineInputBorder(
+                borderSide: BorderSide(color: widget.primaryColor),
+                borderRadius: const BorderRadius.all(Radius.circular(30)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(color: widget.primaryColor, width: 3),
+                borderRadius: const BorderRadius.all(Radius.circular(30)),
+              ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
+              hintText: widget.placeholder,
+              hintStyle: GoogleFonts.nunito(color: Colors.grey.shade600),
+              suffixIcon: widget.isPassword
+                  ? IconButton(
+                      icon: Icon(
+                        isVisible ? Icons.visibility : Icons.visibility_off,
+                        color: widget.primaryColor,
+                      ),
+                      onPressed: () => setState(() => isVisible = !isVisible),
+                    )
+                  : null,
+            ),
           ),
-          border: OutlineInputBorder(
-            borderSide: BorderSide(color: widget.primaryColor),
-            borderRadius: const BorderRadius.all(Radius.circular(30)),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: widget.primaryColor, width: 3),
-            borderRadius: const BorderRadius.all(Radius.circular(30)),
-          ),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
-          hintText: widget.placeholder,
-          hintStyle: GoogleFonts.nunito(color: Colors.grey.shade600),
-          suffixIcon: widget.isPassword
-              ? IconButton(
-                  icon: Icon(
-                    isVisible ? Icons.visibility : Icons.visibility_off,
+          if (widget.hasButton)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: widget.buttonClick,
+                child: Container(
+                  height: 40,
+                  width: 50,
+                  decoration: BoxDecoration(
                     color: widget.primaryColor,
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(5),
+                      bottomLeft: Radius.circular(5),
+                      topRight: Radius.circular(25),
+                      bottomRight: Radius.circular(25),
+                    ),
                   ),
-                  onPressed: () => setState(() => isVisible = !isVisible),
-                )
-              : null,
-        ),
+                  child: Icon(widget.iconButton, color: widget.iconButtonColor),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

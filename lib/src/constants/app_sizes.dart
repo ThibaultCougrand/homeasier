@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Tailles constantes utilisés dans l'application (paddings, gaps, rounded corners etc.)
@@ -11,6 +13,13 @@ class AppSizes {
   static const p32 = 32.0;
   static const p48 = 48.0;
   static const p64 = 64.0;
+}
+
+class AppRotation {
+  static const d45 = 45 * (math.pi / 180);
+  static const dn45 = -45 * (math.pi / 180);
+  static const d90 = 90 * (math.pi / 180);
+  static const dn90 = -90 * (math.pi / 180);
 }
 
 /// Constantes de gap largeur

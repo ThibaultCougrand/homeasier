@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 /// Couleurs utilisés dans l'application
 class AppColors {
+  static const darkText = Color(0xFF444444);
+  static const placeholder = Color(0xFFACACAC);
   static const lightBG = Color(0xFFEFEFEF);
   static const disabled = Color(0xFFACACAC);
   static const login = Color(0xFF51BFA6);

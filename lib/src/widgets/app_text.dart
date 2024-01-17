@@ -2,86 +2,119 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 
-/// Titre H1
-class Heading1 extends StatelessWidget {
-  const Heading1(
+abstract class AppText extends StatelessWidget {
+  const AppText(
     this.value, {
     super.key,
     this.color,
-    this.isCenter = false,
-    this.isBold = true,
+    required this.size,
+    this.overflow,
+    this.fontStyle,
+    required this.isCenter,
+    required this.isBold,
   });
 
   final String value;
   final Color? color;
+  final double size;
+  final TextOverflow? overflow;
+  final TextStyle? fontStyle;
   final bool isCenter;
   final bool isBold;
 
+  TextStyle getTextStyle() {
+    final baseStyle = fontStyle ?? GoogleFonts.nunito();
+    return baseStyle.copyWith(
+      fontSize: size,
+      color: color,
+      fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Text(
       value,
-      textAlign: isCenter ? TextAlign.center : null,
-      style: GoogleFonts.nunito(
-        fontSize: AppSizes.p24,
-        color: color,
-        fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-      ),
+      textAlign: isCenter ? TextAlign.center : TextAlign.start,
+      style: getTextStyle(),
+      overflow: overflow,
     );
   }
+}
+
+/// Titre H1
+class Heading1 extends AppText {
+  const Heading1(
+    String value, {
+    super.key,
+    Color? color,
+    double size = AppSizes.p24,
+    TextOverflow? overflow,
+    bool isCenter = false,
+  }) : super(
+          value,
+          color: color,
+          size: size,
+          overflow: overflow,
+          isCenter: isCenter,
+          isBold: true,
+        );
+}
+
+/// Titre H2
+class Heading2 extends AppText {
+  const Heading2(
+    String value, {
+    super.key,
+    Color? color,
+    double size = AppSizes.p20,
+    TextOverflow? overflow,
+    bool isCenter = false,
+    bool isBold = true,
+  }) : super(
+          value,
+          color: color,
+          size: size,
+          overflow: overflow,
+          isCenter: isCenter,
+          isBold: isBold,
+        );
 }
 
 /// Gros titre coloré
-class BigHeading extends StatelessWidget {
-  const BigHeading(this.value, {super.key, this.color, this.center = false});
-
-  final String value;
-  final Color? color;
-  final bool center;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      value,
-      textAlign: center ? TextAlign.center : null,
-      style: GoogleFonts.nunito(
-        fontSize: AppSizes.p32,
-        color: color,
-      ),
-    );
-  }
+class BigHeading extends AppText {
+  const BigHeading(
+    String value, {
+    super.key,
+    Color? color,
+    TextOverflow? overflow,
+    bool isCenter = false,
+  }) : super(
+          value,
+          color: color,
+          size: AppSizes.p32,
+          overflow: overflow,
+          isCenter: isCenter,
+          isBold: true,
+        );
 }
 
 /// Texte principal
-class BodyText extends StatelessWidget {
+class BodyText extends AppText {
   const BodyText(
-    this.value, {
-    Key? key,
-    this.color,
-    this.size = 16,
-    this.isBold = false,
-    this.center = false,
-    this.overflow,
-  }) : super(key: key);
-
-  final String value;
-  final Color? color;
-  final double? size;
-  final bool isBold;
-  final bool center;
-  final TextOverflow? overflow;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      value,
-      overflow: overflow,
-      textAlign: center ? TextAlign.center : null,
-      style: GoogleFonts.nunito(
-        fontSize: size,
-        color: color,
-        fontWeight: isBold ? FontWeight.bold : null,
-      ),
-    );
-  }
+    String value, {
+    super.key,
+    Color? color,
+    double size = 16,
+    TextOverflow? overflow,
+    bool isCenter = false,
+    bool isBold = false,
+  }) : super(
+          value,
+          color: color,
+          size: size,
+          overflow: overflow,
+          isCenter: isCenter,
+          isBold: isBold,
+        );
 }

@@ -26,6 +26,8 @@ enum AppRoute {
 abstract class IRouter {
   RouterConfig<Object> getRouter();
   void goNamed(BuildContext context, String name);
+  void goNamedWithParams(
+      BuildContext context, String name, Map<String, String> params);
   void pushNamed(BuildContext context, String name);
   void pop(BuildContext context);
 }

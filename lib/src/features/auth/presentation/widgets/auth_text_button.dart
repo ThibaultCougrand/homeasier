@@ -15,7 +15,7 @@ class AuthTextButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(foregroundColor: color),
-      child: BodyText(text, center: true, color: color),
+      child: BodyText(text, isCenter: true, color: color),
     );
   }
 }

@@ -72,7 +72,7 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
               padding: EdgeInsets.symmetric(horizontal: 30),
               child: BodyText(
                 "Votre pseudo sera visible par les autres utilisateurs",
-                center: true,
+                isCenter: true,
                 color: AppColors.register,
                 size: 14,
               ),

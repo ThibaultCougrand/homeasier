@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/constants/app_colors.dart';
+import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
+
+class ShoppingListArticleContainer extends ConsumerStatefulWidget {
+  const ShoppingListArticleContainer({super.key, required this.isChecked});
+
+  final bool isChecked;
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ShoppingListArticleContainerState();
+}
+
+class _ShoppingListArticleContainerState
+    extends ConsumerState<ShoppingListArticleContainer> {
+  late bool _isChecked;
+
+  void toggleChecked({bool? value}) {
+    if (value == null) {
+      setState(() => _isChecked = !_isChecked);
+    } else {
+      setState(() => _isChecked = value);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _isChecked = widget.isChecked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.shopping, width: 1),
+        color: _isChecked ? AppColors.shopping : Colors.white,
+      ),
+      child: InkWell(
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        onTap: () => toggleChecked(),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSizes.p4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(AppSizes.p4),
+                child: Icon(
+                  Icons.check_rounded,
+                  color: Colors.white,
+                  size: AppSizes.p32,
+                ),
+              ),
+              Flexible(
+                child: Heading2(
+                  "Nom de l'article".hardcoded,
+                  color: _isChecked ? Colors.white : null,
+                  size: AppSizes.p16,
+                  overflow: TextOverflow.clip,
+                ),
+              ),
+              InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: () {},
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  padding: const EdgeInsets.all(AppSizes.p4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: _isChecked ? Colors.white : AppColors.shopping,
+                  ),
+                  child: Icon(
+                    Icons.more_horiz_rounded,
+                    color: _isChecked ? AppColors.shopping : Colors.white,
+                    size: AppSizes.p32,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

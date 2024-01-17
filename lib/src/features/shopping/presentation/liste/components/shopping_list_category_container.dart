@@ -1,0 +1,126 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/constants/app_colors.dart';
+import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/shopping/presentation/liste/components/shopping_list_article_container.dart';
+import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
+import 'package:homeasier/src/widgets/app_text_field.dart';
+
+class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
+  const ShoppingListCategoryContainer({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ShoppingListCategoryContainerState();
+}
+
+class _ShoppingListCategoryContainerState
+    extends ConsumerState<ShoppingListCategoryContainer> {
+  final _articleController = TextEditingController();
+  bool _isOpened = false;
+
+  void toggleOpened({bool? value}) {
+    if (value == null) {
+      setState(() => _isOpened = !_isOpened);
+    } else {
+      setState(() => _isOpened = value);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: AppColors.shopping, width: 1),
+        color: Colors.white,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.p8),
+        child: Column(
+          children: [
+            InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              onTap: () => toggleOpened(),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AnimatedRotation(
+                    duration: const Duration(milliseconds: 300),
+                    turns: _isOpened ? 0.25 : 0.75,
+                    curve: Curves.easeInOut,
+                    child: const Padding(
+                      padding: EdgeInsets.all(AppSizes.p8),
+                      child: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        color: AppColors.shopping,
+                      ),
+                    ),
+                  ),
+                  Flexible(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          height: AppSizes.p24,
+                          width: AppSizes.p24,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.shopping,
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                          child: const BodyText(
+                            '1',
+                            color: Colors.white,
+                            size: AppSizes.p16,
+                            isBold: true,
+                          ),
+                        ),
+                        gapW8,
+                        Heading2(
+                          "Nom de catégorie".hardcoded,
+                          size: AppSizes.p16,
+                          overflow: TextOverflow.clip,
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.more_horiz_rounded,
+                      color: AppColors.shopping,
+                      size: AppSizes.p32,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              height: _isOpened ? null : 0,
+              child: Column(
+                children: [
+                  AppTextField(
+                    controller: _articleController,
+                    placeholder: "Nouvel article".hardcoded,
+                    primaryColor: AppColors.shopping,
+                    hasButton: true,
+                    iconButton: Icons.add_rounded,
+                    buttonClick: () {},
+                  ),
+                  gapH12,
+                  const ShoppingListArticleContainer(isChecked: false),
+                  gapH8,
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

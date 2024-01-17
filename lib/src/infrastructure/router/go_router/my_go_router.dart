@@ -81,9 +81,14 @@ class MyGoRouter implements IRouter {
               builder: (context, state) => const ShoppingHomePage(),
               routes: [
                 GoRoute(
-                  path: 'shopping-list',
+                  path: 'shopping-list/:listID',
                   name: AppRoute.shoppingList.name,
-                  builder: (context, state) => const ShoppingListPage(),
+                  builder: (context, state) {
+                    final listID = state.pathParameters['listID']!;
+                    return ShoppingListPage(
+                      listID: listID,
+                    );
+                  },
                 ),
               ],
             ),
@@ -139,6 +144,15 @@ class MyGoRouter implements IRouter {
   @override
   void goNamed(BuildContext context, String name) {
     context.goNamed(name);
+  }
+
+  @override
+  void goNamedWithParams(
+    BuildContext context,
+    String name,
+    Map<String, String> params,
+  ) {
+    context.goNamed(name, pathParameters: params);
   }
 
   @override
