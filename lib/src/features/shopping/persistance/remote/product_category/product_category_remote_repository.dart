@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
+import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/product_category/i_product_category_remote_repository.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
@@ -36,9 +37,28 @@ class ProductCategoryRemoteRepository
   }
 
   @override
-  Future<String> setCategory(ProductCategory category) {
-    // TODO: implement setCategory
-    throw UnimplementedError();
+  Future<String> setCategory(ProductCategory category) async {
+    try {
+      //* On désérialises la liste de course
+      final data = <String, dynamic>{
+        'name': category.name,
+        //'position': category.position,
+        'lastUpdate': category.lastUpdate,
+        'note': category.note,
+      };
+
+      //* On l'envoie en DB
+      return await _ref.read(remoteDbProvider).setData(
+            collection: _collection,
+            documentID: _ref.read(shoppingListOpenedIdProvider),
+            subCollection: _subCollection,
+            data: data,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 
   @override

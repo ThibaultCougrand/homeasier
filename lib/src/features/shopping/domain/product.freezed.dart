@@ -27,6 +27,7 @@ mixin _$Product {
   String get categoryId => throw _privateConstructorUsedError;
   String? get note => throw _privateConstructorUsedError;
   String? get photo => throw _privateConstructorUsedError;
+  DateTime get lastUpdate => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,7 +46,8 @@ abstract class $ProductCopyWith<$Res> {
       bool isArchived,
       String categoryId,
       String? note,
-      String? photo});
+      String? photo,
+      DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -68,6 +70,7 @@ class _$ProductCopyWithImpl<$Res, $Val extends Product>
     Object? categoryId = null,
     Object? note = freezed,
     Object? photo = freezed,
+    Object? lastUpdate = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -98,6 +101,10 @@ class _$ProductCopyWithImpl<$Res, $Val extends Product>
           ? _value.photo
           : photo // ignore: cast_nullable_to_non_nullable
               as String?,
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
     ) as $Val);
   }
 }
@@ -116,7 +123,8 @@ abstract class _$$_ProductCopyWith<$Res> implements $ProductCopyWith<$Res> {
       bool isArchived,
       String categoryId,
       String? note,
-      String? photo});
+      String? photo,
+      DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -136,6 +144,7 @@ class __$$_ProductCopyWithImpl<$Res>
     Object? categoryId = null,
     Object? note = freezed,
     Object? photo = freezed,
+    Object? lastUpdate = null,
   }) {
     return _then(_$_Product(
       id: null == id
@@ -166,6 +175,10 @@ class __$$_ProductCopyWithImpl<$Res>
           ? _value.photo
           : photo // ignore: cast_nullable_to_non_nullable
               as String?,
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
     ));
   }
 }
@@ -180,7 +193,8 @@ class _$_Product implements _Product {
       required this.isArchived,
       required this.categoryId,
       this.note,
-      this.photo});
+      this.photo,
+      required this.lastUpdate});
 
   factory _$_Product.fromJson(Map<String, dynamic> json) =>
       _$$_ProductFromJson(json);
@@ -200,10 +214,12 @@ class _$_Product implements _Product {
   final String? note;
   @override
   final String? photo;
+  @override
+  final DateTime lastUpdate;
 
   @override
   String toString() {
-    return 'Product(id: $id, name: $name, isChecked: $isChecked, isArchived: $isArchived, categoryId: $categoryId, note: $note, photo: $photo)';
+    return 'Product(id: $id, name: $name, isChecked: $isChecked, isArchived: $isArchived, categoryId: $categoryId, note: $note, photo: $photo, lastUpdate: $lastUpdate)';
   }
 
   @override
@@ -220,13 +236,15 @@ class _$_Product implements _Product {
             (identical(other.categoryId, categoryId) ||
                 other.categoryId == categoryId) &&
             (identical(other.note, note) || other.note == note) &&
-            (identical(other.photo, photo) || other.photo == photo));
+            (identical(other.photo, photo) || other.photo == photo) &&
+            (identical(other.lastUpdate, lastUpdate) ||
+                other.lastUpdate == lastUpdate));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, isChecked, isArchived, categoryId, note, photo);
+  int get hashCode => Object.hash(runtimeType, id, name, isChecked, isArchived,
+      categoryId, note, photo, lastUpdate);
 
   @JsonKey(ignore: true)
   @override
@@ -250,7 +268,8 @@ abstract class _Product implements Product {
       required final bool isArchived,
       required final String categoryId,
       final String? note,
-      final String? photo}) = _$_Product;
+      final String? photo,
+      required final DateTime lastUpdate}) = _$_Product;
 
   factory _Product.fromJson(Map<String, dynamic> json) = _$_Product.fromJson;
 
@@ -268,6 +287,8 @@ abstract class _Product implements Product {
   String? get note;
   @override
   String? get photo;
+  @override
+  DateTime get lastUpdate;
   @override
   @JsonKey(ignore: true)
   _$$_ProductCopyWith<_$_Product> get copyWith =>

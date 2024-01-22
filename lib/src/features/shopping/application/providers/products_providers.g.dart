@@ -6,7 +6,7 @@ part of 'products_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$productsHash() => r'54acfa9d582709588ed9c5d3b3633a914a4a2414';
+String _$productsHash() => r'8acf20f43f3d18039b607a8ad5d25446d973205f';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -29,8 +29,7 @@ class _SystemHash {
   }
 }
 
-abstract class _$Products
-    extends BuildlessAutoDisposeAsyncNotifier<List<Product>> {
+abstract class _$Products extends BuildlessAsyncNotifier<List<Product>> {
   late final String id;
 
   FutureOr<List<Product>> build(
@@ -82,7 +81,7 @@ class ProductsFamily extends Family<AsyncValue<List<Product>>> {
 
 /// See also [Products].
 class ProductsProvider
-    extends AutoDisposeAsyncNotifierProviderImpl<Products, List<Product>> {
+    extends AsyncNotifierProviderImpl<Products, List<Product>> {
   /// See also [Products].
   ProductsProvider(
     String id,
@@ -137,8 +136,7 @@ class ProductsProvider
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<Products, List<Product>>
-      createElement() {
+  AsyncNotifierProviderElement<Products, List<Product>> createElement() {
     return _ProductsProviderElement(this);
   }
 
@@ -156,13 +154,13 @@ class ProductsProvider
   }
 }
 
-mixin ProductsRef on AutoDisposeAsyncNotifierProviderRef<List<Product>> {
+mixin ProductsRef on AsyncNotifierProviderRef<List<Product>> {
   /// The parameter `id` of this provider.
   String get id;
 }
 
 class _ProductsProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<Products, List<Product>>
+    extends AsyncNotifierProviderElement<Products, List<Product>>
     with ProductsRef {
   _ProductsProviderElement(super.provider);
 
@@ -171,10 +169,10 @@ class _ProductsProviderElement
 }
 
 String _$productsCategoriesHash() =>
-    r'43518bdd657267863a9083d3e6d0cdc83af0c541';
+    r'77632731b7843c6530fdab2ae50c8190da711abd';
 
 abstract class _$ProductsCategories
-    extends BuildlessAutoDisposeAsyncNotifier<List<ProductCategory>> {
+    extends BuildlessAsyncNotifier<List<ProductCategory>> {
   late final String id;
 
   FutureOr<List<ProductCategory>> build(
@@ -226,7 +224,7 @@ class ProductsCategoriesFamily
 }
 
 /// See also [ProductsCategories].
-class ProductsCategoriesProvider extends AutoDisposeAsyncNotifierProviderImpl<
+class ProductsCategoriesProvider extends AsyncNotifierProviderImpl<
     ProductsCategories, List<ProductCategory>> {
   /// See also [ProductsCategories].
   ProductsCategoriesProvider(
@@ -283,8 +281,8 @@ class ProductsCategoriesProvider extends AutoDisposeAsyncNotifierProviderImpl<
   }
 
   @override
-  AutoDisposeAsyncNotifierProviderElement<ProductsCategories,
-      List<ProductCategory>> createElement() {
+  AsyncNotifierProviderElement<ProductsCategories, List<ProductCategory>>
+      createElement() {
     return _ProductsCategoriesProviderElement(this);
   }
 
@@ -302,15 +300,13 @@ class ProductsCategoriesProvider extends AutoDisposeAsyncNotifierProviderImpl<
   }
 }
 
-mixin ProductsCategoriesRef
-    on AutoDisposeAsyncNotifierProviderRef<List<ProductCategory>> {
+mixin ProductsCategoriesRef on AsyncNotifierProviderRef<List<ProductCategory>> {
   /// The parameter `id` of this provider.
   String get id;
 }
 
-class _ProductsCategoriesProviderElement
-    extends AutoDisposeAsyncNotifierProviderElement<ProductsCategories,
-        List<ProductCategory>> with ProductsCategoriesRef {
+class _ProductsCategoriesProviderElement extends AsyncNotifierProviderElement<
+    ProductsCategories, List<ProductCategory>> with ProductsCategoriesRef {
   _ProductsCategoriesProviderElement(super.provider);
 
   @override

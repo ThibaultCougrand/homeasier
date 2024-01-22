@@ -14,6 +14,7 @@ _$_Product _$$_ProductFromJson(Map<String, dynamic> json) => _$_Product(
       categoryId: json['categoryId'] as String,
       note: json['note'] as String?,
       photo: json['photo'] as String?,
+      lastUpdate: DateTime.parse(json['lastUpdate'] as String),
     );
 
 Map<String, dynamic> _$$_ProductToJson(_$_Product instance) =>
@@ -25,4 +26,5 @@ Map<String, dynamic> _$$_ProductToJson(_$_Product instance) =>
       'categoryId': instance.categoryId,
       'note': instance.note,
       'photo': instance.photo,
+      'lastUpdate': instance.lastUpdate.toIso8601String(),
     };

@@ -4,10 +4,13 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/products_providers.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_list_providers.dart';
-import 'package:homeasier/src/features/shopping/presentation/liste/components/shopping_list_category_container.dart';
-import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_form.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/utils/async_value_ui.dart';
+import 'package:homeasier/src/utils/tools_fonctions.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
-import 'package:homeasier/src/widgets/app_text_field.dart';
 
 class ShoppingListPage extends ConsumerWidget {
   const ShoppingListPage({super.key, required this.listID});
@@ -16,6 +19,15 @@ class ShoppingListPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    actionAfterBuild((p0) {
+      ref.read(shoppingListOpenedIdProvider.notifier).change(listID);
+    });
+
+    ref.listen(
+      shoppingListControllerProvider,
+      (_, state) => state.showAlertDialogOnError(context, AppColors.shopping),
+    );
+
     final shoppingList = ref
         .read(shoppingListListProvider)
         .value!
@@ -51,17 +63,7 @@ class ShoppingListPage extends ConsumerWidget {
         child: Column(
           children: [
             gapH20,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.p12),
-              child: AppTextField(
-                placeholder: "Nouvelle catégorie".hardcoded,
-                primaryColor: AppColors.shopping,
-                hasButton: true,
-                iconButton: Icons.add_rounded,
-                iconButtonColor: Colors.white,
-                buttonClick: () {},
-              ),
-            ),
+            const ShoppingListCategoryForm(),
             gapH20,
             ...productList.when(
               loading: () => [

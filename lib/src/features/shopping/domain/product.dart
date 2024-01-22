@@ -14,6 +14,7 @@ class Product with _$Product {
     required String categoryId,
     String? note,
     String? photo,
+    required DateTime lastUpdate,
   }) = _Product;
 
   factory Product.fromJson(Map<String, dynamic> json) => _$ProductFromJson(json);

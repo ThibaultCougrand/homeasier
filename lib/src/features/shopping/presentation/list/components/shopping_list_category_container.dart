@@ -4,7 +4,7 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category.dart';
-import 'package:homeasier/src/features/shopping/presentation/liste/components/shopping_list_product_container.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
@@ -42,7 +42,7 @@ class _ShoppingListCategoryContainerState
   void initState() {
     super.initState();
     notifNumber =
-        widget.products.where((e) => !e.isChecked).length;
+        widget.products.where((e) => !e.isChecked && !e.isArchived).length;
   }
 
   @override
@@ -83,21 +83,22 @@ class _ShoppingListCategoryContainerState
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            height: AppSizes.p24,
-                            width: AppSizes.p24,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: AppColors.shopping,
-                              borderRadius: BorderRadius.circular(50),
+                          if (notifNumber > 0)
+                            Container(
+                              height: AppSizes.p24,
+                              width: AppSizes.p24,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColors.shopping,
+                                borderRadius: BorderRadius.circular(50),
+                              ),
+                              child: BodyText(
+                                notifNumber.toString(),
+                                color: Colors.white,
+                                size: AppSizes.p16,
+                                isBold: true,
+                              ),
                             ),
-                            child: BodyText(
-                              notifNumber.toString(),
-                              color: Colors.white,
-                              size: AppSizes.p16,
-                              isBold: true,
-                            ),
-                          ),
                           gapW8,
                           Heading2(
                             widget.category.name,

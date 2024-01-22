@@ -9,6 +9,7 @@ class ProductCategory with _$ProductCategory {
     @Default("") String id,
     required String name,
     String? note,
+    required DateTime lastUpdate,
   }) = _Category;
 
   factory ProductCategory.fromJson(Map<String, dynamic> json) =>

@@ -10,6 +10,7 @@ _$_Category _$$_CategoryFromJson(Map<String, dynamic> json) => _$_Category(
       id: json['id'] as String? ?? "",
       name: json['name'] as String,
       note: json['note'] as String?,
+      lastUpdate: DateTime.parse(json['lastUpdate'] as String),
     );
 
 Map<String, dynamic> _$$_CategoryToJson(_$_Category instance) =>
@@ -17,4 +18,5 @@ Map<String, dynamic> _$$_CategoryToJson(_$_Category instance) =>
       'id': instance.id,
       'name': instance.name,
       'note': instance.note,
+      'lastUpdate': instance.lastUpdate.toIso8601String(),
     };

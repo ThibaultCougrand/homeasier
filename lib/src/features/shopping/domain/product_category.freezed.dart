@@ -23,6 +23,7 @@ mixin _$ProductCategory {
   String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String? get note => throw _privateConstructorUsedError;
+  DateTime get lastUpdate => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +37,7 @@ abstract class $ProductCategoryCopyWith<$Res> {
           ProductCategory value, $Res Function(ProductCategory) then) =
       _$ProductCategoryCopyWithImpl<$Res, ProductCategory>;
   @useResult
-  $Res call({String id, String name, String? note});
+  $Res call({String id, String name, String? note, DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -55,6 +56,7 @@ class _$ProductCategoryCopyWithImpl<$Res, $Val extends ProductCategory>
     Object? id = null,
     Object? name = null,
     Object? note = freezed,
+    Object? lastUpdate = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -69,6 +71,10 @@ class _$ProductCategoryCopyWithImpl<$Res, $Val extends ProductCategory>
           ? _value.note
           : note // ignore: cast_nullable_to_non_nullable
               as String?,
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
     ) as $Val);
   }
 }
@@ -81,7 +87,7 @@ abstract class _$$_CategoryCopyWith<$Res>
       __$$_CategoryCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String name, String? note});
+  $Res call({String id, String name, String? note, DateTime lastUpdate});
 }
 
 /// @nodoc
@@ -98,6 +104,7 @@ class __$$_CategoryCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? note = freezed,
+    Object? lastUpdate = null,
   }) {
     return _then(_$_Category(
       id: null == id
@@ -112,6 +119,10 @@ class __$$_CategoryCopyWithImpl<$Res>
           ? _value.note
           : note // ignore: cast_nullable_to_non_nullable
               as String?,
+      lastUpdate: null == lastUpdate
+          ? _value.lastUpdate
+          : lastUpdate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
     ));
   }
 }
@@ -119,7 +130,8 @@ class __$$_CategoryCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$_Category implements _Category {
-  _$_Category({this.id = "", required this.name, this.note});
+  _$_Category(
+      {this.id = "", required this.name, this.note, required this.lastUpdate});
 
   factory _$_Category.fromJson(Map<String, dynamic> json) =>
       _$$_CategoryFromJson(json);
@@ -131,10 +143,12 @@ class _$_Category implements _Category {
   final String name;
   @override
   final String? note;
+  @override
+  final DateTime lastUpdate;
 
   @override
   String toString() {
-    return 'ProductCategory(id: $id, name: $name, note: $note)';
+    return 'ProductCategory(id: $id, name: $name, note: $note, lastUpdate: $lastUpdate)';
   }
 
   @override
@@ -144,12 +158,14 @@ class _$_Category implements _Category {
             other is _$_Category &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.note, note) || other.note == note));
+            (identical(other.note, note) || other.note == note) &&
+            (identical(other.lastUpdate, lastUpdate) ||
+                other.lastUpdate == lastUpdate));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, note);
+  int get hashCode => Object.hash(runtimeType, id, name, note, lastUpdate);
 
   @JsonKey(ignore: true)
   @override
@@ -169,7 +185,8 @@ abstract class _Category implements ProductCategory {
   factory _Category(
       {final String id,
       required final String name,
-      final String? note}) = _$_Category;
+      final String? note,
+      required final DateTime lastUpdate}) = _$_Category;
 
   factory _Category.fromJson(Map<String, dynamic> json) = _$_Category.fromJson;
 
@@ -179,6 +196,8 @@ abstract class _Category implements ProductCategory {
   String get name;
   @override
   String? get note;
+  @override
+  DateTime get lastUpdate;
   @override
   @JsonKey(ignore: true)
   _$$_CategoryCopyWith<_$_Category> get copyWith =>

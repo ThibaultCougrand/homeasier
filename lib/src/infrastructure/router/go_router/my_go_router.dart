@@ -8,7 +8,7 @@ import 'package:homeasier/src/features/auth/presentation/register/google_usernam
 import 'package:homeasier/src/features/auth/presentation/register/register_page.dart';
 import 'package:homeasier/src/features/home/presentation/home_page.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/shopping_home_page.dart';
-import 'package:homeasier/src/features/shopping/presentation/liste/shopping_list_page.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/shopping_list_page.dart';
 import 'package:homeasier/src/infrastructure/router/go_router/go_router_refresh_stream.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
 import 'package:homeasier/src/infrastructure/router/not_found_screen.dart';
