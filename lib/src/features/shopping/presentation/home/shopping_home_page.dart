@@ -68,6 +68,7 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                 const Center(child: CircularProgressIndicator()),
               ]),
             ),
+            // TODO : Ajouter un refresh
             error: (error, stackTrace) => SliverList(
               delegate: SliverChildListDelegate([
                 Padding(

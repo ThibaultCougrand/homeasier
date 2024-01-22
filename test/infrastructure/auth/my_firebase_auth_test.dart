@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/auth_exception.dart';
 import 'package:homeasier/src/infrastructure/auth/firebase_auth/my_firebase_auth.dart';
-import 'package:homeasier/src/infrastructure/auth/google_sign_in/google_credential.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../mocks_infra.dart';
@@ -19,8 +18,8 @@ void main() {
   const testEmail = 'test@test.com';
   const testPassword = '1234';
   const testUsername = 'testUser';
-  const testAcessToken = "123456789";
-  const testIdToken = "123456789";
+  // const testAcessToken = "123456789";
+  // const testIdToken = "123456789";
 
   setUp(() {
     // Set up des mocks

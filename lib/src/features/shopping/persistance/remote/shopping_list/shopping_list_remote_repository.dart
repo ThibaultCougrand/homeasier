@@ -3,7 +3,7 @@ import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
-import 'package:homeasier/src/features/shopping/persistance/remote/i_shopping_list_remote_repository.dart';
+import 'package:homeasier/src/features/shopping/persistance/remote/shopping_list/i_shopping_list_remote_repository.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 import 'package:homeasier/src/infrastructure/remote_db/query_filter.dart';
 

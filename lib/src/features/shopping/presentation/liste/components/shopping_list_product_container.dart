@@ -2,21 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/features/shopping/domain/product.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
-class ShoppingListArticleContainer extends ConsumerStatefulWidget {
-  const ShoppingListArticleContainer({super.key, required this.isChecked});
+class ShoppingListProductContainer extends ConsumerStatefulWidget {
+  const ShoppingListProductContainer({
+    super.key,
+    required this.isChecked,
+    required this.product,
+  });
 
   final bool isChecked;
+  final Product product;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
-      _ShoppingListArticleContainerState();
+      _ShoppingListProductContainerState();
 }
 
-class _ShoppingListArticleContainerState
-    extends ConsumerState<ShoppingListArticleContainer> {
+class _ShoppingListProductContainerState
+    extends ConsumerState<ShoppingListProductContainer> {
   late bool _isChecked;
 
   void toggleChecked({bool? value}) {
@@ -37,6 +42,7 @@ class _ShoppingListArticleContainerState
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
+      margin: const EdgeInsets.only(bottom: AppSizes.p12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.shopping, width: 1),
@@ -61,7 +67,7 @@ class _ShoppingListArticleContainerState
               ),
               Flexible(
                 child: Heading2(
-                  "Nom de l'article".hardcoded,
+                  widget.product.name,
                   color: _isChecked ? Colors.white : null,
                   size: AppSizes.p16,
                   overflow: TextOverflow.clip,

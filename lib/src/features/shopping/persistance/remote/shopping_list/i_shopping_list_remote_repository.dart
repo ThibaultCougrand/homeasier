@@ -1,5 +1,5 @@
 import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
-import 'package:homeasier/src/features/shopping/persistance/remote/shopping_list_remote_repository.dart';
+import 'package:homeasier/src/features/shopping/persistance/remote/shopping_list/shopping_list_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'i_shopping_list_remote_repository.g.dart';
