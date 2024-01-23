@@ -1,4 +1,4 @@
-import 'package:homeasier/src/features/shopping/domain/product_category.dart';
+import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/product_category/product_category_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/application/providers/products_providers.dart';
-import 'package:homeasier/src/features/shopping/application/providers/shopping_list_providers.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product_list.dart';
+import 'package:homeasier/src/features/shopping/domain/product_category/product_category_list.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
@@ -28,14 +31,13 @@ class ShoppingListPage extends ConsumerWidget {
       (_, state) => state.showAlertDialogOnError(context, AppColors.shopping),
     );
 
-    final shoppingList = ref
-        .read(shoppingListListProvider)
-        .value!
-        .where((e) => e.id == listID)
-        .first;
+    final shoppingList = ShoppingListFilters.getOne(
+      list: ref.read(shoppingListListProvider).value!,
+      id: listID,
+    ).result.first;
 
-    final productList = ref.watch(productsProvider(listID));
-    final categoryList = ref.watch(productsCategoriesProvider(listID));
+    final productList = ref.watch(productListProvider(listID));
+    final categoryList = ref.watch(productCategoryListProvider(listID));
 
     return Scaffold(
       appBar: AppBar(
@@ -98,10 +100,13 @@ class ShoppingListPage extends ConsumerWidget {
                 data: (categories) => categories
                     .map((category) => ShoppingListCategoryContainer(
                           category: category,
-                          products: loadedProducts
-                              .where((product) =>
-                                  product.categoryId == category.id)
-                              .toList(),
+                          products: ProductFilters.appliFilters(
+                            list: loadedProducts,
+                            filters: [
+                              ProductFilters.byCategoryId(id: category.id),
+                              ProductFilters.byArchived(flag: false),
+                            ],
+                          ),
                         ))
                     .toList(),
               ),

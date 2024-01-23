@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/auth/persistence/i_auth_repository.dart';
-import 'package:homeasier/src/features/shopping/application/providers/shopping_list_providers.dart';
-import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/shopping_list/i_shopping_list_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

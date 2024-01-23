@@ -1,7 +1,7 @@
 import 'package:homeasier/src/features/shopping/application/use_cases/shopping_list/add_shopping_list_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/shopping_list/delete_shopping_list_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/shopping_list/update_shopping_list_use_case.dart';
-import 'package:homeasier/src/features/shopping/domain/shopping_list.dart';
+import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_home_controller.g.dart';

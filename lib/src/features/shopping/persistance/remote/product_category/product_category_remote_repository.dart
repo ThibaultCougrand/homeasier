@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/exceptions/app_exception.dart';
 import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
-import 'package:homeasier/src/features/shopping/domain/product_category.dart';
+import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/product_category/i_product_category_remote_repository.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
 

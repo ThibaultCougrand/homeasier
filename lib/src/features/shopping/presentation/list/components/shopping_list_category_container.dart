@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/domain/product.dart';
-import 'package:homeasier/src/features/shopping/domain/product_category.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
+import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
@@ -28,7 +29,7 @@ class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
   final _productNameController = TextEditingController();
   bool _isOpened = false;
-  late int notifNumber;
+  late int _notifNumber;
 
   void toggleOpened({bool? value}) {
     if (value == null) {
@@ -41,8 +42,10 @@ class _ShoppingListCategoryContainerState
   @override
   void initState() {
     super.initState();
-    notifNumber =
-        widget.products.where((e) => !e.isChecked && !e.isArchived).length;
+    _notifNumber = ProductFilters.byChecked(
+      flag: false,
+      list: widget.products,
+    ).result.length;
   }
 
   @override
@@ -83,7 +86,7 @@ class _ShoppingListCategoryContainerState
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (notifNumber > 0)
+                          if (_notifNumber > 0)
                             Container(
                               height: AppSizes.p24,
                               width: AppSizes.p24,
@@ -93,7 +96,7 @@ class _ShoppingListCategoryContainerState
                                 borderRadius: BorderRadius.circular(50),
                               ),
                               child: BodyText(
-                                notifNumber.toString(),
+                                _notifNumber.toString(),
                                 color: Colors.white,
                                 size: AppSizes.p16,
                                 isBold: true,
