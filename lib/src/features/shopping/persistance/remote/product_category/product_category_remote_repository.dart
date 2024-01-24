@@ -39,7 +39,7 @@ class ProductCategoryRemoteRepository
   @override
   Future<String> setCategory(ProductCategory category) async {
     try {
-      //* On désérialises la 
+      //* On désérialises la
       final data = <String, dynamic>{
         'name': category.name,
         //'position': category.position,
@@ -69,7 +69,7 @@ class ProductCategoryRemoteRepository
         'name': category.name,
         'note': category.note,
         //'position': category.position,
-        'lastUpdate': category.lastUpdate,        
+        'lastUpdate': category.lastUpdate,
       };
 
       //* On l'envoie en DB
@@ -88,8 +88,18 @@ class ProductCategoryRemoteRepository
   }
 
   @override
-  Future<void> deleteCategory(ProductCategory category) {
-    // TODO: implement deleteCategory
-    throw UnimplementedError();
+  Future<void> deleteCategory(ProductCategory category) async {
+    try {
+      await _ref.read(remoteDbProvider).deleteData(
+            collection: _collection,
+            parentDocumentID: _ref.read(shoppingListOpenedIdProvider),
+            subCollection: _subCollection,
+            documentID: category.id,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 }

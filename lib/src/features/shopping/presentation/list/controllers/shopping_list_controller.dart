@@ -1,4 +1,5 @@
 import 'package:homeasier/src/features/shopping/application/use_cases/category/add_shopping_list_category_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/category/delete_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/category/update_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -16,7 +17,7 @@ class ShoppingListController extends _$ShoppingListController {
     state = await AsyncValue.guard(() => useCase.execute(name));
   }
 
-    Future<bool> updateCategory(
+  Future<bool> updateCategory(
     String name,
     String note,
     ProductCategory category,
@@ -25,6 +26,19 @@ class ShoppingListController extends _$ShoppingListController {
     state = const AsyncValue.loading();
     final result =
         await AsyncValue.guard(() => useCase.execute(name, note, category));
+    if (result.hasError) {
+      state = AsyncError(result.error!, result.stackTrace!);
+      return false;
+    } else {
+      state = const AsyncData(null);
+      return true;
+    }
+  }
+
+  Future<bool> deleteCategory(ProductCategory category) async {
+    final useCase = ref.read(deleteShoppingListCategoryUseCaseProvider);
+    state = const AsyncValue.loading();
+    final result = await AsyncValue.guard(() => useCase.execute(category));
     if (result.hasError) {
       state = AsyncError(result.error!, result.stackTrace!);
       return false;

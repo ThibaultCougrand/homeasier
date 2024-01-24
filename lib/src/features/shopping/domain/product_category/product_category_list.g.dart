@@ -7,7 +7,7 @@ part of 'product_category_list.dart';
 // **************************************************************************
 
 String _$productCategoryListHash() =>
-    r'fcddf1d2d14c95b7b5e92ac612f5f9497dfd8327';
+    r'19ce20a26b754f5a9c1a05a87469c34dbf947f46';
 
 /// Copied from Dart SDK
 class _SystemHash {

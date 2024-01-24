@@ -38,4 +38,12 @@ class ProductCategoryList extends _$ProductCategoryList {
       );
     }
   }
+
+  void deleteCategory(String id) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.removeAt(stateCopy.indexWhere((e) => e.id == id));
+      state = AsyncValue.data(stateCopy);
+    }
+  }
 }
