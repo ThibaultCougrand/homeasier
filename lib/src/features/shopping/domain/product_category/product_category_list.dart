@@ -28,4 +28,14 @@ class ProductCategoryList extends _$ProductCategoryList {
       );
     }
   }
+
+  void updateCategory(ProductCategory category) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy[stateCopy.indexWhere((e) => e.id == category.id)] = category;
+      state = AsyncValue.data(
+        ProductCategorySorts.byLastUpdate(list: stateCopy).result,
+      );
+    }
+  }
 }

@@ -6,6 +6,7 @@ import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_category_form.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
@@ -112,7 +113,14 @@ class _ShoppingListCategoryContainerState
                       ),
                     ),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (context) => ShoppingListUpdateCategoryForm(
+                            category: widget.category,
+                          ),
+                        );
+                      },
                       icon: const Icon(
                         Icons.more_horiz_rounded,
                         color: AppColors.shopping,

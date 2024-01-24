@@ -10,6 +10,7 @@ class AppTextField extends StatefulWidget {
     required this.placeholder,
     required this.primaryColor,
     this.keyboardType,
+    this.isBigText = false,
     this.onEditingComplete,
     this.validator,
     this.inputFormatters,
@@ -26,6 +27,7 @@ class AppTextField extends StatefulWidget {
   final String placeholder;
   final Color primaryColor;
   final TextInputType? keyboardType;
+  final bool isBigText;
   final void Function()? onEditingComplete;
   final String? Function(String?)? validator;
   final List<TextInputFormatter>? inputFormatters;
@@ -43,6 +45,13 @@ class AppTextField extends StatefulWidget {
 
 class _AppTextFieldState extends State<AppTextField> {
   bool isVisible = false;
+  late double radius;
+
+  @override
+  void initState() {
+    super.initState();
+    radius = widget.isBigText ? 20 : 30;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,20 +76,21 @@ class _AppTextFieldState extends State<AppTextField> {
             inputFormatters: widget.inputFormatters,
             obscureText: (widget.isPassword && !isVisible),
             onChanged: widget.onChanged,
+            maxLines: widget.isBigText ? 7 : null,
             decoration: InputDecoration(
               enabled: !widget.isLoading,
               focusColor: widget.primaryColor,
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: widget.primaryColor),
-                borderRadius: const BorderRadius.all(Radius.circular(30)),
+                borderRadius: BorderRadius.all(Radius.circular(radius)),
               ),
               border: OutlineInputBorder(
                 borderSide: BorderSide(color: widget.primaryColor),
-                borderRadius: const BorderRadius.all(Radius.circular(30)),
+                borderRadius: BorderRadius.all(Radius.circular(radius)),
               ),
               focusedBorder: OutlineInputBorder(
                 borderSide: BorderSide(color: widget.primaryColor, width: 3),
-                borderRadius: const BorderRadius.all(Radius.circular(30)),
+                borderRadius: BorderRadius.all(Radius.circular(radius)),
               ),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 25, vertical: 8),

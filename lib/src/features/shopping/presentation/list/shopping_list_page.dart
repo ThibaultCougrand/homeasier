@@ -9,7 +9,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
-import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_form.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_category_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';

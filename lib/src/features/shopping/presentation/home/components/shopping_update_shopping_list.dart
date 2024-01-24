@@ -10,6 +10,7 @@ import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
+import 'package:homeasier/src/widgets/app_yes_no_dialog.dart';
 
 class ShoppingUpdateShoppingList extends ConsumerStatefulWidget {
   const ShoppingUpdateShoppingList({super.key, required this.shoppingList});
@@ -44,7 +45,10 @@ class _ShoppingUpdateShoppingListState
     bool result = true;
     final bool? confirmation = await showDialog<bool>(
       context: context,
-      builder: (context) => const ShoppingDeleteConfirmation(),
+      builder: (context) => AppYesNoDialog(
+        title: "Attention".hardcoded,
+        text: "Êtes-vous sûr de vouloir supprimer cette liste ?".hardcoded,
+      ),
     );
     if (confirmation != null && confirmation) {
       result = await ref
@@ -123,23 +127,6 @@ class _ShoppingUpdateShoppingListState
           ),
         ],
       ),
-    );
-  }
-}
-
-class ShoppingDeleteConfirmation extends StatelessWidget {
-  const ShoppingDeleteConfirmation({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return AppDialog(
-      title: "Attention".hardcoded,
-      subTitle: "Êtes-vous sûr de vouloir supprimer cette liste ?".hardcoded,
-      actionButtonText: "oui".hardcoded,
-      actionButtonColor: AppColors.shopping,
-      cancelButtonText: "non".hardcoded,
-      cancelButtonColor: AppColors.shopping,
-      cancelButtonReverseColor: true,
     );
   }
 }
