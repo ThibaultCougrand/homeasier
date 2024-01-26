@@ -17,36 +17,41 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$ProductCategoryFilters {
   List<ProductCategory>? get list => throw _privateConstructorUsedError;
-  String get id => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<ProductCategory>? list, String id) getOne,
+    required TResult Function(List<ProductCategory>? list, String id) byId,
+    required TResult Function(List<ProductCategory>? list, String name) byName,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<ProductCategory>? list, String id)? getOne,
+    TResult? Function(List<ProductCategory>? list, String id)? byId,
+    TResult? Function(List<ProductCategory>? list, String name)? byName,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<ProductCategory>? list, String id)? getOne,
+    TResult Function(List<ProductCategory>? list, String id)? byId,
+    TResult Function(List<ProductCategory>? list, String name)? byName,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_GetOne value) getOne,
+    required TResult Function(_ById value) byId,
+    required TResult Function(_ByName value) byName,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_GetOne value)? getOne,
+    TResult? Function(_ById value)? byId,
+    TResult? Function(_ByName value)? byName,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_GetOne value)? getOne,
+    TResult Function(_ById value)? byId,
+    TResult Function(_ByName value)? byName,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -62,7 +67,7 @@ abstract class $ProductCategoryFiltersCopyWith<$Res> {
           $Res Function(ProductCategoryFilters) then) =
       _$ProductCategoryFiltersCopyWithImpl<$Res, ProductCategoryFilters>;
   @useResult
-  $Res call({List<ProductCategory>? list, String id});
+  $Res call({List<ProductCategory>? list});
 }
 
 /// @nodoc
@@ -80,36 +85,31 @@ class _$ProductCategoryFiltersCopyWithImpl<$Res,
   @override
   $Res call({
     Object? list = freezed,
-    Object? id = null,
   }) {
     return _then(_value.copyWith(
       list: freezed == list
           ? _value.list
           : list // ignore: cast_nullable_to_non_nullable
               as List<ProductCategory>?,
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$_GetOneCopyWith<$Res>
+abstract class _$$_ByIdCopyWith<$Res>
     implements $ProductCategoryFiltersCopyWith<$Res> {
-  factory _$$_GetOneCopyWith(_$_GetOne value, $Res Function(_$_GetOne) then) =
-      __$$_GetOneCopyWithImpl<$Res>;
+  factory _$$_ByIdCopyWith(_$_ById value, $Res Function(_$_ById) then) =
+      __$$_ByIdCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<ProductCategory>? list, String id});
 }
 
 /// @nodoc
-class __$$_GetOneCopyWithImpl<$Res>
-    extends _$ProductCategoryFiltersCopyWithImpl<$Res, _$_GetOne>
-    implements _$$_GetOneCopyWith<$Res> {
-  __$$_GetOneCopyWithImpl(_$_GetOne _value, $Res Function(_$_GetOne) _then)
+class __$$_ByIdCopyWithImpl<$Res>
+    extends _$ProductCategoryFiltersCopyWithImpl<$Res, _$_ById>
+    implements _$$_ByIdCopyWith<$Res> {
+  __$$_ByIdCopyWithImpl(_$_ById _value, $Res Function(_$_ById) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -118,7 +118,7 @@ class __$$_GetOneCopyWithImpl<$Res>
     Object? list = freezed,
     Object? id = null,
   }) {
-    return _then(_$_GetOne(
+    return _then(_$_ById(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -133,8 +133,8 @@ class __$$_GetOneCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_GetOne extends _GetOne {
-  _$_GetOne({final List<ProductCategory>? list, required this.id})
+class _$_ById extends _ById {
+  _$_ById({final List<ProductCategory>? list, required this.id})
       : _list = list,
         super._();
 
@@ -153,14 +153,14 @@ class _$_GetOne extends _GetOne {
 
   @override
   String toString() {
-    return 'ProductCategoryFilters.getOne(list: $list, id: $id)';
+    return 'ProductCategoryFilters.byId(list: $list, id: $id)';
   }
 
   @override
   bool operator ==(dynamic other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_GetOne &&
+            other is _$_ById &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.id, id) || other.id == id));
   }
@@ -172,33 +172,36 @@ class _$_GetOne extends _GetOne {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
-      __$$_GetOneCopyWithImpl<_$_GetOne>(this, _$identity);
+  _$$_ByIdCopyWith<_$_ById> get copyWith =>
+      __$$_ByIdCopyWithImpl<_$_ById>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(List<ProductCategory>? list, String id) getOne,
+    required TResult Function(List<ProductCategory>? list, String id) byId,
+    required TResult Function(List<ProductCategory>? list, String name) byName,
   }) {
-    return getOne(list, id);
+    return byId(list, id);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(List<ProductCategory>? list, String id)? getOne,
+    TResult? Function(List<ProductCategory>? list, String id)? byId,
+    TResult? Function(List<ProductCategory>? list, String name)? byName,
   }) {
-    return getOne?.call(list, id);
+    return byId?.call(list, id);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(List<ProductCategory>? list, String id)? getOne,
+    TResult Function(List<ProductCategory>? list, String id)? byId,
+    TResult Function(List<ProductCategory>? list, String name)? byName,
     required TResult orElse(),
   }) {
-    if (getOne != null) {
-      return getOne(list, id);
+    if (byId != null) {
+      return byId(list, id);
     }
     return orElse();
   }
@@ -206,44 +209,202 @@ class _$_GetOne extends _GetOne {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_GetOne value) getOne,
+    required TResult Function(_ById value) byId,
+    required TResult Function(_ByName value) byName,
   }) {
-    return getOne(this);
+    return byId(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_GetOne value)? getOne,
+    TResult? Function(_ById value)? byId,
+    TResult? Function(_ByName value)? byName,
   }) {
-    return getOne?.call(this);
+    return byId?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_GetOne value)? getOne,
+    TResult Function(_ById value)? byId,
+    TResult Function(_ByName value)? byName,
     required TResult orElse(),
   }) {
-    if (getOne != null) {
-      return getOne(this);
+    if (byId != null) {
+      return byId(this);
     }
     return orElse();
   }
 }
 
-abstract class _GetOne extends ProductCategoryFilters {
-  factory _GetOne(
-      {final List<ProductCategory>? list,
-      required final String id}) = _$_GetOne;
-  _GetOne._() : super._();
+abstract class _ById extends ProductCategoryFilters {
+  factory _ById({final List<ProductCategory>? list, required final String id}) =
+      _$_ById;
+  _ById._() : super._();
 
   @override
   List<ProductCategory>? get list;
-  @override
   String get id;
   @override
   @JsonKey(ignore: true)
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
+  _$$_ByIdCopyWith<_$_ById> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$_ByNameCopyWith<$Res>
+    implements $ProductCategoryFiltersCopyWith<$Res> {
+  factory _$$_ByNameCopyWith(_$_ByName value, $Res Function(_$_ByName) then) =
+      __$$_ByNameCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<ProductCategory>? list, String name});
+}
+
+/// @nodoc
+class __$$_ByNameCopyWithImpl<$Res>
+    extends _$ProductCategoryFiltersCopyWithImpl<$Res, _$_ByName>
+    implements _$$_ByNameCopyWith<$Res> {
+  __$$_ByNameCopyWithImpl(_$_ByName _value, $Res Function(_$_ByName) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? list = freezed,
+    Object? name = null,
+  }) {
+    return _then(_$_ByName(
+      list: freezed == list
+          ? _value._list
+          : list // ignore: cast_nullable_to_non_nullable
+              as List<ProductCategory>?,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$_ByName extends _ByName {
+  _$_ByName({final List<ProductCategory>? list, required this.name})
+      : _list = list,
+        super._();
+
+  final List<ProductCategory>? _list;
+  @override
+  List<ProductCategory>? get list {
+    final value = _list;
+    if (value == null) return null;
+    if (_list is EqualUnmodifiableListView) return _list;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'ProductCategoryFilters.byName(list: $list, name: $name)';
+  }
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_ByName &&
+            const DeepCollectionEquality().equals(other._list, _list) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_list), name);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$_ByNameCopyWith<_$_ByName> get copyWith =>
+      __$$_ByNameCopyWithImpl<_$_ByName>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(List<ProductCategory>? list, String id) byId,
+    required TResult Function(List<ProductCategory>? list, String name) byName,
+  }) {
+    return byName(list, name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(List<ProductCategory>? list, String id)? byId,
+    TResult? Function(List<ProductCategory>? list, String name)? byName,
+  }) {
+    return byName?.call(list, name);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(List<ProductCategory>? list, String id)? byId,
+    TResult Function(List<ProductCategory>? list, String name)? byName,
+    required TResult orElse(),
+  }) {
+    if (byName != null) {
+      return byName(list, name);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_ById value) byId,
+    required TResult Function(_ByName value) byName,
+  }) {
+    return byName(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_ById value)? byId,
+    TResult? Function(_ByName value)? byName,
+  }) {
+    return byName?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_ById value)? byId,
+    TResult Function(_ByName value)? byName,
+    required TResult orElse(),
+  }) {
+    if (byName != null) {
+      return byName(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _ByName extends ProductCategoryFilters {
+  factory _ByName(
+      {final List<ProductCategory>? list,
+      required final String name}) = _$_ByName;
+  _ByName._() : super._();
+
+  @override
+  List<ProductCategory>? get list;
+  String get name;
+  @override
+  @JsonKey(ignore: true)
+  _$$_ByNameCopyWith<_$_ByName> get copyWith =>
       throw _privateConstructorUsedError;
 }

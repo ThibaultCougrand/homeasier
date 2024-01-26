@@ -7,19 +7,28 @@ part 'product_category_filters.freezed.dart';
 class ProductCategoryFilters with _$ProductCategoryFilters {
   ProductCategoryFilters._();
 
-  factory ProductCategoryFilters.getOne({
+  factory ProductCategoryFilters.byId({
     List<ProductCategory>? list,
     required String id,
-    }) = _GetOne;
+  }) = _ById;
 
-    List<ProductCategory> get result {
+  factory ProductCategoryFilters.byName({
+    List<ProductCategory>? list,
+    required String name,
+  }) = _ByName;
+
+  List<ProductCategory> get result {
     return when(
-        getOne: (list, id) {
+      byId: (list, id) {
         list ??= [];
         return list.where((e) => e.id == id).toList();
-        },
+      },
+      byName: (list, name) {
+        list ??= [];
+        return list.where((e) => e.name == name).toList();
+      },
     );
-    }
+  }
 
   static List<ProductCategory> appliFilters(
     List<ProductCategory> list,
@@ -27,8 +36,8 @@ class ProductCategoryFilters with _$ProductCategoryFilters {
   ) {
     List<ProductCategory> finalList = list;
     for (ProductCategoryFilters filter in filters) {
-        finalList = filter.copyWith(list: finalList).result;
+      finalList = filter.copyWith(list: finalList).result;
     }
     return finalList;
-    }
+  }
 }

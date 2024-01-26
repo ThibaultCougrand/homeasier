@@ -4,8 +4,6 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product_list.dart';
-import 'package:homeasier/src/features/shopping/domain/product_category/product_category_list.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
@@ -36,8 +34,7 @@ class ShoppingListPage extends ConsumerWidget {
       id: listID,
     ).result.first;
 
-    final productList = ref.watch(productListProvider(listID));
-    final categoryList = ref.watch(productCategoryListProvider(listID));
+    final productList = ref.watch(shoppingListUIProvider(listID));
 
     return Scaffold(
       appBar: AppBar(
@@ -82,34 +79,25 @@ class ShoppingListPage extends ConsumerWidget {
                   child: Center(child: Text(error.toString())),
                 ),
               ],
-              data: (loadedProducts) => categoryList.when(
-                loading: () => [
-                  const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.shopping,
-                    ),
+              data: (productDatas) => productDatas.categories.map((category) {
+                if (category.name == "Autre" &&
+                    ProductFilters.byCategoryId(
+                      list: productDatas.products,
+                      id: category.id,
+                    ).result.isEmpty) {
+                  return Container();
+                }
+                return ShoppingListCategoryContainer(
+                  category: category,
+                  products: ProductFilters.appliFilters(
+                    list: productDatas.products,
+                    filters: [
+                      ProductFilters.byCategoryId(id: category.id),
+                      ProductFilters.byArchived(flag: false),
+                    ],
                   ),
-                ],
-                // TODO : Ajouter un refresh
-                error: (error, stackTrace) => [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Center(child: Text(error.toString())),
-                  ),
-                ],
-                data: (categories) => categories
-                    .map((category) => ShoppingListCategoryContainer(
-                          category: category,
-                          products: ProductFilters.appliFilters(
-                            list: loadedProducts,
-                            filters: [
-                              ProductFilters.byCategoryId(id: category.id),
-                              ProductFilters.byArchived(flag: false),
-                            ],
-                          ),
-                        ))
-                    .toList(),
-              ),
+                );
+              }).toList(),
             ),
           ],
         ),

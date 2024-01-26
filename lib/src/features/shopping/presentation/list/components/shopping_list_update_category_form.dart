@@ -47,13 +47,15 @@ class _ShoppingListUpdateCategoryFormState
       context: context,
       builder: (context) => AppYesNoDialog(
         title: "Attention".hardcoded,
-        text: "Êtes-vous sûr de vouloir supprimer cette catégorie ?".hardcoded,
+        text:
+            "Êtes-vous sûr de vouloir supprimer cette catégorie ?\n\nTous les articles associés à cette catégorie seront associés à une catégorie \"Autre\""
+                .hardcoded,
       ),
     );
     if (confirmation != null && confirmation) {
-      // result = await ref
-      //     .read(shoppingListControllerProvider.notifier)
-      //     .deleteShoppingList(widget.shoppingList);
+      result = await ref
+          .read(shoppingListControllerProvider.notifier)
+          .deleteCategory(widget.category);
 
       if (context.mounted && result) {
         Navigator.pop(context);
