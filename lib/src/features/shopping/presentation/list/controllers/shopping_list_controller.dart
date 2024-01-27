@@ -1,6 +1,7 @@
 import 'package:homeasier/src/features/shopping/application/use_cases/category/add_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/category/delete_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/category/update_shopping_list_category_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/products/add_shopping_product_use_case.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -46,5 +47,11 @@ class ShoppingListController extends _$ShoppingListController {
       state = const AsyncData(null);
       return true;
     }
+  }
+
+  Future<void> addProduct(String name, String categoryId) async {
+    final useCase = ref.read(addProductUseCaseProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() => useCase.execute(name, categoryId));
   }
 }

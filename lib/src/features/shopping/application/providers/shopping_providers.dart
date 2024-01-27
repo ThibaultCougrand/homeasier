@@ -1,4 +1,4 @@
-import 'package:homeasier/src/features/shopping/application/use_cases/products/get_shopping_list_product_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/products/get_shopping_product_use_case.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_list.dart';
 import 'package:homeasier/src/features/shopping/domain/product_and_category.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category_list.dart';

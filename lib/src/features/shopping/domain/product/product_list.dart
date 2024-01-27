@@ -1,4 +1,5 @@
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product_sorts.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/products/i_products_remote_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -15,5 +16,15 @@ class ProductList extends _$ProductList {
     final productList =
         await ref.watch(productsRemoteRepositoryProvider).fetchProducts(id);
     return productList;
+  }
+
+    void addProduct(Product newProduct) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.add(newProduct);
+      state = AsyncValue.data(
+        ProductSorts.byLastUpdate(list: stateCopy).result,
+      );
+    }
   }
 }

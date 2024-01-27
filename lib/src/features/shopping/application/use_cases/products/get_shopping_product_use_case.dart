@@ -8,10 +8,10 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'get_shopping_list_product_use_case.g.dart';
+part 'get_shopping_product_use_case.g.dart';
 
-class GetShoppingListProductUseCase {
-  GetShoppingListProductUseCase(this.ref);
+class GetShoppingProductUseCase {
+  GetShoppingProductUseCase(this.ref);
 
   final Ref ref;
   final String _otherName = "Autre".hardcoded;
@@ -23,7 +23,9 @@ class GetShoppingListProductUseCase {
     try {
       final otherCategory = searchOtherCategory(categories);
       if (otherCategory == null) {
-        await ref.read(addShoppingListCategoryUseCaseProvider).execute(_otherName);
+        await ref
+            .read(addShoppingListCategoryUseCaseProvider)
+            .execute(_otherName);
       }
     } on IAppException {
       rethrow;
@@ -42,7 +44,7 @@ class GetShoppingListProductUseCase {
 }
 
 @riverpod
-GetShoppingListProductUseCase getShoppingListProductUseCase(
+GetShoppingProductUseCase getShoppingListProductUseCase(
     GetShoppingListProductUseCaseRef ref) {
-  return GetShoppingListProductUseCase(ref);
+  return GetShoppingProductUseCase(ref);
 }

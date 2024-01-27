@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
+import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/home/application/providers/post_it_list_provider.dart';
 import 'package:homeasier/src/features/home/presentation/animations/home_post_it_animation.dart';
 import 'package:homeasier/src/features/home/presentation/components/home_post_it_item.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class HomePostItContent extends ConsumerWidget {
@@ -74,19 +76,21 @@ class HomePostItContent extends ConsumerWidget {
                   itemBuilder: (context, index) =>
                       HomePostItItem(postIt: data[index]),
                 ),
-                error: (error, stackTrace) => Column(
-                  children: [
-                    BodyText(
-                      error.toString(),
-                      isCenter: true,
-                      color: Colors.white,
-                    ),
-                    ElevatedButton.icon(
-                      onPressed: () => postItListNotifier.build(),
-                      icon: const Icon(Icons.refresh_rounded),
-                      label: Text("Recharger".hardcoded),
-                    ),
-                  ],
+                error: (error, stackTrace) => Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      Center(child: BodyText(error.toString(), size: 16)),
+                      gapH12,
+                      AppRoundedButton(
+                        onPressed: () => postItListNotifier.build(),
+                        text: "Recharger".hardcoded,
+                        primaryColor: AppColors.home,
+                        isColorReverse: true,
+                        icon: Icons.refresh_rounded,
+                      ),
+                    ],
+                  ),
                 ),
                 loading: () => const Center(
                   child: CircularProgressIndicator(

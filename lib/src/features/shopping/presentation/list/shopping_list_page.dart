@@ -9,8 +9,10 @@ import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_li
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_category_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingListPage extends ConsumerWidget {
@@ -72,11 +74,22 @@ class ShoppingListPage extends ConsumerWidget {
                   ),
                 ),
               ],
-              // TODO : Ajouter un refresh
               error: (error, stackTrace) => [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Center(child: Text(error.toString())),
+                  child: Column(
+                    children: [
+                      Center(child: BodyText(error.toString(), size: 20)),
+                      gapH12,
+                      AppRoundedButton(
+                        onPressed: () =>
+                            ref.refresh(shoppingListUIProvider(listID)),
+                        text: "Recharger".hardcoded,
+                        primaryColor: AppColors.shopping,
+                        icon: Icons.refresh_rounded,
+                      ),
+                    ],
+                  ),
                 ),
               ],
               data: (productDatas) => productDatas.categories.map((category) {
