@@ -74,6 +74,7 @@ class _ShoppingListUpdateCategoryFormState
   void dispose() {
     _node.dispose();
     _nameController.dispose();
+    _noteController.dispose();
     super.dispose();
   }
 
@@ -128,7 +129,7 @@ class _ShoppingListUpdateCategoryFormState
               controller: _noteController,
               placeholder: "Notes...".hardcoded,
               primaryColor: AppColors.shopping,
-              isBigText: true,
+              isLongText: true,
               onChanged: (value) => setState(() {}),
               isLoading: state.isLoading,
             ),

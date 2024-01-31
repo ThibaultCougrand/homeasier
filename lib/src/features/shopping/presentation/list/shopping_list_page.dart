@@ -61,58 +61,60 @@ class ShoppingListPage extends ConsumerWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSizes.p16),
-        child: Column(
-          children: [
-            gapH20,
-            const ShoppingListCategoryForm(),
-            gapH20,
-            ...productList.when(
-              loading: () => [
-                const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.shopping,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              gapH20,
+              const ShoppingListCategoryForm(),
+              gapH20,
+              ...productList.when(
+                loading: () => [
+                  const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.shopping,
+                    ),
                   ),
-                ),
-              ],
-              error: (error, stackTrace) => [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      Center(child: BodyText(error.toString(), size: 20)),
-                      gapH12,
-                      AppRoundedButton(
-                        onPressed: () =>
-                            ref.refresh(shoppingListUIProvider(listID)),
-                        text: "Recharger".hardcoded,
-                        primaryColor: AppColors.shopping,
-                        icon: Icons.refresh_rounded,
-                      ),
-                    ],
+                ],
+                error: (error, stackTrace) => [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      children: [
+                        Center(child: BodyText(error.toString(), size: 20)),
+                        gapH12,
+                        AppRoundedButton(
+                          onPressed: () =>
+                              ref.refresh(shoppingListUIProvider(listID)),
+                          text: "Recharger".hardcoded,
+                          primaryColor: AppColors.shopping,
+                          icon: Icons.refresh_rounded,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-              data: (productDatas) => productDatas.categories.map((category) {
-                if (category.name == "Autre" &&
-                    ProductFilters.byCategoryId(
+                ],
+                data: (productDatas) => productDatas.categories.map((category) {
+                  if (category.name == "Autre" &&
+                      ProductFilters.byCategoryId(
+                        list: productDatas.products,
+                        id: category.id,
+                      ).result.isEmpty) {
+                    return Container();
+                  }
+                  return ShoppingListCategoryContainer(
+                    category: category,
+                    products: ProductFilters.appliFilters(
                       list: productDatas.products,
-                      id: category.id,
-                    ).result.isEmpty) {
-                  return Container();
-                }
-                return ShoppingListCategoryContainer(
-                  category: category,
-                  products: ProductFilters.appliFilters(
-                    list: productDatas.products,
-                    filters: [
-                      ProductFilters.byCategoryId(id: category.id),
-                      ProductFilters.byArchived(flag: false),
-                    ],
-                  ),
-                );
-              }).toList(),
-            ),
-          ],
+                      filters: [
+                        ProductFilters.byCategoryId(id: category.id),
+                        ProductFilters.byArchived(flag: false),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
         ),
       ),
     );

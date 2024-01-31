@@ -8,9 +8,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_product_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_category_form.dart';
-import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
-import 'package:homeasier/src/widgets/app_text_field.dart';
 
 class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
   const ShoppingListCategoryContainer({
@@ -29,7 +27,6 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
-  final _productNameController = TextEditingController();
   bool _isOpened = false;
   late int _notifNumber;
 

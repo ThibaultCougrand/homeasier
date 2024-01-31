@@ -10,7 +10,7 @@ class AppTextField extends StatefulWidget {
     required this.placeholder,
     required this.primaryColor,
     this.keyboardType,
-    this.isBigText = false,
+    this.isLongText = false,
     this.onEditingComplete,
     this.validator,
     this.inputFormatters,
@@ -27,7 +27,7 @@ class AppTextField extends StatefulWidget {
   final String placeholder;
   final Color primaryColor;
   final TextInputType? keyboardType;
-  final bool isBigText;
+  final bool isLongText;
   final void Function()? onEditingComplete;
   final String? Function(String?)? validator;
   final List<TextInputFormatter>? inputFormatters;
@@ -50,7 +50,7 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   void initState() {
     super.initState();
-    radius = widget.isBigText ? 20 : 30;
+    radius = widget.isLongText ? 20 : 30;
   }
 
   @override
@@ -76,7 +76,7 @@ class _AppTextFieldState extends State<AppTextField> {
             inputFormatters: widget.inputFormatters,
             obscureText: (widget.isPassword && !isVisible),
             onChanged: widget.onChanged,
-            maxLines: widget.isBigText ? 5 : null,
+            maxLines: widget.isLongText ? 5 : null,
             decoration: InputDecoration(
               enabled: !widget.isLoading,
               focusColor: widget.primaryColor,
