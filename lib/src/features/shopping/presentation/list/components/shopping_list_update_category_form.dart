@@ -6,7 +6,6 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
-import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
 import 'package:homeasier/src/widgets/app_yes_no_dialog.dart';
 

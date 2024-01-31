@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
@@ -28,14 +30,21 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
-  bool _isOpened = false;
+  final animationDuration = const Duration(milliseconds: 300);
+  final animationOpDuration = const Duration(milliseconds: 150);
+  final animationOpenDuration = const Duration(milliseconds: 300);
+  final animationCloseDuration = const Duration(milliseconds: 100);
+  bool isOpened = false;
+  double _opacity = 0;
   late int _notifNumber;
 
-  void toggleOpened({bool? value}) {
-    if (value == null) {
-      setState(() => _isOpened = !_isOpened);
+  void toggleOpened() {
+    if (!isOpened) {
+      setState(() => isOpened = true);
+      Timer(animationOpenDuration, () => setState(() => _opacity = 1));
     } else {
-      setState(() => _isOpened = value);
+      setState(() => _opacity = 0);
+      Timer(animationCloseDuration, () => setState(() => isOpened = false));
     }
   }
 
@@ -71,8 +80,8 @@ class _ShoppingListCategoryContainerState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     AnimatedRotation(
-                      duration: const Duration(milliseconds: 300),
-                      turns: _isOpened ? 0.25 : 0.75,
+                      duration: animationDuration,
+                      turns: isOpened ? 0.25 : 0.75,
                       curve: Curves.easeInOut,
                       child: const Padding(
                         padding: EdgeInsets.all(AppSizes.p8),
@@ -133,20 +142,26 @@ class _ShoppingListCategoryContainerState
               ),
             ),
             AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              height: _isOpened ? null : 0,
-              child: Column(
-                children: [
-                  ShoppingListProductForm(categoryId: widget.category.id),
-                  gapH12,
-                  ...widget.products.map(
-                    (product) => ShoppingListProductContainer(
-                      isChecked: false,
-                      product: product,
+              duration: animationDuration,
+              curve: Curves.easeIn,
+              height: isOpened
+                  ? (62 * (widget.products.length + 1)).toDouble()
+                  : 0,
+              child: AnimatedOpacity(
+                duration: animationOpDuration,
+                opacity: _opacity,
+                child: Column(
+                  children: [
+                    ShoppingListProductForm(categoryId: widget.category.id),
+                    gapH12,
+                    ...widget.products.map(
+                      (product) => ShoppingListProductContainer(
+                        isChecked: false,
+                        product: product,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
