@@ -8,6 +8,7 @@ import 'package:homeasier/src/features/shopping/presentation/home/components/sho
 import 'package:homeasier/src/features/shopping/presentation/home/controllers/shopping_home_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
+import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
 import 'package:homeasier/src/widgets/features_home_appbar.dart';
 
@@ -48,9 +49,9 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
                 child: AppRoundedButton(
                   onPressed: () {
                     if (shoppingList.hasValue) {
-                      showDialog(
+                      AppBottomSheet.showModal(
                         context: context,
-                        builder: (context) => const ShoppingNewShoppingList(),
+                        child: const ShoppingNewShoppingList(),
                       );
                     }
                   },

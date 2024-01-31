@@ -8,6 +8,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_product_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_category_form.dart';
+import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
@@ -112,9 +113,11 @@ class _ShoppingListCategoryContainerState
                     ),
                     IconButton(
                       onPressed: () {
-                        showDialog(
+                        AppBottomSheet.showModal(
                           context: context,
-                          builder: (context) => ShoppingListUpdateCategoryForm(
+                          padding: const EdgeInsets.only(
+                              top: 10, left: 30, right: 30, bottom: 30),
+                          child: ShoppingListUpdateCategoryForm(
                             category: widget.category,
                           ),
                         );

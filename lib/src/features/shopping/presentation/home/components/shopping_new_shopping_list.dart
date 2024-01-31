@@ -54,7 +54,7 @@ class _ShoppingNewShoppingListState
 
     return Form(
       key: _formKey,
-      child: AppDialog(
+      child: Column(
         children: [
           AppTextField(
             controller: _nameController,

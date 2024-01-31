@@ -5,6 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/home/components/shopping_update_shopping_list.dart';
 import 'package:homeasier/src/infrastructure/router/i_router.dart';
+import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingHomeItemList extends ConsumerWidget {
@@ -48,10 +49,11 @@ class ShoppingHomeItemList extends ConsumerWidget {
             ),
             GestureDetector(
               onTap: () {
-                showDialog(
+                AppBottomSheet.showModal(
                   context: context,
-                  builder: (context) =>
-                      ShoppingUpdateShoppingList(shoppingList: shoppingList),
+                  padding: const EdgeInsets.only(
+                      top: 10, left: 30, right: 30, bottom: 30),
+                  child: ShoppingUpdateShoppingList(shoppingList: shoppingList),
                 );
               },
               child: Container(

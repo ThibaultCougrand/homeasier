@@ -89,9 +89,7 @@ class _ShoppingListUpdateCategoryFormState
       node: _node,
       child: Form(
         key: _formKey,
-        child: AppDialog(
-          padding:
-              const EdgeInsets.only(top: 10, left: 30, right: 30, bottom: 30),
+        child: Column(
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

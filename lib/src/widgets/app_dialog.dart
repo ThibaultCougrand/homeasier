@@ -45,7 +45,7 @@ class AppDialog extends StatelessWidget {
       children: [
         if (title != null) Heading1(title!, isCenter: centeredTitle),
         if (title != null && subTitle != null) gapH12,
-        if (subTitle != null) BodyText(subTitle!),
+        if (subTitle != null) BodyText(subTitle!, size: 18),
         if (title != null || subTitle != null) gapH20,
         if (children != null) ...children!,
         if (actionButtonText != null || cancelButtonText != null)

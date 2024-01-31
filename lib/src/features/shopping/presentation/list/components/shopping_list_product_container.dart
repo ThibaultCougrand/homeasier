@@ -83,11 +83,8 @@ class _ShoppingListProductContainerState
                     context: context,
                     padding: const EdgeInsets.only(
                         top: 10, left: 30, right: 30, bottom: 30),
-                    children: [
-                      ShoppingListUpdateProductForm(
-                        product: widget.product,
-                      ),
-                    ],
+                    child:
+                        ShoppingListUpdateProductForm(product: widget.product),
                   );
                 },
                 child: AnimatedContainer(
