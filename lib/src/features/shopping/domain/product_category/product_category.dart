@@ -1,10 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:homeasier/src/localization/string_hardcoded.dart';
 
 part 'product_category.freezed.dart';
 part 'product_category.g.dart';
 
 @freezed
 class ProductCategory with _$ProductCategory {
+  static String otherCategoryName = "Autres".hardcoded;
+  
   factory ProductCategory({
     @Default("") String id,
     required String name,

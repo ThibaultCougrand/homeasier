@@ -10,6 +10,7 @@ import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
 import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_rounded_button.dart';
+import 'package:homeasier/src/widgets/app_scrollbar.dart';
 import 'package:homeasier/src/widgets/features_home_appbar.dart';
 
 class ShoppingHomePage extends ConsumerStatefulWidget {
@@ -21,6 +22,7 @@ class ShoppingHomePage extends ConsumerStatefulWidget {
 }
 
 class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
+  final _scrollController = ScrollController();
   bool _isOnDrag = false;
 
   @override
@@ -33,88 +35,93 @@ class _ShoppingHomePageState extends ConsumerState<ShoppingHomePage> {
     );
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          FeaturesHomeAppbar(
-            title: 'Listes de courses'.hardcoded,
-            color: AppColors.shopping,
-            foregroundColor: Colors.white,
-            imagePath: 'assets/images/shopping_header.jpg',
-          ),
-          SliverList(
-            delegate: SliverChildListDelegate([
-              gapH16,
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSizes.p32),
-                child: AppRoundedButton(
-                  onPressed: () {
-                    if (shoppingList.hasValue) {
-                      AppBottomSheet.showModal(
-                        context: context,
-                        child: const ShoppingNewShoppingList(),
-                      );
-                    }
-                  },
-                  text: 'Nouvelle liste'.hardcoded,
-                  primaryColor: AppColors.shopping,
-                  icon: Icons.add,
-                ),
-              ),
-              gapH8,
-            ]),
-          ),
-          shoppingList.when(
-            loading: () => SliverList(
-              delegate: SliverChildListDelegate([
-                const Center(child: CircularProgressIndicator()),
-              ]),
+      body: AppScrollbar(
+        controller: _scrollController,
+        color: AppColors.shopping,
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            FeaturesHomeAppbar(
+              title: 'Listes de courses'.hardcoded,
+              color: AppColors.shopping,
+              foregroundColor: Colors.white,
+              imagePath: 'assets/images/shopping_header.jpg',
             ),
-            // TODO : Ajouter un refresh
-            error: (error, stackTrace) => SliverList(
+            SliverList(
               delegate: SliverChildListDelegate([
+                gapH16,
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Center(child: Text(error.toString())),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSizes.p32),
+                  child: AppRoundedButton(
+                    onPressed: () {
+                      if (shoppingList.hasValue) {
+                        AppBottomSheet.showModal(
+                          context: context,
+                          child: const ShoppingNewShoppingList(),
+                        );
+                      }
+                    },
+                    text: 'Nouvelle liste'.hardcoded,
+                    primaryColor: AppColors.shopping,
+                    icon: Icons.add,
+                  ),
                 ),
+                gapH8,
               ]),
             ),
-            data: (allShoppingList) {
-              return SliverReorderableList(
-                itemCount: allShoppingList.length,
-                onReorderStart: (p0) => setState(() {
-                  _isOnDrag = true;
-                }),
-                onReorderEnd: (p0) => setState(() {
-                  _isOnDrag = false;
-                }),
-                onReorder: (oldIndex, newIndex) {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
-                  controller.updateShoppingListPosition(
-                    allShoppingList,
-                    oldIndex,
-                    newIndex,
-                  );
-                },
-                itemBuilder: (context, index) {
-                  return ReorderableDelayedDragStartListener(
-                    index: index,
-                    key: Key('$index'),
-                    child: AnimatedPadding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: _isOnDrag ? 15 : 0,
+            shoppingList.when(
+              loading: () => SliverList(
+                delegate: SliverChildListDelegate([
+                  const Center(child: CircularProgressIndicator()),
+                ]),
+              ),
+              // TODO : Ajouter un refresh
+              error: (error, stackTrace) => SliverList(
+                delegate: SliverChildListDelegate([
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Center(child: Text(error.toString())),
+                  ),
+                ]),
+              ),
+              data: (allShoppingList) {
+                return SliverReorderableList(
+                  itemCount: allShoppingList.length,
+                  onReorderStart: (p0) => setState(() {
+                    _isOnDrag = true;
+                  }),
+                  onReorderEnd: (p0) => setState(() {
+                    _isOnDrag = false;
+                  }),
+                  onReorder: (oldIndex, newIndex) {
+                    if (oldIndex < newIndex) {
+                      newIndex -= 1;
+                    }
+                    controller.updateShoppingListPosition(
+                      allShoppingList,
+                      oldIndex,
+                      newIndex,
+                    );
+                  },
+                  itemBuilder: (context, index) {
+                    return ReorderableDelayedDragStartListener(
+                      index: index,
+                      key: Key('$index'),
+                      child: AnimatedPadding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: _isOnDrag ? 30 : 10,
+                        ),
+                        duration: const Duration(milliseconds: 300),
+                        child: ShoppingHomeItemList(
+                            shoppingList: allShoppingList[index]),
                       ),
-                      duration: const Duration(milliseconds: 300),
-                      child: ShoppingHomeItemList(
-                          shoppingList: allShoppingList[index]),
-                    ),
-                  );
-                },
-              );
-            },
-          ),
-        ],
+                    );
+                  },
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

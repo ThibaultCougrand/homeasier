@@ -121,7 +121,7 @@ class _ShoppingListUpdateProductFormState
             gapH16,
             AppTextField(
               controller: _nameController,
-              placeholder: "Nom de la catégorie".hardcoded,
+              placeholder: "Nom de l'article".hardcoded,
               primaryColor: AppColors.shopping,
               validator: (value) => NameValidator().validate(value),
               onChanged: (value) => setState(() {}),

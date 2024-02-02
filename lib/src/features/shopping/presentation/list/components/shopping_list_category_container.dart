@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
@@ -7,6 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_category_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_product_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_category_form.dart';
@@ -30,23 +29,7 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
-  final animationDuration = const Duration(milliseconds: 300);
-  final animationOpDuration = const Duration(milliseconds: 150);
-  final animationOpenDuration = const Duration(milliseconds: 300);
-  final animationCloseDuration = const Duration(milliseconds: 100);
-  bool isOpened = false;
-  double _opacity = 0;
   late int _notifNumber;
-
-  void toggleOpened() {
-    if (!isOpened) {
-      setState(() => isOpened = true);
-      Timer(animationOpenDuration, () => setState(() => _opacity = 1));
-    } else {
-      setState(() => _opacity = 0);
-      Timer(animationCloseDuration, () => setState(() => isOpened = false));
-    }
-  }
 
   @override
   void initState() {
@@ -59,6 +42,11 @@ class _ShoppingListCategoryContainerState
 
   @override
   Widget build(BuildContext context) {
+    final animationController = ref
+        .read(shoppingListCategoryAnimationProvider(widget.category).notifier);
+    final animationValue =
+        ref.watch(shoppingListCategoryAnimationProvider(widget.category));
+
     return Container(
       margin: const EdgeInsets.only(bottom: AppSizes.p20),
       decoration: BoxDecoration(
@@ -73,15 +61,15 @@ class _ShoppingListCategoryContainerState
             InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              onTap: () => toggleOpened(),
+              onTap: () => animationController.toggleAnim(),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSizes.p12),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     AnimatedRotation(
-                      duration: animationDuration,
-                      turns: isOpened ? 0.25 : 0.75,
+                      duration: animationValue.openDuration,
+                      turns: animationValue.isOpened ? 0.25 : 0.75,
                       curve: Curves.easeInOut,
                       child: const Padding(
                         padding: EdgeInsets.all(AppSizes.p8),
@@ -142,14 +130,14 @@ class _ShoppingListCategoryContainerState
               ),
             ),
             AnimatedContainer(
-              duration: animationDuration,
+              duration: animationValue.openDuration,
               curve: Curves.easeIn,
-              height: isOpened
+              height: animationValue.isOpened
                   ? (62 * (widget.products.length + 1)).toDouble()
                   : 0,
               child: AnimatedOpacity(
-                duration: animationOpDuration,
-                opacity: _opacity,
+                duration: animationValue.opacityDuration,
+                opacity: animationValue.opacity,
                 child: Column(
                   children: [
                     ShoppingListProductForm(categoryId: widget.category.id),

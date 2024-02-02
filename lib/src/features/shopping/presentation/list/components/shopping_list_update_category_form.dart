@@ -4,6 +4,7 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/shopping_list_page.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
@@ -47,7 +48,7 @@ class _ShoppingListUpdateCategoryFormState
       builder: (context) => AppYesNoDialog(
         title: "Attention".hardcoded,
         text:
-            "Êtes-vous sûr de vouloir supprimer cette catégorie ?\n\nTous les articles associés à cette catégorie seront associés à une catégorie \"Autre\""
+            "Êtes-vous sûr de vouloir supprimer cette catégorie ?\n\nTous les articles associés à cette catégorie seront associés à une catégorie \"${ProductCategory.otherCategoryName}\""
                 .hardcoded,
       ),
     );
