@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homeasier/src/widgets/animated/animated_chevron.dart';
 
 class AppBottomSheet extends StatelessWidget {
   const AppBottomSheet({
@@ -46,11 +47,7 @@ class AppBottomSheet extends StatelessWidget {
                   height: topHeight,
                   width: double.infinity,
                   child: const Center(
-                    child: Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      color: Colors.white,
-                      size: 80,
-                    ),
+                    child: AnimatedChevronDown(size: 100),
                   ),
                 ),
               ),

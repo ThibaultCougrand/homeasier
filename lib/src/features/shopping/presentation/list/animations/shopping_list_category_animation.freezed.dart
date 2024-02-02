@@ -17,8 +17,10 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$ShoppingListCategoryAnimationValue {
   bool get isOpened => throw _privateConstructorUsedError;
+  bool get isAnimated => throw _privateConstructorUsedError;
   double get opacity => throw _privateConstructorUsedError;
   Duration get openDuration => throw _privateConstructorUsedError;
+  Duration get elasticDuration => throw _privateConstructorUsedError;
   Duration get opacityDuration => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
@@ -37,8 +39,10 @@ abstract class $ShoppingListCategoryAnimationValueCopyWith<$Res> {
   @useResult
   $Res call(
       {bool isOpened,
+      bool isAnimated,
       double opacity,
       Duration openDuration,
+      Duration elasticDuration,
       Duration opacityDuration});
 }
 
@@ -57,14 +61,20 @@ class _$ShoppingListCategoryAnimationValueCopyWithImpl<$Res,
   @override
   $Res call({
     Object? isOpened = null,
+    Object? isAnimated = null,
     Object? opacity = null,
     Object? openDuration = null,
+    Object? elasticDuration = null,
     Object? opacityDuration = null,
   }) {
     return _then(_value.copyWith(
       isOpened: null == isOpened
           ? _value.isOpened
           : isOpened // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isAnimated: null == isAnimated
+          ? _value.isAnimated
+          : isAnimated // ignore: cast_nullable_to_non_nullable
               as bool,
       opacity: null == opacity
           ? _value.opacity
@@ -73,6 +83,10 @@ class _$ShoppingListCategoryAnimationValueCopyWithImpl<$Res,
       openDuration: null == openDuration
           ? _value.openDuration
           : openDuration // ignore: cast_nullable_to_non_nullable
+              as Duration,
+      elasticDuration: null == elasticDuration
+          ? _value.elasticDuration
+          : elasticDuration // ignore: cast_nullable_to_non_nullable
               as Duration,
       opacityDuration: null == opacityDuration
           ? _value.opacityDuration
@@ -93,8 +107,10 @@ abstract class _$$_ShoppingListCategoryAnimationValueCopyWith<$Res>
   @useResult
   $Res call(
       {bool isOpened,
+      bool isAnimated,
       double opacity,
       Duration openDuration,
+      Duration elasticDuration,
       Duration opacityDuration});
 }
 
@@ -112,14 +128,20 @@ class __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>
   @override
   $Res call({
     Object? isOpened = null,
+    Object? isAnimated = null,
     Object? opacity = null,
     Object? openDuration = null,
+    Object? elasticDuration = null,
     Object? opacityDuration = null,
   }) {
     return _then(_$_ShoppingListCategoryAnimationValue(
       isOpened: null == isOpened
           ? _value.isOpened
           : isOpened // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isAnimated: null == isAnimated
+          ? _value.isAnimated
+          : isAnimated // ignore: cast_nullable_to_non_nullable
               as bool,
       opacity: null == opacity
           ? _value.opacity
@@ -128,6 +150,10 @@ class __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>
       openDuration: null == openDuration
           ? _value.openDuration
           : openDuration // ignore: cast_nullable_to_non_nullable
+              as Duration,
+      elasticDuration: null == elasticDuration
+          ? _value.elasticDuration
+          : elasticDuration // ignore: cast_nullable_to_non_nullable
               as Duration,
       opacityDuration: null == opacityDuration
           ? _value.opacityDuration
@@ -143,22 +169,28 @@ class _$_ShoppingListCategoryAnimationValue
     implements _ShoppingListCategoryAnimationValue {
   _$_ShoppingListCategoryAnimationValue(
       {required this.isOpened,
+      required this.isAnimated,
       required this.opacity,
       required this.openDuration,
+      required this.elasticDuration,
       required this.opacityDuration});
 
   @override
   final bool isOpened;
   @override
+  final bool isAnimated;
+  @override
   final double opacity;
   @override
   final Duration openDuration;
+  @override
+  final Duration elasticDuration;
   @override
   final Duration opacityDuration;
 
   @override
   String toString() {
-    return 'ShoppingListCategoryAnimationValue(isOpened: $isOpened, opacity: $opacity, openDuration: $openDuration, opacityDuration: $opacityDuration)';
+    return 'ShoppingListCategoryAnimationValue(isOpened: $isOpened, isAnimated: $isAnimated, opacity: $opacity, openDuration: $openDuration, elasticDuration: $elasticDuration, opacityDuration: $opacityDuration)';
   }
 
   @override
@@ -168,16 +200,20 @@ class _$_ShoppingListCategoryAnimationValue
             other is _$_ShoppingListCategoryAnimationValue &&
             (identical(other.isOpened, isOpened) ||
                 other.isOpened == isOpened) &&
+            (identical(other.isAnimated, isAnimated) ||
+                other.isAnimated == isAnimated) &&
             (identical(other.opacity, opacity) || other.opacity == opacity) &&
             (identical(other.openDuration, openDuration) ||
                 other.openDuration == openDuration) &&
+            (identical(other.elasticDuration, elasticDuration) ||
+                other.elasticDuration == elasticDuration) &&
             (identical(other.opacityDuration, opacityDuration) ||
                 other.opacityDuration == opacityDuration));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, isOpened, opacity, openDuration, opacityDuration);
+  int get hashCode => Object.hash(runtimeType, isOpened, isAnimated, opacity,
+      openDuration, elasticDuration, opacityDuration);
 
   @JsonKey(ignore: true)
   @override
@@ -192,17 +228,23 @@ abstract class _ShoppingListCategoryAnimationValue
     implements ShoppingListCategoryAnimationValue {
   factory _ShoppingListCategoryAnimationValue(
           {required final bool isOpened,
+          required final bool isAnimated,
           required final double opacity,
           required final Duration openDuration,
+          required final Duration elasticDuration,
           required final Duration opacityDuration}) =
       _$_ShoppingListCategoryAnimationValue;
 
   @override
   bool get isOpened;
   @override
+  bool get isAnimated;
+  @override
   double get opacity;
   @override
   Duration get openDuration;
+  @override
+  Duration get elasticDuration;
   @override
   Duration get opacityDuration;
   @override

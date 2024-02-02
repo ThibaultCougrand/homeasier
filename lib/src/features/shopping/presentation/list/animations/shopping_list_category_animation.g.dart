@@ -7,7 +7,7 @@ part of 'shopping_list_category_animation.dart';
 // **************************************************************************
 
 String _$shoppingListCategoryAnimationHash() =>
-    r'0242556617addff774f96c91e68baac3f3d0e402';
+    r'040f2ca96ac6107e87b63b96f49ee2ae852ae81c';
 
 /// Copied from Dart SDK
 class _SystemHash {

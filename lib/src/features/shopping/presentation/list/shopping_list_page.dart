@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/home/presentation/components/home_slider.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
@@ -59,7 +58,10 @@ class ShoppingListPage extends ConsumerWidget {
       for (final category in categories) {
         final controller =
             ref.read(shoppingListCategoryAnimationProvider(category).notifier);
-        controller.toggleAnim();
+        final state = ref.read(shoppingListCategoryAnimationProvider(category));
+        if (!state.isAnimated) {
+          controller.toggleAnim();
+        }
       }
     }
 

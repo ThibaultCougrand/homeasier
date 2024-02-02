@@ -76,7 +76,8 @@ class _AppTextFieldState extends State<AppTextField> {
             inputFormatters: widget.inputFormatters,
             obscureText: (widget.isPassword && !isVisible),
             onChanged: widget.onChanged,
-            maxLines: widget.isLongText ? 5 : null,
+            maxLines: widget.isLongText ? 5 : 1,
+
             decoration: InputDecoration(
               enabled: !widget.isLoading,
               focusColor: widget.primaryColor,

@@ -61,7 +61,9 @@ class _ShoppingListCategoryContainerState
             InkWell(
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
-              onTap: () => animationController.toggleAnim(),
+              onTap: () => !animationValue.isAnimated
+                  ? animationController.toggleAnim()
+                  : null,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSizes.p12),
                 child: Row(
@@ -130,8 +132,11 @@ class _ShoppingListCategoryContainerState
               ),
             ),
             AnimatedContainer(
-              duration: animationValue.openDuration,
-              curve: Curves.easeIn,
+              duration: animationValue.isOpened
+                  ? animationValue.elasticDuration
+                  : animationValue.openDuration,
+              curve:
+                  animationValue.isOpened ? Curves.elasticOut : Curves.easeIn,
               height: animationValue.isOpened
                   ? (62 * (widget.products.length + 1)).toDouble()
                   : 0,
