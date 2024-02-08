@@ -26,7 +26,7 @@ mixin _$Product {
   bool get isArchived => throw _privateConstructorUsedError;
   String get categoryId => throw _privateConstructorUsedError;
   String? get note => throw _privateConstructorUsedError;
-  String? get photo => throw _privateConstructorUsedError;
+  String get photo => throw _privateConstructorUsedError;
   DateTime get lastUpdate => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -46,7 +46,7 @@ abstract class $ProductCopyWith<$Res> {
       bool isArchived,
       String categoryId,
       String? note,
-      String? photo,
+      String photo,
       DateTime lastUpdate});
 }
 
@@ -69,7 +69,7 @@ class _$ProductCopyWithImpl<$Res, $Val extends Product>
     Object? isArchived = null,
     Object? categoryId = null,
     Object? note = freezed,
-    Object? photo = freezed,
+    Object? photo = null,
     Object? lastUpdate = null,
   }) {
     return _then(_value.copyWith(
@@ -97,10 +97,10 @@ class _$ProductCopyWithImpl<$Res, $Val extends Product>
           ? _value.note
           : note // ignore: cast_nullable_to_non_nullable
               as String?,
-      photo: freezed == photo
+      photo: null == photo
           ? _value.photo
           : photo // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       lastUpdate: null == lastUpdate
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
@@ -123,7 +123,7 @@ abstract class _$$_ProductCopyWith<$Res> implements $ProductCopyWith<$Res> {
       bool isArchived,
       String categoryId,
       String? note,
-      String? photo,
+      String photo,
       DateTime lastUpdate});
 }
 
@@ -143,7 +143,7 @@ class __$$_ProductCopyWithImpl<$Res>
     Object? isArchived = null,
     Object? categoryId = null,
     Object? note = freezed,
-    Object? photo = freezed,
+    Object? photo = null,
     Object? lastUpdate = null,
   }) {
     return _then(_$_Product(
@@ -171,10 +171,10 @@ class __$$_ProductCopyWithImpl<$Res>
           ? _value.note
           : note // ignore: cast_nullable_to_non_nullable
               as String?,
-      photo: freezed == photo
+      photo: null == photo
           ? _value.photo
           : photo // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       lastUpdate: null == lastUpdate
           ? _value.lastUpdate
           : lastUpdate // ignore: cast_nullable_to_non_nullable
@@ -193,7 +193,7 @@ class _$_Product implements _Product {
       required this.isArchived,
       required this.categoryId,
       this.note,
-      this.photo,
+      this.photo = "",
       required this.lastUpdate});
 
   factory _$_Product.fromJson(Map<String, dynamic> json) =>
@@ -213,7 +213,8 @@ class _$_Product implements _Product {
   @override
   final String? note;
   @override
-  final String? photo;
+  @JsonKey()
+  final String photo;
   @override
   final DateTime lastUpdate;
 
@@ -268,7 +269,7 @@ abstract class _Product implements Product {
       required final bool isArchived,
       required final String categoryId,
       final String? note,
-      final String? photo,
+      final String photo,
       required final DateTime lastUpdate}) = _$_Product;
 
   factory _Product.fromJson(Map<String, dynamic> json) = _$_Product.fromJson;
@@ -286,7 +287,7 @@ abstract class _Product implements Product {
   @override
   String? get note;
   @override
-  String? get photo;
+  String get photo;
   @override
   DateTime get lastUpdate;
   @override

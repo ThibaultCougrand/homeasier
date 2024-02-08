@@ -18,10 +18,20 @@ class ProductList extends _$ProductList {
     return productList;
   }
 
-    void addProduct(Product newProduct) {
+  void addProduct(Product newProduct) {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy.add(newProduct);
+      state = AsyncValue.data(
+        ProductSorts.byLastUpdate(list: stateCopy).result,
+      );
+    }
+  }
+
+  void updateProduct(Product product) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy[stateCopy.indexWhere((e) => e.id == product.id)] = product;
       state = AsyncValue.data(
         ProductSorts.byLastUpdate(list: stateCopy).result,
       );

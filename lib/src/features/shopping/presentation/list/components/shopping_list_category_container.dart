@@ -132,11 +132,8 @@ class _ShoppingListCategoryContainerState
               ),
             ),
             AnimatedContainer(
-              duration: animationValue.isOpened
-                  ? animationValue.elasticDuration
-                  : animationValue.openDuration,
-              curve:
-                  animationValue.isOpened ? Curves.elasticOut : Curves.easeIn,
+              duration: animationValue.openDuration,
+              curve: animationValue.isOpened ? Curves.easeInOut : Curves.easeIn,
               height: animationValue.isOpened
                   ? (62 * (widget.products.length + 1)).toDouble()
                   : 0,

@@ -7,7 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'shopping_list_category_animation.freezed.dart';
 part 'shopping_list_category_animation.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class ShoppingListCategoryAnimation extends _$ShoppingListCategoryAnimation {
   @override
   ShoppingListCategoryAnimationValue build(ProductCategory category) {

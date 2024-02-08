@@ -4,11 +4,15 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
+import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category_filters.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
+import 'package:homeasier/src/widgets/app_dialog.dart';
 import 'package:homeasier/src/widgets/app_dropdown.dart';
+import 'package:homeasier/src/widgets/app_rounded_button.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
 import 'package:homeasier/src/widgets/app_yes_no_dialog.dart';
 
@@ -31,18 +35,19 @@ class _ShoppingListUpdateProductFormState
   final _node = FocusScopeNode();
   final _nameController = TextEditingController();
   final _noteController = TextEditingController();
+  late String _selectedCategoryId;
 
   String get name => _nameController.text;
   String get note => _noteController.text;
 
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
-      // final result = await ref
-      //     .read(shoppingListControllerProvider.notifier)
-      //     .updateCategory(name, note, widget.category);
-      // if (context.mounted && result) {
-      //   Navigator.pop(context);
-      // }
+      final result = await ref
+          .read(shoppingListControllerProvider.notifier)
+          .updateProduct(name, _selectedCategoryId, note, widget.product);
+      if (context.mounted && result) {
+        Navigator.pop(context);
+      }
     }
   }
 
@@ -66,10 +71,46 @@ class _ShoppingListUpdateProductFormState
     }
   }
 
+  void _takePhoto() {
+    showDialog(
+      context: context,
+      builder: (context) => AppDialog(
+        padding: const EdgeInsets.all(15),
+        children: [
+          ListTile(
+            onTap: () {},
+            leading: const Icon(
+              Icons.add_a_photo_rounded,
+              size: 30,
+              color: AppColors.shopping,
+            ),
+            title: BodyText(
+              "Prendre une nouvelle photo".hardcoded,
+              isBold: true,
+            ),
+          ),
+          ListTile(
+            onTap: () {},
+            leading: const Icon(
+              Icons.add_photo_alternate_rounded,
+              size: 30,
+              color: AppColors.shopping,
+            ),
+            title: BodyText(
+              "Choisir une photo dans la galerie".hardcoded,
+              isBold: true,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     _nameController.text = widget.product.name;
     _noteController.text = widget.product.note ?? "";
+    _selectedCategoryId = widget.product.categoryId;
     super.initState();
   }
 
@@ -86,7 +127,8 @@ class _ShoppingListUpdateProductFormState
     final state = ref.watch(shoppingListControllerProvider);
     final listId = ref.read(shoppingListOpenedIdProvider);
     final bool isUpdatable = (widget.product.name != name && name.isNotEmpty) ||
-        (widget.product.note ?? "") != note;
+        (widget.product.note ?? "") != note ||
+        _selectedCategoryId != widget.product.categoryId;
     final categories =
         ref.watch(shoppingListUIProvider(listId)).value!.categories;
 
@@ -140,7 +182,13 @@ class _ShoppingListUpdateProductFormState
                       ))
                   .toList(),
               color: AppColors.shopping,
-              onChanged: (_) {},
+              onChanged: (categoryName) {
+                final ProductCategory category = ProductCategoryFilters.byName(
+                        list: categories, name: categoryName as String)
+                    .result
+                    .first;
+                setState(() => _selectedCategoryId = category.id);
+              },
             ),
             gapH16,
             AppTextField(
@@ -151,6 +199,73 @@ class _ShoppingListUpdateProductFormState
               onChanged: (value) => setState(() {}),
               isLoading: state.isLoading,
             ),
+            gapH16,
+            if (widget.product.photo.isEmpty)
+              AppRoundedButton(
+                onPressed: () => _takePhoto(),
+                text: "Ajouter une photo".hardcoded,
+                primaryColor: AppColors.shopping,
+                icon: Icons.add_a_photo_rounded,
+              )
+            // GestureDetector(
+            //   onTap: () {},
+            //   child: Container(
+            //     height: 300,
+            //     width: 220,
+            //     decoration: BoxDecoration(
+            //       color: AppColors.shopping,
+            //       borderRadius: BorderRadius.circular(15),
+            //     ),
+            //     child: Column(
+            //       mainAxisAlignment: MainAxisAlignment.center,
+            //       children: [
+            //         const Icon(
+            //           Icons.add_a_photo_rounded,
+            //           color: Colors.white,
+            //           size: 70,
+            //         ),
+            //         gapH20,
+            //         BodyText(
+            //           "Ajouter une\nphoto".hardcoded,
+            //           color: Colors.white,
+            //           size: 20,
+            //           isCenter: true,
+            //           isBold: true,
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // )
+            else
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  height: 300,
+                  width: 220,
+                  decoration: BoxDecoration(
+                    color: AppColors.shopping,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.add_a_photo_rounded,
+                        color: Colors.white,
+                        size: 70,
+                      ),
+                      gapH20,
+                      BodyText(
+                        "Ajouter une\nphoto".hardcoded,
+                        color: Colors.white,
+                        size: 20,
+                        isCenter: true,
+                        isBold: true,
+                      ),
+                    ],
+                  ),
+                ),
+              )
           ],
         ),
       ),

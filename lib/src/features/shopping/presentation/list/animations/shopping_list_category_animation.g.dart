@@ -7,7 +7,7 @@ part of 'shopping_list_category_animation.dart';
 // **************************************************************************
 
 String _$shoppingListCategoryAnimationHash() =>
-    r'040f2ca96ac6107e87b63b96f49ee2ae852ae81c';
+    r'c5ecc9f5216576aebfd6215492a13b616a4b7887';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -31,7 +31,7 @@ class _SystemHash {
 }
 
 abstract class _$ShoppingListCategoryAnimation
-    extends BuildlessAutoDisposeNotifier<ShoppingListCategoryAnimationValue> {
+    extends BuildlessNotifier<ShoppingListCategoryAnimationValue> {
   late final ProductCategory category;
 
   ShoppingListCategoryAnimationValue build(
@@ -84,9 +84,8 @@ class ShoppingListCategoryAnimationFamily
 }
 
 /// See also [ShoppingListCategoryAnimation].
-class ShoppingListCategoryAnimationProvider
-    extends AutoDisposeNotifierProviderImpl<ShoppingListCategoryAnimation,
-        ShoppingListCategoryAnimationValue> {
+class ShoppingListCategoryAnimationProvider extends NotifierProviderImpl<
+    ShoppingListCategoryAnimation, ShoppingListCategoryAnimationValue> {
   /// See also [ShoppingListCategoryAnimation].
   ShoppingListCategoryAnimationProvider(
     ProductCategory category,
@@ -142,7 +141,7 @@ class ShoppingListCategoryAnimationProvider
   }
 
   @override
-  AutoDisposeNotifierProviderElement<ShoppingListCategoryAnimation,
+  NotifierProviderElement<ShoppingListCategoryAnimation,
       ShoppingListCategoryAnimationValue> createElement() {
     return _ShoppingListCategoryAnimationProviderElement(this);
   }
@@ -163,13 +162,13 @@ class ShoppingListCategoryAnimationProvider
 }
 
 mixin ShoppingListCategoryAnimationRef
-    on AutoDisposeNotifierProviderRef<ShoppingListCategoryAnimationValue> {
+    on NotifierProviderRef<ShoppingListCategoryAnimationValue> {
   /// The parameter `category` of this provider.
   ProductCategory get category;
 }
 
 class _ShoppingListCategoryAnimationProviderElement
-    extends AutoDisposeNotifierProviderElement<ShoppingListCategoryAnimation,
+    extends NotifierProviderElement<ShoppingListCategoryAnimation,
         ShoppingListCategoryAnimationValue>
     with ShoppingListCategoryAnimationRef {
   _ShoppingListCategoryAnimationProviderElement(super.provider);

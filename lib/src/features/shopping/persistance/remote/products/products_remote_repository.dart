@@ -64,9 +64,31 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
   }
 
   @override
-  Future<void> updateProduct(Product product) {
-    // TODO: implement updateProduct
-    throw UnimplementedError();
+  Future<void> updateProduct(Product product) async {
+    try {
+      //* On désérialises la liste de course
+      final data = <String, dynamic>{
+        'name': product.name,
+        'categoryId': product.categoryId,
+        'note': product.note,
+        //'photo': product.photo,
+        //'position': category.position,
+        'lastUpdate': product.lastUpdate,
+      };
+
+      //* On l'envoie en DB
+      await _ref.read(remoteDbProvider).updateData(
+            collection: _collection,
+            parentDocumentID: _ref.read(shoppingListOpenedIdProvider),
+            subCollection: _subCollection,
+            documentID: product.id,
+            data: data,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
   }
 
   @override

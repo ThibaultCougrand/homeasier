@@ -13,7 +13,7 @@ _$_Product _$$_ProductFromJson(Map<String, dynamic> json) => _$_Product(
       isArchived: json['isArchived'] as bool,
       categoryId: json['categoryId'] as String,
       note: json['note'] as String?,
-      photo: json['photo'] as String?,
+      photo: json['photo'] as String? ?? "",
       lastUpdate: DateTime.parse(json['lastUpdate'] as String),
     );
 

@@ -13,7 +13,7 @@ class Product with _$Product {
     required bool isArchived,
     required String categoryId,
     String? note,
-    String? photo,
+    @Default("") String photo,
     required DateTime lastUpdate,
   }) = _Product;
 
