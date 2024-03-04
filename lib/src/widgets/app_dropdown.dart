@@ -27,6 +27,7 @@ class AppDropdown extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       child: DropdownButtonFormField(
+        borderRadius: BorderRadius.circular(20),
         isExpanded: true,
         icon: Icon(Icons.keyboard_arrow_down, color: color),
         //style: GoogleFonts.nunito(color: AppColors.darkBlue, fontSize: 16),
