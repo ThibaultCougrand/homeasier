@@ -12,7 +12,7 @@ part of 'image_picker_exception.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ImagePickerException {
@@ -76,30 +76,30 @@ class _$ImagePickerExceptionCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$_NoPhotoTakenCopyWith<$Res> {
-  factory _$$_NoPhotoTakenCopyWith(
-          _$_NoPhotoTaken value, $Res Function(_$_NoPhotoTaken) then) =
-      __$$_NoPhotoTakenCopyWithImpl<$Res>;
+abstract class _$$NoPhotoTakenImplCopyWith<$Res> {
+  factory _$$NoPhotoTakenImplCopyWith(
+          _$NoPhotoTakenImpl value, $Res Function(_$NoPhotoTakenImpl) then) =
+      __$$NoPhotoTakenImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_NoPhotoTakenCopyWithImpl<$Res>
-    extends _$ImagePickerExceptionCopyWithImpl<$Res, _$_NoPhotoTaken>
-    implements _$$_NoPhotoTakenCopyWith<$Res> {
-  __$$_NoPhotoTakenCopyWithImpl(
-      _$_NoPhotoTaken _value, $Res Function(_$_NoPhotoTaken) _then)
+class __$$NoPhotoTakenImplCopyWithImpl<$Res>
+    extends _$ImagePickerExceptionCopyWithImpl<$Res, _$NoPhotoTakenImpl>
+    implements _$$NoPhotoTakenImplCopyWith<$Res> {
+  __$$NoPhotoTakenImplCopyWithImpl(
+      _$NoPhotoTakenImpl _value, $Res Function(_$NoPhotoTakenImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_NoPhotoTaken extends _NoPhotoTaken {
-  _$_NoPhotoTaken() : super._();
+class _$NoPhotoTakenImpl extends _NoPhotoTaken {
+  _$NoPhotoTakenImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_NoPhotoTaken);
+        (other.runtimeType == runtimeType && other is _$NoPhotoTakenImpl);
   }
 
   @override
@@ -169,35 +169,35 @@ class _$_NoPhotoTaken extends _NoPhotoTaken {
 }
 
 abstract class _NoPhotoTaken extends ImagePickerException {
-  factory _NoPhotoTaken() = _$_NoPhotoTaken;
+  factory _NoPhotoTaken() = _$NoPhotoTakenImpl;
   _NoPhotoTaken._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_NoPhotoPickedCopyWith<$Res> {
-  factory _$$_NoPhotoPickedCopyWith(
-          _$_NoPhotoPicked value, $Res Function(_$_NoPhotoPicked) then) =
-      __$$_NoPhotoPickedCopyWithImpl<$Res>;
+abstract class _$$NoPhotoPickedImplCopyWith<$Res> {
+  factory _$$NoPhotoPickedImplCopyWith(
+          _$NoPhotoPickedImpl value, $Res Function(_$NoPhotoPickedImpl) then) =
+      __$$NoPhotoPickedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_NoPhotoPickedCopyWithImpl<$Res>
-    extends _$ImagePickerExceptionCopyWithImpl<$Res, _$_NoPhotoPicked>
-    implements _$$_NoPhotoPickedCopyWith<$Res> {
-  __$$_NoPhotoPickedCopyWithImpl(
-      _$_NoPhotoPicked _value, $Res Function(_$_NoPhotoPicked) _then)
+class __$$NoPhotoPickedImplCopyWithImpl<$Res>
+    extends _$ImagePickerExceptionCopyWithImpl<$Res, _$NoPhotoPickedImpl>
+    implements _$$NoPhotoPickedImplCopyWith<$Res> {
+  __$$NoPhotoPickedImplCopyWithImpl(
+      _$NoPhotoPickedImpl _value, $Res Function(_$NoPhotoPickedImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_NoPhotoPicked extends _NoPhotoPicked {
-  _$_NoPhotoPicked() : super._();
+class _$NoPhotoPickedImpl extends _NoPhotoPicked {
+  _$NoPhotoPickedImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_NoPhotoPicked);
+        (other.runtimeType == runtimeType && other is _$NoPhotoPickedImpl);
   }
 
   @override
@@ -267,6 +267,6 @@ class _$_NoPhotoPicked extends _NoPhotoPicked {
 }
 
 abstract class _NoPhotoPicked extends ImagePickerException {
-  factory _NoPhotoPicked() = _$_NoPhotoPicked;
+  factory _NoPhotoPicked() = _$NoPhotoPickedImpl;
   _NoPhotoPicked._() : super._();
 }

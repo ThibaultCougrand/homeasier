@@ -9,6 +9,7 @@
 ## Lignes de commandes
 
 dart run build_runner watch
+ollama run mistral
 
 ## Todo
 

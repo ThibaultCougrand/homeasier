@@ -6,8 +6,8 @@ part of 'shopping_list.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_ShoppingList _$$_ShoppingListFromJson(Map<String, dynamic> json) =>
-    _$_ShoppingList(
+_$ShoppingListImpl _$$ShoppingListImplFromJson(Map<String, dynamic> json) =>
+    _$ShoppingListImpl(
       id: json['id'] as String? ?? "",
       name: json['name'] as String,
       position: (json['position'] as num).toDouble(),
@@ -18,7 +18,7 @@ _$_ShoppingList _$$_ShoppingListFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$$_ShoppingListToJson(_$_ShoppingList instance) =>
+Map<String, dynamic> _$$ShoppingListImplToJson(_$ShoppingListImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,

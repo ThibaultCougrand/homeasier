@@ -12,7 +12,7 @@ part of 'post_it.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 PostIt _$PostItFromJson(Map<String, dynamic> json) {
   return _PostIt.fromJson(json);
@@ -89,9 +89,10 @@ class _$PostItCopyWithImpl<$Res, $Val extends PostIt>
 }
 
 /// @nodoc
-abstract class _$$_PostItCopyWith<$Res> implements $PostItCopyWith<$Res> {
-  factory _$$_PostItCopyWith(_$_PostIt value, $Res Function(_$_PostIt) then) =
-      __$$_PostItCopyWithImpl<$Res>;
+abstract class _$$PostItImplCopyWith<$Res> implements $PostItCopyWith<$Res> {
+  factory _$$PostItImplCopyWith(
+          _$PostItImpl value, $Res Function(_$PostItImpl) then) =
+      __$$PostItImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -103,10 +104,11 @@ abstract class _$$_PostItCopyWith<$Res> implements $PostItCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$_PostItCopyWithImpl<$Res>
-    extends _$PostItCopyWithImpl<$Res, _$_PostIt>
-    implements _$$_PostItCopyWith<$Res> {
-  __$$_PostItCopyWithImpl(_$_PostIt _value, $Res Function(_$_PostIt) _then)
+class __$$PostItImplCopyWithImpl<$Res>
+    extends _$PostItCopyWithImpl<$Res, _$PostItImpl>
+    implements _$$PostItImplCopyWith<$Res> {
+  __$$PostItImplCopyWithImpl(
+      _$PostItImpl _value, $Res Function(_$PostItImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -118,7 +120,7 @@ class __$$_PostItCopyWithImpl<$Res>
     Object? lastUpdate = null,
     Object? parentId = null,
   }) {
-    return _then(_$_PostIt(
+    return _then(_$PostItImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -145,16 +147,16 @@ class __$$_PostItCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$_PostIt implements _PostIt {
-  _$_PostIt(
+class _$PostItImpl implements _PostIt {
+  _$PostItImpl(
       {this.id = "",
       required this.text,
       required this.author,
       required this.lastUpdate,
       required this.parentId});
 
-  factory _$_PostIt.fromJson(Map<String, dynamic> json) =>
-      _$$_PostItFromJson(json);
+  factory _$PostItImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PostItImplFromJson(json);
 
   @override
   @JsonKey()
@@ -174,10 +176,10 @@ class _$_PostIt implements _PostIt {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_PostIt &&
+            other is _$PostItImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.text, text) || other.text == text) &&
             (identical(other.author, author) || other.author == author) &&
@@ -195,12 +197,12 @@ class _$_PostIt implements _PostIt {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_PostItCopyWith<_$_PostIt> get copyWith =>
-      __$$_PostItCopyWithImpl<_$_PostIt>(this, _$identity);
+  _$$PostItImplCopyWith<_$PostItImpl> get copyWith =>
+      __$$PostItImplCopyWithImpl<_$PostItImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$_PostItToJson(
+    return _$$PostItImplToJson(
       this,
     );
   }
@@ -212,9 +214,9 @@ abstract class _PostIt implements PostIt {
       required final String text,
       required final String author,
       required final DateTime lastUpdate,
-      required final String parentId}) = _$_PostIt;
+      required final String parentId}) = _$PostItImpl;
 
-  factory _PostIt.fromJson(Map<String, dynamic> json) = _$_PostIt.fromJson;
+  factory _PostIt.fromJson(Map<String, dynamic> json) = _$PostItImpl.fromJson;
 
   @override
   String get id;
@@ -228,6 +230,6 @@ abstract class _PostIt implements PostIt {
   String get parentId;
   @override
   @JsonKey(ignore: true)
-  _$$_PostItCopyWith<_$_PostIt> get copyWith =>
+  _$$PostItImplCopyWith<_$PostItImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

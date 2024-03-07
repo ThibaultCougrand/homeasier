@@ -6,7 +6,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'i_storage.g.dart';
 
 abstract class IStorage {
-  Future<void> getImage(String path);
   Future<String> setImage(String path, File image);
   Future<void> deleteImage(String path);
 }

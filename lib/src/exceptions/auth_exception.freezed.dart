@@ -12,7 +12,7 @@ part of 'auth_exception.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$AuthException {
@@ -169,30 +169,30 @@ class _$AuthExceptionCopyWithImpl<$Res, $Val extends AuthException>
 }
 
 /// @nodoc
-abstract class _$$_EmailAlreadyInUseCopyWith<$Res> {
-  factory _$$_EmailAlreadyInUseCopyWith(_$_EmailAlreadyInUse value,
-          $Res Function(_$_EmailAlreadyInUse) then) =
-      __$$_EmailAlreadyInUseCopyWithImpl<$Res>;
+abstract class _$$EmailAlreadyInUseImplCopyWith<$Res> {
+  factory _$$EmailAlreadyInUseImplCopyWith(_$EmailAlreadyInUseImpl value,
+          $Res Function(_$EmailAlreadyInUseImpl) then) =
+      __$$EmailAlreadyInUseImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_EmailAlreadyInUseCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_EmailAlreadyInUse>
-    implements _$$_EmailAlreadyInUseCopyWith<$Res> {
-  __$$_EmailAlreadyInUseCopyWithImpl(
-      _$_EmailAlreadyInUse _value, $Res Function(_$_EmailAlreadyInUse) _then)
+class __$$EmailAlreadyInUseImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$EmailAlreadyInUseImpl>
+    implements _$$EmailAlreadyInUseImplCopyWith<$Res> {
+  __$$EmailAlreadyInUseImplCopyWithImpl(_$EmailAlreadyInUseImpl _value,
+      $Res Function(_$EmailAlreadyInUseImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
-  _$_EmailAlreadyInUse() : super._();
+class _$EmailAlreadyInUseImpl extends _EmailAlreadyInUse {
+  _$EmailAlreadyInUseImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_EmailAlreadyInUse);
+        (other.runtimeType == runtimeType && other is _$EmailAlreadyInUseImpl);
   }
 
   @override
@@ -356,36 +356,38 @@ class _$_EmailAlreadyInUse extends _EmailAlreadyInUse {
 }
 
 abstract class _EmailAlreadyInUse extends AuthException {
-  factory _EmailAlreadyInUse() = _$_EmailAlreadyInUse;
+  factory _EmailAlreadyInUse() = _$EmailAlreadyInUseImpl;
   _EmailAlreadyInUse._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_CredentialAlreadyInUseCopyWith<$Res> {
-  factory _$$_CredentialAlreadyInUseCopyWith(_$_CredentialAlreadyInUse value,
-          $Res Function(_$_CredentialAlreadyInUse) then) =
-      __$$_CredentialAlreadyInUseCopyWithImpl<$Res>;
+abstract class _$$CredentialAlreadyInUseImplCopyWith<$Res> {
+  factory _$$CredentialAlreadyInUseImplCopyWith(
+          _$CredentialAlreadyInUseImpl value,
+          $Res Function(_$CredentialAlreadyInUseImpl) then) =
+      __$$CredentialAlreadyInUseImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_CredentialAlreadyInUseCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_CredentialAlreadyInUse>
-    implements _$$_CredentialAlreadyInUseCopyWith<$Res> {
-  __$$_CredentialAlreadyInUseCopyWithImpl(_$_CredentialAlreadyInUse _value,
-      $Res Function(_$_CredentialAlreadyInUse) _then)
+class __$$CredentialAlreadyInUseImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$CredentialAlreadyInUseImpl>
+    implements _$$CredentialAlreadyInUseImplCopyWith<$Res> {
+  __$$CredentialAlreadyInUseImplCopyWithImpl(
+      _$CredentialAlreadyInUseImpl _value,
+      $Res Function(_$CredentialAlreadyInUseImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
-  _$_CredentialAlreadyInUse() : super._();
+class _$CredentialAlreadyInUseImpl extends _CredentialAlreadyInUse {
+  _$CredentialAlreadyInUseImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_CredentialAlreadyInUse);
+            other is _$CredentialAlreadyInUseImpl);
   }
 
   @override
@@ -549,35 +551,35 @@ class _$_CredentialAlreadyInUse extends _CredentialAlreadyInUse {
 }
 
 abstract class _CredentialAlreadyInUse extends AuthException {
-  factory _CredentialAlreadyInUse() = _$_CredentialAlreadyInUse;
+  factory _CredentialAlreadyInUse() = _$CredentialAlreadyInUseImpl;
   _CredentialAlreadyInUse._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_InvalidEmailCopyWith<$Res> {
-  factory _$$_InvalidEmailCopyWith(
-          _$_InvalidEmail value, $Res Function(_$_InvalidEmail) then) =
-      __$$_InvalidEmailCopyWithImpl<$Res>;
+abstract class _$$InvalidEmailImplCopyWith<$Res> {
+  factory _$$InvalidEmailImplCopyWith(
+          _$InvalidEmailImpl value, $Res Function(_$InvalidEmailImpl) then) =
+      __$$InvalidEmailImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_InvalidEmailCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_InvalidEmail>
-    implements _$$_InvalidEmailCopyWith<$Res> {
-  __$$_InvalidEmailCopyWithImpl(
-      _$_InvalidEmail _value, $Res Function(_$_InvalidEmail) _then)
+class __$$InvalidEmailImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$InvalidEmailImpl>
+    implements _$$InvalidEmailImplCopyWith<$Res> {
+  __$$InvalidEmailImplCopyWithImpl(
+      _$InvalidEmailImpl _value, $Res Function(_$InvalidEmailImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_InvalidEmail extends _InvalidEmail {
-  _$_InvalidEmail() : super._();
+class _$InvalidEmailImpl extends _InvalidEmail {
+  _$InvalidEmailImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_InvalidEmail);
+        (other.runtimeType == runtimeType && other is _$InvalidEmailImpl);
   }
 
   @override
@@ -741,35 +743,35 @@ class _$_InvalidEmail extends _InvalidEmail {
 }
 
 abstract class _InvalidEmail extends AuthException {
-  factory _InvalidEmail() = _$_InvalidEmail;
+  factory _InvalidEmail() = _$InvalidEmailImpl;
   _InvalidEmail._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_UserDisabledCopyWith<$Res> {
-  factory _$$_UserDisabledCopyWith(
-          _$_UserDisabled value, $Res Function(_$_UserDisabled) then) =
-      __$$_UserDisabledCopyWithImpl<$Res>;
+abstract class _$$UserDisabledImplCopyWith<$Res> {
+  factory _$$UserDisabledImplCopyWith(
+          _$UserDisabledImpl value, $Res Function(_$UserDisabledImpl) then) =
+      __$$UserDisabledImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UserDisabledCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserDisabled>
-    implements _$$_UserDisabledCopyWith<$Res> {
-  __$$_UserDisabledCopyWithImpl(
-      _$_UserDisabled _value, $Res Function(_$_UserDisabled) _then)
+class __$$UserDisabledImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$UserDisabledImpl>
+    implements _$$UserDisabledImplCopyWith<$Res> {
+  __$$UserDisabledImplCopyWithImpl(
+      _$UserDisabledImpl _value, $Res Function(_$UserDisabledImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_UserDisabled extends _UserDisabled {
-  _$_UserDisabled() : super._();
+class _$UserDisabledImpl extends _UserDisabled {
+  _$UserDisabledImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_UserDisabled);
+        (other.runtimeType == runtimeType && other is _$UserDisabledImpl);
   }
 
   @override
@@ -933,35 +935,35 @@ class _$_UserDisabled extends _UserDisabled {
 }
 
 abstract class _UserDisabled extends AuthException {
-  factory _UserDisabled() = _$_UserDisabled;
+  factory _UserDisabled() = _$UserDisabledImpl;
   _UserDisabled._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_UserNotFoundCopyWith<$Res> {
-  factory _$$_UserNotFoundCopyWith(
-          _$_UserNotFound value, $Res Function(_$_UserNotFound) then) =
-      __$$_UserNotFoundCopyWithImpl<$Res>;
+abstract class _$$UserNotFoundImplCopyWith<$Res> {
+  factory _$$UserNotFoundImplCopyWith(
+          _$UserNotFoundImpl value, $Res Function(_$UserNotFoundImpl) then) =
+      __$$UserNotFoundImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UserNotFoundCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserNotFound>
-    implements _$$_UserNotFoundCopyWith<$Res> {
-  __$$_UserNotFoundCopyWithImpl(
-      _$_UserNotFound _value, $Res Function(_$_UserNotFound) _then)
+class __$$UserNotFoundImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$UserNotFoundImpl>
+    implements _$$UserNotFoundImplCopyWith<$Res> {
+  __$$UserNotFoundImplCopyWithImpl(
+      _$UserNotFoundImpl _value, $Res Function(_$UserNotFoundImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_UserNotFound extends _UserNotFound {
-  _$_UserNotFound() : super._();
+class _$UserNotFoundImpl extends _UserNotFound {
+  _$UserNotFoundImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_UserNotFound);
+        (other.runtimeType == runtimeType && other is _$UserNotFoundImpl);
   }
 
   @override
@@ -1125,35 +1127,35 @@ class _$_UserNotFound extends _UserNotFound {
 }
 
 abstract class _UserNotFound extends AuthException {
-  factory _UserNotFound() = _$_UserNotFound;
+  factory _UserNotFound() = _$UserNotFoundImpl;
   _UserNotFound._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_WrongPasswordCopyWith<$Res> {
-  factory _$$_WrongPasswordCopyWith(
-          _$_WrongPassword value, $Res Function(_$_WrongPassword) then) =
-      __$$_WrongPasswordCopyWithImpl<$Res>;
+abstract class _$$WrongPasswordImplCopyWith<$Res> {
+  factory _$$WrongPasswordImplCopyWith(
+          _$WrongPasswordImpl value, $Res Function(_$WrongPasswordImpl) then) =
+      __$$WrongPasswordImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_WrongPasswordCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_WrongPassword>
-    implements _$$_WrongPasswordCopyWith<$Res> {
-  __$$_WrongPasswordCopyWithImpl(
-      _$_WrongPassword _value, $Res Function(_$_WrongPassword) _then)
+class __$$WrongPasswordImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$WrongPasswordImpl>
+    implements _$$WrongPasswordImplCopyWith<$Res> {
+  __$$WrongPasswordImplCopyWithImpl(
+      _$WrongPasswordImpl _value, $Res Function(_$WrongPasswordImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_WrongPassword extends _WrongPassword {
-  _$_WrongPassword() : super._();
+class _$WrongPasswordImpl extends _WrongPassword {
+  _$WrongPasswordImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_WrongPassword);
+        (other.runtimeType == runtimeType && other is _$WrongPasswordImpl);
   }
 
   @override
@@ -1317,35 +1319,36 @@ class _$_WrongPassword extends _WrongPassword {
 }
 
 abstract class _WrongPassword extends AuthException {
-  factory _WrongPassword() = _$_WrongPassword;
+  factory _WrongPassword() = _$WrongPasswordImpl;
   _WrongPassword._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_OperationNotAllowedCopyWith<$Res> {
-  factory _$$_OperationNotAllowedCopyWith(_$_OperationNotAllowed value,
-          $Res Function(_$_OperationNotAllowed) then) =
-      __$$_OperationNotAllowedCopyWithImpl<$Res>;
+abstract class _$$OperationNotAllowedImplCopyWith<$Res> {
+  factory _$$OperationNotAllowedImplCopyWith(_$OperationNotAllowedImpl value,
+          $Res Function(_$OperationNotAllowedImpl) then) =
+      __$$OperationNotAllowedImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_OperationNotAllowedCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_OperationNotAllowed>
-    implements _$$_OperationNotAllowedCopyWith<$Res> {
-  __$$_OperationNotAllowedCopyWithImpl(_$_OperationNotAllowed _value,
-      $Res Function(_$_OperationNotAllowed) _then)
+class __$$OperationNotAllowedImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$OperationNotAllowedImpl>
+    implements _$$OperationNotAllowedImplCopyWith<$Res> {
+  __$$OperationNotAllowedImplCopyWithImpl(_$OperationNotAllowedImpl _value,
+      $Res Function(_$OperationNotAllowedImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_OperationNotAllowed extends _OperationNotAllowed {
-  _$_OperationNotAllowed() : super._();
+class _$OperationNotAllowedImpl extends _OperationNotAllowed {
+  _$OperationNotAllowedImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_OperationNotAllowed);
+        (other.runtimeType == runtimeType &&
+            other is _$OperationNotAllowedImpl);
   }
 
   @override
@@ -1509,35 +1512,35 @@ class _$_OperationNotAllowed extends _OperationNotAllowed {
 }
 
 abstract class _OperationNotAllowed extends AuthException {
-  factory _OperationNotAllowed() = _$_OperationNotAllowed;
+  factory _OperationNotAllowed() = _$OperationNotAllowedImpl;
   _OperationNotAllowed._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_WeakPasswordCopyWith<$Res> {
-  factory _$$_WeakPasswordCopyWith(
-          _$_WeakPassword value, $Res Function(_$_WeakPassword) then) =
-      __$$_WeakPasswordCopyWithImpl<$Res>;
+abstract class _$$WeakPasswordImplCopyWith<$Res> {
+  factory _$$WeakPasswordImplCopyWith(
+          _$WeakPasswordImpl value, $Res Function(_$WeakPasswordImpl) then) =
+      __$$WeakPasswordImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_WeakPasswordCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_WeakPassword>
-    implements _$$_WeakPasswordCopyWith<$Res> {
-  __$$_WeakPasswordCopyWithImpl(
-      _$_WeakPassword _value, $Res Function(_$_WeakPassword) _then)
+class __$$WeakPasswordImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$WeakPasswordImpl>
+    implements _$$WeakPasswordImplCopyWith<$Res> {
+  __$$WeakPasswordImplCopyWithImpl(
+      _$WeakPasswordImpl _value, $Res Function(_$WeakPasswordImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_WeakPassword extends _WeakPassword {
-  _$_WeakPassword() : super._();
+class _$WeakPasswordImpl extends _WeakPassword {
+  _$WeakPasswordImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_WeakPassword);
+        (other.runtimeType == runtimeType && other is _$WeakPasswordImpl);
   }
 
   @override
@@ -1701,40 +1704,40 @@ class _$_WeakPassword extends _WeakPassword {
 }
 
 abstract class _WeakPassword extends AuthException {
-  factory _WeakPassword() = _$_WeakPassword;
+  factory _WeakPassword() = _$WeakPasswordImpl;
   _WeakPassword._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_AccountExistsWithDifferentCredentialCopyWith<$Res> {
-  factory _$$_AccountExistsWithDifferentCredentialCopyWith(
-          _$_AccountExistsWithDifferentCredential value,
-          $Res Function(_$_AccountExistsWithDifferentCredential) then) =
-      __$$_AccountExistsWithDifferentCredentialCopyWithImpl<$Res>;
+abstract class _$$AccountExistsWithDifferentCredentialImplCopyWith<$Res> {
+  factory _$$AccountExistsWithDifferentCredentialImplCopyWith(
+          _$AccountExistsWithDifferentCredentialImpl value,
+          $Res Function(_$AccountExistsWithDifferentCredentialImpl) then) =
+      __$$AccountExistsWithDifferentCredentialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_AccountExistsWithDifferentCredentialCopyWithImpl<$Res>
+class __$$AccountExistsWithDifferentCredentialImplCopyWithImpl<$Res>
     extends _$AuthExceptionCopyWithImpl<$Res,
-        _$_AccountExistsWithDifferentCredential>
-    implements _$$_AccountExistsWithDifferentCredentialCopyWith<$Res> {
-  __$$_AccountExistsWithDifferentCredentialCopyWithImpl(
-      _$_AccountExistsWithDifferentCredential _value,
-      $Res Function(_$_AccountExistsWithDifferentCredential) _then)
+        _$AccountExistsWithDifferentCredentialImpl>
+    implements _$$AccountExistsWithDifferentCredentialImplCopyWith<$Res> {
+  __$$AccountExistsWithDifferentCredentialImplCopyWithImpl(
+      _$AccountExistsWithDifferentCredentialImpl _value,
+      $Res Function(_$AccountExistsWithDifferentCredentialImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_AccountExistsWithDifferentCredential
+class _$AccountExistsWithDifferentCredentialImpl
     extends _AccountExistsWithDifferentCredential {
-  _$_AccountExistsWithDifferentCredential() : super._();
+  _$AccountExistsWithDifferentCredentialImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_AccountExistsWithDifferentCredential);
+            other is _$AccountExistsWithDifferentCredentialImpl);
   }
 
   @override
@@ -1899,35 +1902,35 @@ class _$_AccountExistsWithDifferentCredential
 
 abstract class _AccountExistsWithDifferentCredential extends AuthException {
   factory _AccountExistsWithDifferentCredential() =
-      _$_AccountExistsWithDifferentCredential;
+      _$AccountExistsWithDifferentCredentialImpl;
   _AccountExistsWithDifferentCredential._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_InvalidCredentialCopyWith<$Res> {
-  factory _$$_InvalidCredentialCopyWith(_$_InvalidCredential value,
-          $Res Function(_$_InvalidCredential) then) =
-      __$$_InvalidCredentialCopyWithImpl<$Res>;
+abstract class _$$InvalidCredentialImplCopyWith<$Res> {
+  factory _$$InvalidCredentialImplCopyWith(_$InvalidCredentialImpl value,
+          $Res Function(_$InvalidCredentialImpl) then) =
+      __$$InvalidCredentialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_InvalidCredentialCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_InvalidCredential>
-    implements _$$_InvalidCredentialCopyWith<$Res> {
-  __$$_InvalidCredentialCopyWithImpl(
-      _$_InvalidCredential _value, $Res Function(_$_InvalidCredential) _then)
+class __$$InvalidCredentialImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$InvalidCredentialImpl>
+    implements _$$InvalidCredentialImplCopyWith<$Res> {
+  __$$InvalidCredentialImplCopyWithImpl(_$InvalidCredentialImpl _value,
+      $Res Function(_$InvalidCredentialImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_InvalidCredential extends _InvalidCredential {
-  _$_InvalidCredential() : super._();
+class _$InvalidCredentialImpl extends _InvalidCredential {
+  _$InvalidCredentialImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_InvalidCredential);
+        (other.runtimeType == runtimeType && other is _$InvalidCredentialImpl);
   }
 
   @override
@@ -2091,35 +2094,35 @@ class _$_InvalidCredential extends _InvalidCredential {
 }
 
 abstract class _InvalidCredential extends AuthException {
-  factory _InvalidCredential() = _$_InvalidCredential;
+  factory _InvalidCredential() = _$InvalidCredentialImpl;
   _InvalidCredential._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_TooManyRequestsCopyWith<$Res> {
-  factory _$$_TooManyRequestsCopyWith(
-          _$_TooManyRequests value, $Res Function(_$_TooManyRequests) then) =
-      __$$_TooManyRequestsCopyWithImpl<$Res>;
+abstract class _$$TooManyRequestsImplCopyWith<$Res> {
+  factory _$$TooManyRequestsImplCopyWith(_$TooManyRequestsImpl value,
+          $Res Function(_$TooManyRequestsImpl) then) =
+      __$$TooManyRequestsImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_TooManyRequestsCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_TooManyRequests>
-    implements _$$_TooManyRequestsCopyWith<$Res> {
-  __$$_TooManyRequestsCopyWithImpl(
-      _$_TooManyRequests _value, $Res Function(_$_TooManyRequests) _then)
+class __$$TooManyRequestsImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$TooManyRequestsImpl>
+    implements _$$TooManyRequestsImplCopyWith<$Res> {
+  __$$TooManyRequestsImplCopyWithImpl(
+      _$TooManyRequestsImpl _value, $Res Function(_$TooManyRequestsImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_TooManyRequests extends _TooManyRequests {
-  _$_TooManyRequests() : super._();
+class _$TooManyRequestsImpl extends _TooManyRequests {
+  _$TooManyRequestsImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_TooManyRequests);
+        (other.runtimeType == runtimeType && other is _$TooManyRequestsImpl);
   }
 
   @override
@@ -2283,35 +2286,35 @@ class _$_TooManyRequests extends _TooManyRequests {
 }
 
 abstract class _TooManyRequests extends AuthException {
-  factory _TooManyRequests() = _$_TooManyRequests;
+  factory _TooManyRequests() = _$TooManyRequestsImpl;
   _TooManyRequests._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_GoogleExitCopyWith<$Res> {
-  factory _$$_GoogleExitCopyWith(
-          _$_GoogleExit value, $Res Function(_$_GoogleExit) then) =
-      __$$_GoogleExitCopyWithImpl<$Res>;
+abstract class _$$GoogleExitImplCopyWith<$Res> {
+  factory _$$GoogleExitImplCopyWith(
+          _$GoogleExitImpl value, $Res Function(_$GoogleExitImpl) then) =
+      __$$GoogleExitImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_GoogleExitCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_GoogleExit>
-    implements _$$_GoogleExitCopyWith<$Res> {
-  __$$_GoogleExitCopyWithImpl(
-      _$_GoogleExit _value, $Res Function(_$_GoogleExit) _then)
+class __$$GoogleExitImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$GoogleExitImpl>
+    implements _$$GoogleExitImplCopyWith<$Res> {
+  __$$GoogleExitImplCopyWithImpl(
+      _$GoogleExitImpl _value, $Res Function(_$GoogleExitImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_GoogleExit extends _GoogleExit {
-  _$_GoogleExit() : super._();
+class _$GoogleExitImpl extends _GoogleExit {
+  _$GoogleExitImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_GoogleExit);
+        (other.runtimeType == runtimeType && other is _$GoogleExitImpl);
   }
 
   @override
@@ -2475,35 +2478,35 @@ class _$_GoogleExit extends _GoogleExit {
 }
 
 abstract class _GoogleExit extends AuthException {
-  factory _GoogleExit() = _$_GoogleExit;
+  factory _GoogleExit() = _$GoogleExitImpl;
   _GoogleExit._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_GoogleErrorCopyWith<$Res> {
-  factory _$$_GoogleErrorCopyWith(
-          _$_GoogleError value, $Res Function(_$_GoogleError) then) =
-      __$$_GoogleErrorCopyWithImpl<$Res>;
+abstract class _$$GoogleErrorImplCopyWith<$Res> {
+  factory _$$GoogleErrorImplCopyWith(
+          _$GoogleErrorImpl value, $Res Function(_$GoogleErrorImpl) then) =
+      __$$GoogleErrorImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_GoogleErrorCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_GoogleError>
-    implements _$$_GoogleErrorCopyWith<$Res> {
-  __$$_GoogleErrorCopyWithImpl(
-      _$_GoogleError _value, $Res Function(_$_GoogleError) _then)
+class __$$GoogleErrorImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$GoogleErrorImpl>
+    implements _$$GoogleErrorImplCopyWith<$Res> {
+  __$$GoogleErrorImplCopyWithImpl(
+      _$GoogleErrorImpl _value, $Res Function(_$GoogleErrorImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_GoogleError extends _GoogleError {
-  _$_GoogleError() : super._();
+class _$GoogleErrorImpl extends _GoogleError {
+  _$GoogleErrorImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_GoogleError);
+        (other.runtimeType == runtimeType && other is _$GoogleErrorImpl);
   }
 
   @override
@@ -2667,35 +2670,36 @@ class _$_GoogleError extends _GoogleError {
 }
 
 abstract class _GoogleError extends AuthException {
-  factory _GoogleError() = _$_GoogleError;
+  factory _GoogleError() = _$GoogleErrorImpl;
   _GoogleError._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_RequiresRecentLoginCopyWith<$Res> {
-  factory _$$_RequiresRecentLoginCopyWith(_$_RequiresRecentLogin value,
-          $Res Function(_$_RequiresRecentLogin) then) =
-      __$$_RequiresRecentLoginCopyWithImpl<$Res>;
+abstract class _$$RequiresRecentLoginImplCopyWith<$Res> {
+  factory _$$RequiresRecentLoginImplCopyWith(_$RequiresRecentLoginImpl value,
+          $Res Function(_$RequiresRecentLoginImpl) then) =
+      __$$RequiresRecentLoginImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_RequiresRecentLoginCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_RequiresRecentLogin>
-    implements _$$_RequiresRecentLoginCopyWith<$Res> {
-  __$$_RequiresRecentLoginCopyWithImpl(_$_RequiresRecentLogin _value,
-      $Res Function(_$_RequiresRecentLogin) _then)
+class __$$RequiresRecentLoginImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res, _$RequiresRecentLoginImpl>
+    implements _$$RequiresRecentLoginImplCopyWith<$Res> {
+  __$$RequiresRecentLoginImplCopyWithImpl(_$RequiresRecentLoginImpl _value,
+      $Res Function(_$RequiresRecentLoginImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_RequiresRecentLogin extends _RequiresRecentLogin {
-  _$_RequiresRecentLogin() : super._();
+class _$RequiresRecentLoginImpl extends _RequiresRecentLogin {
+  _$RequiresRecentLoginImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_RequiresRecentLogin);
+        (other.runtimeType == runtimeType &&
+            other is _$RequiresRecentLoginImpl);
   }
 
   @override
@@ -2859,40 +2863,40 @@ class _$_RequiresRecentLogin extends _RequiresRecentLogin {
 }
 
 abstract class _RequiresRecentLogin extends AuthException {
-  factory _RequiresRecentLogin() = _$_RequiresRecentLogin;
+  factory _RequiresRecentLogin() = _$RequiresRecentLoginImpl;
   _RequiresRecentLogin._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_ErrorDeleteUserWhenRegisterFaildCopyWith<$Res> {
-  factory _$$_ErrorDeleteUserWhenRegisterFaildCopyWith(
-          _$_ErrorDeleteUserWhenRegisterFaild value,
-          $Res Function(_$_ErrorDeleteUserWhenRegisterFaild) then) =
-      __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl<$Res>;
+abstract class _$$ErrorDeleteUserWhenRegisterFaildImplCopyWith<$Res> {
+  factory _$$ErrorDeleteUserWhenRegisterFaildImplCopyWith(
+          _$ErrorDeleteUserWhenRegisterFaildImpl value,
+          $Res Function(_$ErrorDeleteUserWhenRegisterFaildImpl) then) =
+      __$$ErrorDeleteUserWhenRegisterFaildImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl<$Res>
+class __$$ErrorDeleteUserWhenRegisterFaildImplCopyWithImpl<$Res>
     extends _$AuthExceptionCopyWithImpl<$Res,
-        _$_ErrorDeleteUserWhenRegisterFaild>
-    implements _$$_ErrorDeleteUserWhenRegisterFaildCopyWith<$Res> {
-  __$$_ErrorDeleteUserWhenRegisterFaildCopyWithImpl(
-      _$_ErrorDeleteUserWhenRegisterFaild _value,
-      $Res Function(_$_ErrorDeleteUserWhenRegisterFaild) _then)
+        _$ErrorDeleteUserWhenRegisterFaildImpl>
+    implements _$$ErrorDeleteUserWhenRegisterFaildImplCopyWith<$Res> {
+  __$$ErrorDeleteUserWhenRegisterFaildImplCopyWithImpl(
+      _$ErrorDeleteUserWhenRegisterFaildImpl _value,
+      $Res Function(_$ErrorDeleteUserWhenRegisterFaildImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_ErrorDeleteUserWhenRegisterFaild
+class _$ErrorDeleteUserWhenRegisterFaildImpl
     extends _ErrorDeleteUserWhenRegisterFaild {
-  _$_ErrorDeleteUserWhenRegisterFaild() : super._();
+  _$ErrorDeleteUserWhenRegisterFaildImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ErrorDeleteUserWhenRegisterFaild);
+            other is _$ErrorDeleteUserWhenRegisterFaildImpl);
   }
 
   @override
@@ -3057,38 +3061,39 @@ class _$_ErrorDeleteUserWhenRegisterFaild
 
 abstract class _ErrorDeleteUserWhenRegisterFaild extends AuthException {
   factory _ErrorDeleteUserWhenRegisterFaild() =
-      _$_ErrorDeleteUserWhenRegisterFaild;
+      _$ErrorDeleteUserWhenRegisterFaildImpl;
   _ErrorDeleteUserWhenRegisterFaild._() : super._();
 }
 
 /// @nodoc
-abstract class _$$_UserDeletedWhenRegisterFaildCopyWith<$Res> {
-  factory _$$_UserDeletedWhenRegisterFaildCopyWith(
-          _$_UserDeletedWhenRegisterFaild value,
-          $Res Function(_$_UserDeletedWhenRegisterFaild) then) =
-      __$$_UserDeletedWhenRegisterFaildCopyWithImpl<$Res>;
+abstract class _$$UserDeletedWhenRegisterFaildImplCopyWith<$Res> {
+  factory _$$UserDeletedWhenRegisterFaildImplCopyWith(
+          _$UserDeletedWhenRegisterFaildImpl value,
+          $Res Function(_$UserDeletedWhenRegisterFaildImpl) then) =
+      __$$UserDeletedWhenRegisterFaildImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UserDeletedWhenRegisterFaildCopyWithImpl<$Res>
-    extends _$AuthExceptionCopyWithImpl<$Res, _$_UserDeletedWhenRegisterFaild>
-    implements _$$_UserDeletedWhenRegisterFaildCopyWith<$Res> {
-  __$$_UserDeletedWhenRegisterFaildCopyWithImpl(
-      _$_UserDeletedWhenRegisterFaild _value,
-      $Res Function(_$_UserDeletedWhenRegisterFaild) _then)
+class __$$UserDeletedWhenRegisterFaildImplCopyWithImpl<$Res>
+    extends _$AuthExceptionCopyWithImpl<$Res,
+        _$UserDeletedWhenRegisterFaildImpl>
+    implements _$$UserDeletedWhenRegisterFaildImplCopyWith<$Res> {
+  __$$UserDeletedWhenRegisterFaildImplCopyWithImpl(
+      _$UserDeletedWhenRegisterFaildImpl _value,
+      $Res Function(_$UserDeletedWhenRegisterFaildImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_UserDeletedWhenRegisterFaild extends _UserDeletedWhenRegisterFaild {
-  _$_UserDeletedWhenRegisterFaild() : super._();
+class _$UserDeletedWhenRegisterFaildImpl extends _UserDeletedWhenRegisterFaild {
+  _$UserDeletedWhenRegisterFaildImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_UserDeletedWhenRegisterFaild);
+            other is _$UserDeletedWhenRegisterFaildImpl);
   }
 
   @override
@@ -3252,6 +3257,6 @@ class _$_UserDeletedWhenRegisterFaild extends _UserDeletedWhenRegisterFaild {
 }
 
 abstract class _UserDeletedWhenRegisterFaild extends AuthException {
-  factory _UserDeletedWhenRegisterFaild() = _$_UserDeletedWhenRegisterFaild;
+  factory _UserDeletedWhenRegisterFaild() = _$UserDeletedWhenRegisterFaildImpl;
   _UserDeletedWhenRegisterFaild._() : super._();
 }

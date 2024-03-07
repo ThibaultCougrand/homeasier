@@ -12,7 +12,7 @@ part of 'home_post_it_animation.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$HomePostItContainerAnimationValue {
@@ -89,12 +89,12 @@ class _$HomePostItContainerAnimationValueCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$_HomePostItContainerAnimationValueCopyWith<$Res>
+abstract class _$$HomePostItContainerAnimationValueImplCopyWith<$Res>
     implements $HomePostItContainerAnimationValueCopyWith<$Res> {
-  factory _$$_HomePostItContainerAnimationValueCopyWith(
-          _$_HomePostItContainerAnimationValue value,
-          $Res Function(_$_HomePostItContainerAnimationValue) then) =
-      __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>;
+  factory _$$HomePostItContainerAnimationValueImplCopyWith(
+          _$HomePostItContainerAnimationValueImpl value,
+          $Res Function(_$HomePostItContainerAnimationValueImpl) then) =
+      __$$HomePostItContainerAnimationValueImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -106,13 +106,13 @@ abstract class _$$_HomePostItContainerAnimationValueCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>
+class __$$HomePostItContainerAnimationValueImplCopyWithImpl<$Res>
     extends _$HomePostItContainerAnimationValueCopyWithImpl<$Res,
-        _$_HomePostItContainerAnimationValue>
-    implements _$$_HomePostItContainerAnimationValueCopyWith<$Res> {
-  __$$_HomePostItContainerAnimationValueCopyWithImpl(
-      _$_HomePostItContainerAnimationValue _value,
-      $Res Function(_$_HomePostItContainerAnimationValue) _then)
+        _$HomePostItContainerAnimationValueImpl>
+    implements _$$HomePostItContainerAnimationValueImplCopyWith<$Res> {
+  __$$HomePostItContainerAnimationValueImplCopyWithImpl(
+      _$HomePostItContainerAnimationValueImpl _value,
+      $Res Function(_$HomePostItContainerAnimationValueImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -124,7 +124,7 @@ class __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>
     Object? width = null,
     Object? duration = null,
   }) {
-    return _then(_$_HomePostItContainerAnimationValue(
+    return _then(_$HomePostItContainerAnimationValueImpl(
       onTransit: null == onTransit
           ? _value.onTransit
           : onTransit // ignore: cast_nullable_to_non_nullable
@@ -151,9 +151,9 @@ class __$$_HomePostItContainerAnimationValueCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_HomePostItContainerAnimationValue
+class _$HomePostItContainerAnimationValueImpl
     implements _HomePostItContainerAnimationValue {
-  _$_HomePostItContainerAnimationValue(
+  _$HomePostItContainerAnimationValueImpl(
       {required this.onTransit,
       required this.isOpen,
       required this.height,
@@ -178,10 +178,10 @@ class _$_HomePostItContainerAnimationValue
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_HomePostItContainerAnimationValue &&
+            other is _$HomePostItContainerAnimationValueImpl &&
             (identical(other.onTransit, onTransit) ||
                 other.onTransit == onTransit) &&
             (identical(other.isOpen, isOpen) || other.isOpen == isOpen) &&
@@ -198,10 +198,10 @@ class _$_HomePostItContainerAnimationValue
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_HomePostItContainerAnimationValueCopyWith<
-          _$_HomePostItContainerAnimationValue>
-      get copyWith => __$$_HomePostItContainerAnimationValueCopyWithImpl<
-          _$_HomePostItContainerAnimationValue>(this, _$identity);
+  _$$HomePostItContainerAnimationValueImplCopyWith<
+          _$HomePostItContainerAnimationValueImpl>
+      get copyWith => __$$HomePostItContainerAnimationValueImplCopyWithImpl<
+          _$HomePostItContainerAnimationValueImpl>(this, _$identity);
 }
 
 abstract class _HomePostItContainerAnimationValue
@@ -211,7 +211,7 @@ abstract class _HomePostItContainerAnimationValue
       required final bool isOpen,
       required final double height,
       required final double width,
-      final Duration duration}) = _$_HomePostItContainerAnimationValue;
+      final Duration duration}) = _$HomePostItContainerAnimationValueImpl;
 
   @override
   bool get onTransit;
@@ -225,7 +225,7 @@ abstract class _HomePostItContainerAnimationValue
   Duration get duration;
   @override
   @JsonKey(ignore: true)
-  _$$_HomePostItContainerAnimationValueCopyWith<
-          _$_HomePostItContainerAnimationValue>
+  _$$HomePostItContainerAnimationValueImplCopyWith<
+          _$HomePostItContainerAnimationValueImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

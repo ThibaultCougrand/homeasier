@@ -12,7 +12,7 @@ part of 'app_exception.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$AppException {
@@ -69,30 +69,30 @@ class _$AppExceptionCopyWithImpl<$Res, $Val extends AppException>
 }
 
 /// @nodoc
-abstract class _$$_UnknownErrorCopyWith<$Res> {
-  factory _$$_UnknownErrorCopyWith(
-          _$_UnknownError value, $Res Function(_$_UnknownError) then) =
-      __$$_UnknownErrorCopyWithImpl<$Res>;
+abstract class _$$UnknownErrorImplCopyWith<$Res> {
+  factory _$$UnknownErrorImplCopyWith(
+          _$UnknownErrorImpl value, $Res Function(_$UnknownErrorImpl) then) =
+      __$$UnknownErrorImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$_UnknownErrorCopyWithImpl<$Res>
-    extends _$AppExceptionCopyWithImpl<$Res, _$_UnknownError>
-    implements _$$_UnknownErrorCopyWith<$Res> {
-  __$$_UnknownErrorCopyWithImpl(
-      _$_UnknownError _value, $Res Function(_$_UnknownError) _then)
+class __$$UnknownErrorImplCopyWithImpl<$Res>
+    extends _$AppExceptionCopyWithImpl<$Res, _$UnknownErrorImpl>
+    implements _$$UnknownErrorImplCopyWith<$Res> {
+  __$$UnknownErrorImplCopyWithImpl(
+      _$UnknownErrorImpl _value, $Res Function(_$UnknownErrorImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$_UnknownError extends _UnknownError {
-  _$_UnknownError() : super._();
+class _$UnknownErrorImpl extends _UnknownError {
+  _$UnknownErrorImpl() : super._();
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$_UnknownError);
+        (other.runtimeType == runtimeType && other is _$UnknownErrorImpl);
   }
 
   @override
@@ -156,6 +156,6 @@ class _$_UnknownError extends _UnknownError {
 }
 
 abstract class _UnknownError extends AppException {
-  factory _UnknownError() = _$_UnknownError;
+  factory _UnknownError() = _$UnknownErrorImpl;
   _UnknownError._() : super._();
 }

@@ -12,7 +12,7 @@ part of 'product_filters.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ProductFilters {
@@ -107,20 +107,22 @@ class _$ProductFiltersCopyWithImpl<$Res, $Val extends ProductFilters>
 }
 
 /// @nodoc
-abstract class _$$_GetOneCopyWith<$Res>
+abstract class _$$GetOneImplCopyWith<$Res>
     implements $ProductFiltersCopyWith<$Res> {
-  factory _$$_GetOneCopyWith(_$_GetOne value, $Res Function(_$_GetOne) then) =
-      __$$_GetOneCopyWithImpl<$Res>;
+  factory _$$GetOneImplCopyWith(
+          _$GetOneImpl value, $Res Function(_$GetOneImpl) then) =
+      __$$GetOneImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Product>? list, String id});
 }
 
 /// @nodoc
-class __$$_GetOneCopyWithImpl<$Res>
-    extends _$ProductFiltersCopyWithImpl<$Res, _$_GetOne>
-    implements _$$_GetOneCopyWith<$Res> {
-  __$$_GetOneCopyWithImpl(_$_GetOne _value, $Res Function(_$_GetOne) _then)
+class __$$GetOneImplCopyWithImpl<$Res>
+    extends _$ProductFiltersCopyWithImpl<$Res, _$GetOneImpl>
+    implements _$$GetOneImplCopyWith<$Res> {
+  __$$GetOneImplCopyWithImpl(
+      _$GetOneImpl _value, $Res Function(_$GetOneImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -129,7 +131,7 @@ class __$$_GetOneCopyWithImpl<$Res>
     Object? list = freezed,
     Object? id = null,
   }) {
-    return _then(_$_GetOne(
+    return _then(_$GetOneImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -144,8 +146,8 @@ class __$$_GetOneCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_GetOne extends _GetOne {
-  _$_GetOne({final List<Product>? list, required this.id})
+class _$GetOneImpl extends _GetOne {
+  _$GetOneImpl({final List<Product>? list, required this.id})
       : _list = list,
         super._();
 
@@ -168,10 +170,10 @@ class _$_GetOne extends _GetOne {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_GetOne &&
+            other is _$GetOneImpl &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.id, id) || other.id == id));
   }
@@ -183,8 +185,8 @@ class _$_GetOne extends _GetOne {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
-      __$$_GetOneCopyWithImpl<_$_GetOne>(this, _$identity);
+  _$$GetOneImplCopyWith<_$GetOneImpl> get copyWith =>
+      __$$GetOneImplCopyWithImpl<_$GetOneImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -263,7 +265,7 @@ class _$_GetOne extends _GetOne {
 
 abstract class _GetOne extends ProductFilters {
   factory _GetOne({final List<Product>? list, required final String id}) =
-      _$_GetOne;
+      _$GetOneImpl;
   _GetOne._() : super._();
 
   @override
@@ -271,27 +273,27 @@ abstract class _GetOne extends ProductFilters {
   String get id;
   @override
   @JsonKey(ignore: true)
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
+  _$$GetOneImplCopyWith<_$GetOneImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_ByCategoryIdCopyWith<$Res>
+abstract class _$$ByCategoryIdImplCopyWith<$Res>
     implements $ProductFiltersCopyWith<$Res> {
-  factory _$$_ByCategoryIdCopyWith(
-          _$_ByCategoryId value, $Res Function(_$_ByCategoryId) then) =
-      __$$_ByCategoryIdCopyWithImpl<$Res>;
+  factory _$$ByCategoryIdImplCopyWith(
+          _$ByCategoryIdImpl value, $Res Function(_$ByCategoryIdImpl) then) =
+      __$$ByCategoryIdImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Product>? list, String id});
 }
 
 /// @nodoc
-class __$$_ByCategoryIdCopyWithImpl<$Res>
-    extends _$ProductFiltersCopyWithImpl<$Res, _$_ByCategoryId>
-    implements _$$_ByCategoryIdCopyWith<$Res> {
-  __$$_ByCategoryIdCopyWithImpl(
-      _$_ByCategoryId _value, $Res Function(_$_ByCategoryId) _then)
+class __$$ByCategoryIdImplCopyWithImpl<$Res>
+    extends _$ProductFiltersCopyWithImpl<$Res, _$ByCategoryIdImpl>
+    implements _$$ByCategoryIdImplCopyWith<$Res> {
+  __$$ByCategoryIdImplCopyWithImpl(
+      _$ByCategoryIdImpl _value, $Res Function(_$ByCategoryIdImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -300,7 +302,7 @@ class __$$_ByCategoryIdCopyWithImpl<$Res>
     Object? list = freezed,
     Object? id = null,
   }) {
-    return _then(_$_ByCategoryId(
+    return _then(_$ByCategoryIdImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -315,8 +317,8 @@ class __$$_ByCategoryIdCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ByCategoryId extends _ByCategoryId {
-  _$_ByCategoryId({final List<Product>? list, required this.id})
+class _$ByCategoryIdImpl extends _ByCategoryId {
+  _$ByCategoryIdImpl({final List<Product>? list, required this.id})
       : _list = list,
         super._();
 
@@ -339,10 +341,10 @@ class _$_ByCategoryId extends _ByCategoryId {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ByCategoryId &&
+            other is _$ByCategoryIdImpl &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.id, id) || other.id == id));
   }
@@ -354,8 +356,8 @@ class _$_ByCategoryId extends _ByCategoryId {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ByCategoryIdCopyWith<_$_ByCategoryId> get copyWith =>
-      __$$_ByCategoryIdCopyWithImpl<_$_ByCategoryId>(this, _$identity);
+  _$$ByCategoryIdImplCopyWith<_$ByCategoryIdImpl> get copyWith =>
+      __$$ByCategoryIdImplCopyWithImpl<_$ByCategoryIdImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -434,7 +436,7 @@ class _$_ByCategoryId extends _ByCategoryId {
 
 abstract class _ByCategoryId extends ProductFilters {
   factory _ByCategoryId({final List<Product>? list, required final String id}) =
-      _$_ByCategoryId;
+      _$ByCategoryIdImpl;
   _ByCategoryId._() : super._();
 
   @override
@@ -442,27 +444,27 @@ abstract class _ByCategoryId extends ProductFilters {
   String get id;
   @override
   @JsonKey(ignore: true)
-  _$$_ByCategoryIdCopyWith<_$_ByCategoryId> get copyWith =>
+  _$$ByCategoryIdImplCopyWith<_$ByCategoryIdImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_ByCheckedCopyWith<$Res>
+abstract class _$$ByCheckedImplCopyWith<$Res>
     implements $ProductFiltersCopyWith<$Res> {
-  factory _$$_ByCheckedCopyWith(
-          _$_ByChecked value, $Res Function(_$_ByChecked) then) =
-      __$$_ByCheckedCopyWithImpl<$Res>;
+  factory _$$ByCheckedImplCopyWith(
+          _$ByCheckedImpl value, $Res Function(_$ByCheckedImpl) then) =
+      __$$ByCheckedImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Product>? list, bool flag});
 }
 
 /// @nodoc
-class __$$_ByCheckedCopyWithImpl<$Res>
-    extends _$ProductFiltersCopyWithImpl<$Res, _$_ByChecked>
-    implements _$$_ByCheckedCopyWith<$Res> {
-  __$$_ByCheckedCopyWithImpl(
-      _$_ByChecked _value, $Res Function(_$_ByChecked) _then)
+class __$$ByCheckedImplCopyWithImpl<$Res>
+    extends _$ProductFiltersCopyWithImpl<$Res, _$ByCheckedImpl>
+    implements _$$ByCheckedImplCopyWith<$Res> {
+  __$$ByCheckedImplCopyWithImpl(
+      _$ByCheckedImpl _value, $Res Function(_$ByCheckedImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -471,7 +473,7 @@ class __$$_ByCheckedCopyWithImpl<$Res>
     Object? list = freezed,
     Object? flag = null,
   }) {
-    return _then(_$_ByChecked(
+    return _then(_$ByCheckedImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -486,8 +488,8 @@ class __$$_ByCheckedCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ByChecked extends _ByChecked {
-  _$_ByChecked({final List<Product>? list, required this.flag})
+class _$ByCheckedImpl extends _ByChecked {
+  _$ByCheckedImpl({final List<Product>? list, required this.flag})
       : _list = list,
         super._();
 
@@ -510,10 +512,10 @@ class _$_ByChecked extends _ByChecked {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ByChecked &&
+            other is _$ByCheckedImpl &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.flag, flag) || other.flag == flag));
   }
@@ -525,8 +527,8 @@ class _$_ByChecked extends _ByChecked {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ByCheckedCopyWith<_$_ByChecked> get copyWith =>
-      __$$_ByCheckedCopyWithImpl<_$_ByChecked>(this, _$identity);
+  _$$ByCheckedImplCopyWith<_$ByCheckedImpl> get copyWith =>
+      __$$ByCheckedImplCopyWithImpl<_$ByCheckedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -605,7 +607,7 @@ class _$_ByChecked extends _ByChecked {
 
 abstract class _ByChecked extends ProductFilters {
   factory _ByChecked({final List<Product>? list, required final bool flag}) =
-      _$_ByChecked;
+      _$ByCheckedImpl;
   _ByChecked._() : super._();
 
   @override
@@ -613,27 +615,27 @@ abstract class _ByChecked extends ProductFilters {
   bool get flag;
   @override
   @JsonKey(ignore: true)
-  _$$_ByCheckedCopyWith<_$_ByChecked> get copyWith =>
+  _$$ByCheckedImplCopyWith<_$ByCheckedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_ByArchivedCopyWith<$Res>
+abstract class _$$ByArchivedImplCopyWith<$Res>
     implements $ProductFiltersCopyWith<$Res> {
-  factory _$$_ByArchivedCopyWith(
-          _$_ByArchived value, $Res Function(_$_ByArchived) then) =
-      __$$_ByArchivedCopyWithImpl<$Res>;
+  factory _$$ByArchivedImplCopyWith(
+          _$ByArchivedImpl value, $Res Function(_$ByArchivedImpl) then) =
+      __$$ByArchivedImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<Product>? list, bool flag});
 }
 
 /// @nodoc
-class __$$_ByArchivedCopyWithImpl<$Res>
-    extends _$ProductFiltersCopyWithImpl<$Res, _$_ByArchived>
-    implements _$$_ByArchivedCopyWith<$Res> {
-  __$$_ByArchivedCopyWithImpl(
-      _$_ByArchived _value, $Res Function(_$_ByArchived) _then)
+class __$$ByArchivedImplCopyWithImpl<$Res>
+    extends _$ProductFiltersCopyWithImpl<$Res, _$ByArchivedImpl>
+    implements _$$ByArchivedImplCopyWith<$Res> {
+  __$$ByArchivedImplCopyWithImpl(
+      _$ByArchivedImpl _value, $Res Function(_$ByArchivedImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -642,7 +644,7 @@ class __$$_ByArchivedCopyWithImpl<$Res>
     Object? list = freezed,
     Object? flag = null,
   }) {
-    return _then(_$_ByArchived(
+    return _then(_$ByArchivedImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -657,8 +659,8 @@ class __$$_ByArchivedCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ByArchived extends _ByArchived {
-  _$_ByArchived({final List<Product>? list, required this.flag})
+class _$ByArchivedImpl extends _ByArchived {
+  _$ByArchivedImpl({final List<Product>? list, required this.flag})
       : _list = list,
         super._();
 
@@ -681,10 +683,10 @@ class _$_ByArchived extends _ByArchived {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ByArchived &&
+            other is _$ByArchivedImpl &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.flag, flag) || other.flag == flag));
   }
@@ -696,8 +698,8 @@ class _$_ByArchived extends _ByArchived {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ByArchivedCopyWith<_$_ByArchived> get copyWith =>
-      __$$_ByArchivedCopyWithImpl<_$_ByArchived>(this, _$identity);
+  _$$ByArchivedImplCopyWith<_$ByArchivedImpl> get copyWith =>
+      __$$ByArchivedImplCopyWithImpl<_$ByArchivedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -776,7 +778,7 @@ class _$_ByArchived extends _ByArchived {
 
 abstract class _ByArchived extends ProductFilters {
   factory _ByArchived({final List<Product>? list, required final bool flag}) =
-      _$_ByArchived;
+      _$ByArchivedImpl;
   _ByArchived._() : super._();
 
   @override
@@ -784,6 +786,6 @@ abstract class _ByArchived extends ProductFilters {
   bool get flag;
   @override
   @JsonKey(ignore: true)
-  _$$_ByArchivedCopyWith<_$_ByArchived> get copyWith =>
+  _$$ByArchivedImplCopyWith<_$ByArchivedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

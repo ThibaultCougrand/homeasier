@@ -12,7 +12,7 @@ part of 'shopping_list_filters.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ShoppingListFilters {
@@ -95,20 +95,22 @@ class _$ShoppingListFiltersCopyWithImpl<$Res, $Val extends ShoppingListFilters>
 }
 
 /// @nodoc
-abstract class _$$_GetOneCopyWith<$Res>
+abstract class _$$GetOneImplCopyWith<$Res>
     implements $ShoppingListFiltersCopyWith<$Res> {
-  factory _$$_GetOneCopyWith(_$_GetOne value, $Res Function(_$_GetOne) then) =
-      __$$_GetOneCopyWithImpl<$Res>;
+  factory _$$GetOneImplCopyWith(
+          _$GetOneImpl value, $Res Function(_$GetOneImpl) then) =
+      __$$GetOneImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<ShoppingList>? list, String id});
 }
 
 /// @nodoc
-class __$$_GetOneCopyWithImpl<$Res>
-    extends _$ShoppingListFiltersCopyWithImpl<$Res, _$_GetOne>
-    implements _$$_GetOneCopyWith<$Res> {
-  __$$_GetOneCopyWithImpl(_$_GetOne _value, $Res Function(_$_GetOne) _then)
+class __$$GetOneImplCopyWithImpl<$Res>
+    extends _$ShoppingListFiltersCopyWithImpl<$Res, _$GetOneImpl>
+    implements _$$GetOneImplCopyWith<$Res> {
+  __$$GetOneImplCopyWithImpl(
+      _$GetOneImpl _value, $Res Function(_$GetOneImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -117,7 +119,7 @@ class __$$_GetOneCopyWithImpl<$Res>
     Object? list = freezed,
     Object? id = null,
   }) {
-    return _then(_$_GetOne(
+    return _then(_$GetOneImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -132,8 +134,8 @@ class __$$_GetOneCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_GetOne extends _GetOne {
-  _$_GetOne({final List<ShoppingList>? list, required this.id})
+class _$GetOneImpl extends _GetOne {
+  _$GetOneImpl({final List<ShoppingList>? list, required this.id})
       : _list = list,
         super._();
 
@@ -156,10 +158,10 @@ class _$_GetOne extends _GetOne {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_GetOne &&
+            other is _$GetOneImpl &&
             const DeepCollectionEquality().equals(other._list, _list) &&
             (identical(other.id, id) || other.id == id));
   }
@@ -171,8 +173,8 @@ class _$_GetOne extends _GetOne {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
-      __$$_GetOneCopyWithImpl<_$_GetOne>(this, _$identity);
+  _$$GetOneImplCopyWith<_$GetOneImpl> get copyWith =>
+      __$$GetOneImplCopyWithImpl<_$GetOneImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -233,7 +235,7 @@ class _$_GetOne extends _GetOne {
 
 abstract class _GetOne extends ShoppingListFilters {
   factory _GetOne({final List<ShoppingList>? list, required final String id}) =
-      _$_GetOne;
+      _$GetOneImpl;
   _GetOne._() : super._();
 
   @override
@@ -242,6 +244,6 @@ abstract class _GetOne extends ShoppingListFilters {
   String get id;
   @override
   @JsonKey(ignore: true)
-  _$$_GetOneCopyWith<_$_GetOne> get copyWith =>
+  _$$GetOneImplCopyWith<_$GetOneImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

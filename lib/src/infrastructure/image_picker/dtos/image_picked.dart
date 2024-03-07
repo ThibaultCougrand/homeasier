@@ -3,8 +3,12 @@ import 'dart:typed_data';
 
 class ImagePicked {
   ImagePicked({
-    required File file,
-    required Uint8List fileBytes,
-    required String extention,
+    required this.file,
+    required this.fileBytes,
+    required this.extention,
   });
+
+  final File file;
+  final Uint8List fileBytes;
+  final String extention;
 }

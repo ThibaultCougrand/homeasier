@@ -12,7 +12,7 @@ part of 'shopping_list_category_animation.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ShoppingListCategoryAnimationValue {
@@ -97,12 +97,12 @@ class _$ShoppingListCategoryAnimationValueCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$_ShoppingListCategoryAnimationValueCopyWith<$Res>
+abstract class _$$ShoppingListCategoryAnimationValueImplCopyWith<$Res>
     implements $ShoppingListCategoryAnimationValueCopyWith<$Res> {
-  factory _$$_ShoppingListCategoryAnimationValueCopyWith(
-          _$_ShoppingListCategoryAnimationValue value,
-          $Res Function(_$_ShoppingListCategoryAnimationValue) then) =
-      __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>;
+  factory _$$ShoppingListCategoryAnimationValueImplCopyWith(
+          _$ShoppingListCategoryAnimationValueImpl value,
+          $Res Function(_$ShoppingListCategoryAnimationValueImpl) then) =
+      __$$ShoppingListCategoryAnimationValueImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -115,13 +115,13 @@ abstract class _$$_ShoppingListCategoryAnimationValueCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>
+class __$$ShoppingListCategoryAnimationValueImplCopyWithImpl<$Res>
     extends _$ShoppingListCategoryAnimationValueCopyWithImpl<$Res,
-        _$_ShoppingListCategoryAnimationValue>
-    implements _$$_ShoppingListCategoryAnimationValueCopyWith<$Res> {
-  __$$_ShoppingListCategoryAnimationValueCopyWithImpl(
-      _$_ShoppingListCategoryAnimationValue _value,
-      $Res Function(_$_ShoppingListCategoryAnimationValue) _then)
+        _$ShoppingListCategoryAnimationValueImpl>
+    implements _$$ShoppingListCategoryAnimationValueImplCopyWith<$Res> {
+  __$$ShoppingListCategoryAnimationValueImplCopyWithImpl(
+      _$ShoppingListCategoryAnimationValueImpl _value,
+      $Res Function(_$ShoppingListCategoryAnimationValueImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -134,7 +134,7 @@ class __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>
     Object? elasticDuration = null,
     Object? opacityDuration = null,
   }) {
-    return _then(_$_ShoppingListCategoryAnimationValue(
+    return _then(_$ShoppingListCategoryAnimationValueImpl(
       isOpened: null == isOpened
           ? _value.isOpened
           : isOpened // ignore: cast_nullable_to_non_nullable
@@ -165,9 +165,9 @@ class __$$_ShoppingListCategoryAnimationValueCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ShoppingListCategoryAnimationValue
+class _$ShoppingListCategoryAnimationValueImpl
     implements _ShoppingListCategoryAnimationValue {
-  _$_ShoppingListCategoryAnimationValue(
+  _$ShoppingListCategoryAnimationValueImpl(
       {required this.isOpened,
       required this.isAnimated,
       required this.opacity,
@@ -194,10 +194,10 @@ class _$_ShoppingListCategoryAnimationValue
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ShoppingListCategoryAnimationValue &&
+            other is _$ShoppingListCategoryAnimationValueImpl &&
             (identical(other.isOpened, isOpened) ||
                 other.isOpened == isOpened) &&
             (identical(other.isAnimated, isAnimated) ||
@@ -218,10 +218,10 @@ class _$_ShoppingListCategoryAnimationValue
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ShoppingListCategoryAnimationValueCopyWith<
-          _$_ShoppingListCategoryAnimationValue>
-      get copyWith => __$$_ShoppingListCategoryAnimationValueCopyWithImpl<
-          _$_ShoppingListCategoryAnimationValue>(this, _$identity);
+  _$$ShoppingListCategoryAnimationValueImplCopyWith<
+          _$ShoppingListCategoryAnimationValueImpl>
+      get copyWith => __$$ShoppingListCategoryAnimationValueImplCopyWithImpl<
+          _$ShoppingListCategoryAnimationValueImpl>(this, _$identity);
 }
 
 abstract class _ShoppingListCategoryAnimationValue
@@ -233,7 +233,7 @@ abstract class _ShoppingListCategoryAnimationValue
           required final Duration openDuration,
           required final Duration elasticDuration,
           required final Duration opacityDuration}) =
-      _$_ShoppingListCategoryAnimationValue;
+      _$ShoppingListCategoryAnimationValueImpl;
 
   @override
   bool get isOpened;
@@ -249,7 +249,7 @@ abstract class _ShoppingListCategoryAnimationValue
   Duration get opacityDuration;
   @override
   @JsonKey(ignore: true)
-  _$$_ShoppingListCategoryAnimationValueCopyWith<
-          _$_ShoppingListCategoryAnimationValue>
+  _$$ShoppingListCategoryAnimationValueImplCopyWith<
+          _$ShoppingListCategoryAnimationValueImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

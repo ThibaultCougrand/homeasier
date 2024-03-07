@@ -12,7 +12,7 @@ part of 'shopping_list.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 ShoppingList _$ShoppingListFromJson(Map<String, dynamic> json) {
   return _ShoppingList.fromJson(json);
@@ -98,11 +98,11 @@ class _$ShoppingListCopyWithImpl<$Res, $Val extends ShoppingList>
 }
 
 /// @nodoc
-abstract class _$$_ShoppingListCopyWith<$Res>
+abstract class _$$ShoppingListImplCopyWith<$Res>
     implements $ShoppingListCopyWith<$Res> {
-  factory _$$_ShoppingListCopyWith(
-          _$_ShoppingList value, $Res Function(_$_ShoppingList) then) =
-      __$$_ShoppingListCopyWithImpl<$Res>;
+  factory _$$ShoppingListImplCopyWith(
+          _$ShoppingListImpl value, $Res Function(_$ShoppingListImpl) then) =
+      __$$ShoppingListImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -115,11 +115,11 @@ abstract class _$$_ShoppingListCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$_ShoppingListCopyWithImpl<$Res>
-    extends _$ShoppingListCopyWithImpl<$Res, _$_ShoppingList>
-    implements _$$_ShoppingListCopyWith<$Res> {
-  __$$_ShoppingListCopyWithImpl(
-      _$_ShoppingList _value, $Res Function(_$_ShoppingList) _then)
+class __$$ShoppingListImplCopyWithImpl<$Res>
+    extends _$ShoppingListCopyWithImpl<$Res, _$ShoppingListImpl>
+    implements _$$ShoppingListImplCopyWith<$Res> {
+  __$$ShoppingListImplCopyWithImpl(
+      _$ShoppingListImpl _value, $Res Function(_$ShoppingListImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -132,7 +132,7 @@ class __$$_ShoppingListCopyWithImpl<$Res>
     Object? userID = null,
     Object? sharedWith = null,
   }) {
-    return _then(_$_ShoppingList(
+    return _then(_$ShoppingListImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -163,8 +163,8 @@ class __$$_ShoppingListCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$_ShoppingList implements _ShoppingList {
-  _$_ShoppingList(
+class _$ShoppingListImpl implements _ShoppingList {
+  _$ShoppingListImpl(
       {this.id = "",
       required this.name,
       required this.position,
@@ -173,8 +173,8 @@ class _$_ShoppingList implements _ShoppingList {
       required final List<String> sharedWith})
       : _sharedWith = sharedWith;
 
-  factory _$_ShoppingList.fromJson(Map<String, dynamic> json) =>
-      _$$_ShoppingListFromJson(json);
+  factory _$ShoppingListImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ShoppingListImplFromJson(json);
 
   @override
   @JsonKey()
@@ -201,10 +201,10 @@ class _$_ShoppingList implements _ShoppingList {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ShoppingList &&
+            other is _$ShoppingListImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.position, position) ||
@@ -224,12 +224,12 @@ class _$_ShoppingList implements _ShoppingList {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ShoppingListCopyWith<_$_ShoppingList> get copyWith =>
-      __$$_ShoppingListCopyWithImpl<_$_ShoppingList>(this, _$identity);
+  _$$ShoppingListImplCopyWith<_$ShoppingListImpl> get copyWith =>
+      __$$ShoppingListImplCopyWithImpl<_$ShoppingListImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$_ShoppingListToJson(
+    return _$$ShoppingListImplToJson(
       this,
     );
   }
@@ -242,10 +242,10 @@ abstract class _ShoppingList implements ShoppingList {
       required final double position,
       required final DateTime lastUpdate,
       required final String userID,
-      required final List<String> sharedWith}) = _$_ShoppingList;
+      required final List<String> sharedWith}) = _$ShoppingListImpl;
 
   factory _ShoppingList.fromJson(Map<String, dynamic> json) =
-      _$_ShoppingList.fromJson;
+      _$ShoppingListImpl.fromJson;
 
   @override
   String get id;
@@ -261,6 +261,6 @@ abstract class _ShoppingList implements ShoppingList {
   List<String> get sharedWith;
   @override
   @JsonKey(ignore: true)
-  _$$_ShoppingListCopyWith<_$_ShoppingList> get copyWith =>
+  _$$ShoppingListImplCopyWith<_$ShoppingListImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

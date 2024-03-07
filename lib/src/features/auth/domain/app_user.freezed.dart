@@ -12,7 +12,7 @@ part of 'app_user.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$AppUser {
@@ -73,20 +73,21 @@ class _$AppUserCopyWithImpl<$Res, $Val extends AppUser>
 }
 
 /// @nodoc
-abstract class _$$_AppUserCopyWith<$Res> implements $AppUserCopyWith<$Res> {
-  factory _$$_AppUserCopyWith(
-          _$_AppUser value, $Res Function(_$_AppUser) then) =
-      __$$_AppUserCopyWithImpl<$Res>;
+abstract class _$$AppUserImplCopyWith<$Res> implements $AppUserCopyWith<$Res> {
+  factory _$$AppUserImplCopyWith(
+          _$AppUserImpl value, $Res Function(_$AppUserImpl) then) =
+      __$$AppUserImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String uid, String? hashID, String email, String username});
 }
 
 /// @nodoc
-class __$$_AppUserCopyWithImpl<$Res>
-    extends _$AppUserCopyWithImpl<$Res, _$_AppUser>
-    implements _$$_AppUserCopyWith<$Res> {
-  __$$_AppUserCopyWithImpl(_$_AppUser _value, $Res Function(_$_AppUser) _then)
+class __$$AppUserImplCopyWithImpl<$Res>
+    extends _$AppUserCopyWithImpl<$Res, _$AppUserImpl>
+    implements _$$AppUserImplCopyWith<$Res> {
+  __$$AppUserImplCopyWithImpl(
+      _$AppUserImpl _value, $Res Function(_$AppUserImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -97,7 +98,7 @@ class __$$_AppUserCopyWithImpl<$Res>
     Object? email = null,
     Object? username = null,
   }) {
-    return _then(_$_AppUser(
+    return _then(_$AppUserImpl(
       uid: null == uid
           ? _value.uid
           : uid // ignore: cast_nullable_to_non_nullable
@@ -120,8 +121,8 @@ class __$$_AppUserCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_AppUser implements _AppUser {
-  _$_AppUser(
+class _$AppUserImpl implements _AppUser {
+  _$AppUserImpl(
       {required this.uid,
       this.hashID,
       required this.email,
@@ -142,10 +143,10 @@ class _$_AppUser implements _AppUser {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_AppUser &&
+            other is _$AppUserImpl &&
             (identical(other.uid, uid) || other.uid == uid) &&
             (identical(other.hashID, hashID) || other.hashID == hashID) &&
             (identical(other.email, email) || other.email == email) &&
@@ -159,8 +160,8 @@ class _$_AppUser implements _AppUser {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_AppUserCopyWith<_$_AppUser> get copyWith =>
-      __$$_AppUserCopyWithImpl<_$_AppUser>(this, _$identity);
+  _$$AppUserImplCopyWith<_$AppUserImpl> get copyWith =>
+      __$$AppUserImplCopyWithImpl<_$AppUserImpl>(this, _$identity);
 }
 
 abstract class _AppUser implements AppUser {
@@ -168,7 +169,7 @@ abstract class _AppUser implements AppUser {
       {required final String uid,
       final String? hashID,
       required final String email,
-      required final String username}) = _$_AppUser;
+      required final String username}) = _$AppUserImpl;
 
   @override
   String get uid;
@@ -180,6 +181,6 @@ abstract class _AppUser implements AppUser {
   String get username;
   @override
   @JsonKey(ignore: true)
-  _$$_AppUserCopyWith<_$_AppUser> get copyWith =>
+  _$$AppUserImplCopyWith<_$AppUserImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

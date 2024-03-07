@@ -6,7 +6,7 @@ part of 'post_it.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$_PostIt _$$_PostItFromJson(Map<String, dynamic> json) => _$_PostIt(
+_$PostItImpl _$$PostItImplFromJson(Map<String, dynamic> json) => _$PostItImpl(
       id: json['id'] as String? ?? "",
       text: json['text'] as String,
       author: json['author'] as String,
@@ -14,7 +14,8 @@ _$_PostIt _$$_PostItFromJson(Map<String, dynamic> json) => _$_PostIt(
       parentId: json['parentId'] as String,
     );
 
-Map<String, dynamic> _$$_PostItToJson(_$_PostIt instance) => <String, dynamic>{
+Map<String, dynamic> _$$PostItImplToJson(_$PostItImpl instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'text': instance.text,
       'author': instance.author,

@@ -12,7 +12,7 @@ part of 'home_slider_animation.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$HomeSliderAnimationValue {
@@ -70,24 +70,25 @@ class _$HomeSliderAnimationValueCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$_HomeSliderAnimationValueCopyWith<$Res>
+abstract class _$$HomeSliderAnimationValueImplCopyWith<$Res>
     implements $HomeSliderAnimationValueCopyWith<$Res> {
-  factory _$$_HomeSliderAnimationValueCopyWith(
-          _$_HomeSliderAnimationValue value,
-          $Res Function(_$_HomeSliderAnimationValue) then) =
-      __$$_HomeSliderAnimationValueCopyWithImpl<$Res>;
+  factory _$$HomeSliderAnimationValueImplCopyWith(
+          _$HomeSliderAnimationValueImpl value,
+          $Res Function(_$HomeSliderAnimationValueImpl) then) =
+      __$$HomeSliderAnimationValueImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool isOpen, double rotation, double left});
 }
 
 /// @nodoc
-class __$$_HomeSliderAnimationValueCopyWithImpl<$Res>
+class __$$HomeSliderAnimationValueImplCopyWithImpl<$Res>
     extends _$HomeSliderAnimationValueCopyWithImpl<$Res,
-        _$_HomeSliderAnimationValue>
-    implements _$$_HomeSliderAnimationValueCopyWith<$Res> {
-  __$$_HomeSliderAnimationValueCopyWithImpl(_$_HomeSliderAnimationValue _value,
-      $Res Function(_$_HomeSliderAnimationValue) _then)
+        _$HomeSliderAnimationValueImpl>
+    implements _$$HomeSliderAnimationValueImplCopyWith<$Res> {
+  __$$HomeSliderAnimationValueImplCopyWithImpl(
+      _$HomeSliderAnimationValueImpl _value,
+      $Res Function(_$HomeSliderAnimationValueImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -97,7 +98,7 @@ class __$$_HomeSliderAnimationValueCopyWithImpl<$Res>
     Object? rotation = null,
     Object? left = null,
   }) {
-    return _then(_$_HomeSliderAnimationValue(
+    return _then(_$HomeSliderAnimationValueImpl(
       isOpen: null == isOpen
           ? _value.isOpen
           : isOpen // ignore: cast_nullable_to_non_nullable
@@ -116,8 +117,8 @@ class __$$_HomeSliderAnimationValueCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_HomeSliderAnimationValue implements _HomeSliderAnimationValue {
-  _$_HomeSliderAnimationValue(
+class _$HomeSliderAnimationValueImpl implements _HomeSliderAnimationValue {
+  _$HomeSliderAnimationValueImpl(
       {required this.isOpen, required this.rotation, required this.left});
 
   @override
@@ -133,10 +134,10 @@ class _$_HomeSliderAnimationValue implements _HomeSliderAnimationValue {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_HomeSliderAnimationValue &&
+            other is _$HomeSliderAnimationValueImpl &&
             (identical(other.isOpen, isOpen) || other.isOpen == isOpen) &&
             (identical(other.rotation, rotation) ||
                 other.rotation == rotation) &&
@@ -149,16 +150,16 @@ class _$_HomeSliderAnimationValue implements _HomeSliderAnimationValue {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_HomeSliderAnimationValueCopyWith<_$_HomeSliderAnimationValue>
-      get copyWith => __$$_HomeSliderAnimationValueCopyWithImpl<
-          _$_HomeSliderAnimationValue>(this, _$identity);
+  _$$HomeSliderAnimationValueImplCopyWith<_$HomeSliderAnimationValueImpl>
+      get copyWith => __$$HomeSliderAnimationValueImplCopyWithImpl<
+          _$HomeSliderAnimationValueImpl>(this, _$identity);
 }
 
 abstract class _HomeSliderAnimationValue implements HomeSliderAnimationValue {
   factory _HomeSliderAnimationValue(
       {required final bool isOpen,
       required final double rotation,
-      required final double left}) = _$_HomeSliderAnimationValue;
+      required final double left}) = _$HomeSliderAnimationValueImpl;
 
   @override
   bool get isOpen;
@@ -168,6 +169,6 @@ abstract class _HomeSliderAnimationValue implements HomeSliderAnimationValue {
   double get left;
   @override
   @JsonKey(ignore: true)
-  _$$_HomeSliderAnimationValueCopyWith<_$_HomeSliderAnimationValue>
+  _$$HomeSliderAnimationValueImplCopyWith<_$HomeSliderAnimationValueImpl>
       get copyWith => throw _privateConstructorUsedError;
 }

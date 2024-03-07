@@ -12,7 +12,7 @@ part of 'shopping_list_sorts.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ShoppingListSorts {
@@ -95,22 +95,22 @@ class _$ShoppingListSortsCopyWithImpl<$Res, $Val extends ShoppingListSorts>
 }
 
 /// @nodoc
-abstract class _$$_ByLastUpdateCopyWith<$Res>
+abstract class _$$ByLastUpdateImplCopyWith<$Res>
     implements $ShoppingListSortsCopyWith<$Res> {
-  factory _$$_ByLastUpdateCopyWith(
-          _$_ByLastUpdate value, $Res Function(_$_ByLastUpdate) then) =
-      __$$_ByLastUpdateCopyWithImpl<$Res>;
+  factory _$$ByLastUpdateImplCopyWith(
+          _$ByLastUpdateImpl value, $Res Function(_$ByLastUpdateImpl) then) =
+      __$$ByLastUpdateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<ShoppingList>? list});
 }
 
 /// @nodoc
-class __$$_ByLastUpdateCopyWithImpl<$Res>
-    extends _$ShoppingListSortsCopyWithImpl<$Res, _$_ByLastUpdate>
-    implements _$$_ByLastUpdateCopyWith<$Res> {
-  __$$_ByLastUpdateCopyWithImpl(
-      _$_ByLastUpdate _value, $Res Function(_$_ByLastUpdate) _then)
+class __$$ByLastUpdateImplCopyWithImpl<$Res>
+    extends _$ShoppingListSortsCopyWithImpl<$Res, _$ByLastUpdateImpl>
+    implements _$$ByLastUpdateImplCopyWith<$Res> {
+  __$$ByLastUpdateImplCopyWithImpl(
+      _$ByLastUpdateImpl _value, $Res Function(_$ByLastUpdateImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -118,7 +118,7 @@ class __$$_ByLastUpdateCopyWithImpl<$Res>
   $Res call({
     Object? list = freezed,
   }) {
-    return _then(_$_ByLastUpdate(
+    return _then(_$ByLastUpdateImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -129,8 +129,8 @@ class __$$_ByLastUpdateCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ByLastUpdate extends _ByLastUpdate {
-  _$_ByLastUpdate({final List<ShoppingList>? list})
+class _$ByLastUpdateImpl extends _ByLastUpdate {
+  _$ByLastUpdateImpl({final List<ShoppingList>? list})
       : _list = list,
         super._();
 
@@ -150,10 +150,10 @@ class _$_ByLastUpdate extends _ByLastUpdate {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ByLastUpdate &&
+            other is _$ByLastUpdateImpl &&
             const DeepCollectionEquality().equals(other._list, _list));
   }
 
@@ -164,8 +164,8 @@ class _$_ByLastUpdate extends _ByLastUpdate {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ByLastUpdateCopyWith<_$_ByLastUpdate> get copyWith =>
-      __$$_ByLastUpdateCopyWithImpl<_$_ByLastUpdate>(this, _$identity);
+  _$$ByLastUpdateImplCopyWith<_$ByLastUpdateImpl> get copyWith =>
+      __$$ByLastUpdateImplCopyWithImpl<_$ByLastUpdateImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -231,34 +231,34 @@ class _$_ByLastUpdate extends _ByLastUpdate {
 }
 
 abstract class _ByLastUpdate extends ShoppingListSorts {
-  factory _ByLastUpdate({final List<ShoppingList>? list}) = _$_ByLastUpdate;
+  factory _ByLastUpdate({final List<ShoppingList>? list}) = _$ByLastUpdateImpl;
   _ByLastUpdate._() : super._();
 
   @override
   List<ShoppingList>? get list;
   @override
   @JsonKey(ignore: true)
-  _$$_ByLastUpdateCopyWith<_$_ByLastUpdate> get copyWith =>
+  _$$ByLastUpdateImplCopyWith<_$ByLastUpdateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$_ByPositionCopyWith<$Res>
+abstract class _$$ByPositionImplCopyWith<$Res>
     implements $ShoppingListSortsCopyWith<$Res> {
-  factory _$$_ByPositionCopyWith(
-          _$_ByPosition value, $Res Function(_$_ByPosition) then) =
-      __$$_ByPositionCopyWithImpl<$Res>;
+  factory _$$ByPositionImplCopyWith(
+          _$ByPositionImpl value, $Res Function(_$ByPositionImpl) then) =
+      __$$ByPositionImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<ShoppingList>? list});
 }
 
 /// @nodoc
-class __$$_ByPositionCopyWithImpl<$Res>
-    extends _$ShoppingListSortsCopyWithImpl<$Res, _$_ByPosition>
-    implements _$$_ByPositionCopyWith<$Res> {
-  __$$_ByPositionCopyWithImpl(
-      _$_ByPosition _value, $Res Function(_$_ByPosition) _then)
+class __$$ByPositionImplCopyWithImpl<$Res>
+    extends _$ShoppingListSortsCopyWithImpl<$Res, _$ByPositionImpl>
+    implements _$$ByPositionImplCopyWith<$Res> {
+  __$$ByPositionImplCopyWithImpl(
+      _$ByPositionImpl _value, $Res Function(_$ByPositionImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -266,7 +266,7 @@ class __$$_ByPositionCopyWithImpl<$Res>
   $Res call({
     Object? list = freezed,
   }) {
-    return _then(_$_ByPosition(
+    return _then(_$ByPositionImpl(
       list: freezed == list
           ? _value._list
           : list // ignore: cast_nullable_to_non_nullable
@@ -277,8 +277,8 @@ class __$$_ByPositionCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$_ByPosition extends _ByPosition {
-  _$_ByPosition({final List<ShoppingList>? list})
+class _$ByPositionImpl extends _ByPosition {
+  _$ByPositionImpl({final List<ShoppingList>? list})
       : _list = list,
         super._();
 
@@ -298,10 +298,10 @@ class _$_ByPosition extends _ByPosition {
   }
 
   @override
-  bool operator ==(dynamic other) {
+  bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$_ByPosition &&
+            other is _$ByPositionImpl &&
             const DeepCollectionEquality().equals(other._list, _list));
   }
 
@@ -312,8 +312,8 @@ class _$_ByPosition extends _ByPosition {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$_ByPositionCopyWith<_$_ByPosition> get copyWith =>
-      __$$_ByPositionCopyWithImpl<_$_ByPosition>(this, _$identity);
+  _$$ByPositionImplCopyWith<_$ByPositionImpl> get copyWith =>
+      __$$ByPositionImplCopyWithImpl<_$ByPositionImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -379,13 +379,13 @@ class _$_ByPosition extends _ByPosition {
 }
 
 abstract class _ByPosition extends ShoppingListSorts {
-  factory _ByPosition({final List<ShoppingList>? list}) = _$_ByPosition;
+  factory _ByPosition({final List<ShoppingList>? list}) = _$ByPositionImpl;
   _ByPosition._() : super._();
 
   @override
   List<ShoppingList>? get list;
   @override
   @JsonKey(ignore: true)
-  _$$_ByPositionCopyWith<_$_ByPosition> get copyWith =>
+  _$$ByPositionImplCopyWith<_$ByPositionImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
