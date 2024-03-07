@@ -78,7 +78,10 @@ class _ShoppingListUpdateProductFormState
         padding: const EdgeInsets.all(15),
         children: [
           ListTile(
-            onTap: () {},
+            onTap: () {
+              ref.read(shoppingListControllerProvider.notifier).takePhoto();
+              Navigator.pop(context);
+            },
             leading: const Icon(
               Icons.add_a_photo_rounded,
               size: 30,
@@ -90,7 +93,10 @@ class _ShoppingListUpdateProductFormState
             ),
           ),
           ListTile(
-            onTap: () {},
+            onTap: () {
+              ref.read(shoppingListControllerProvider.notifier).pickPhoto();
+              Navigator.pop(context);
+            },
             leading: const Icon(
               Icons.add_photo_alternate_rounded,
               size: 30,
@@ -126,11 +132,19 @@ class _ShoppingListUpdateProductFormState
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingListControllerProvider);
     final listId = ref.read(shoppingListOpenedIdProvider);
-    final bool isUpdatable = (widget.product.name != name && name.isNotEmpty) ||
-        (widget.product.note ?? "") != note ||
-        _selectedCategoryId != widget.product.categoryId;
     final categories =
         ref.watch(shoppingListUIProvider(listId)).value!.categories;
+    final bool hasPhoto = ref.watch(tempProductPhotoProvider) != null ||
+        widget.product.photo.isNotEmpty;
+    final bool hasTempPhoto = ref.watch(tempProductPhotoProvider) != null;
+    final bool hasOnlyOnlinePhoto =
+        ref.watch(tempProductPhotoProvider) == null &&
+            widget.product.photo.isNotEmpty;
+
+    final bool isUpdatable = (widget.product.name != name && name.isNotEmpty) ||
+        (widget.product.note ?? "") != note ||
+        _selectedCategoryId != widget.product.categoryId ||
+        hasTempPhoto;
 
     return FocusScope(
       node: _node,
@@ -200,70 +214,30 @@ class _ShoppingListUpdateProductFormState
               isLoading: state.isLoading,
             ),
             gapH16,
-            if (widget.product.photo.isEmpty)
-              AppRoundedButton(
-                onPressed: () => _takePhoto(),
-                text: "Ajouter une photo".hardcoded,
-                primaryColor: AppColors.shopping,
-                icon: Icons.add_a_photo_rounded,
-              )
-            // GestureDetector(
-            //   onTap: () {},
-            //   child: Container(
-            //     height: 300,
-            //     width: 220,
-            //     decoration: BoxDecoration(
-            //       color: AppColors.shopping,
-            //       borderRadius: BorderRadius.circular(15),
-            //     ),
-            //     child: Column(
-            //       mainAxisAlignment: MainAxisAlignment.center,
-            //       children: [
-            //         const Icon(
-            //           Icons.add_a_photo_rounded,
-            //           color: Colors.white,
-            //           size: 70,
-            //         ),
-            //         gapH20,
-            //         BodyText(
-            //           "Ajouter une\nphoto".hardcoded,
-            //           color: Colors.white,
-            //           size: 20,
-            //           isCenter: true,
-            //           isBold: true,
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // )
-            else
+            AppRoundedButton(
+              onPressed: () => _takePhoto(),
+              text: hasPhoto
+                  ? "Modifier la photo".hardcoded
+                  : "Ajouter une photo".hardcoded,
+              primaryColor: AppColors.shopping,
+              icon: Icons.add_a_photo_rounded,
+            ),
+            gapH16,
+            if (hasPhoto)
               GestureDetector(
                 onTap: () {},
                 child: Container(
                   height: 300,
                   width: 220,
                   decoration: BoxDecoration(
-                    color: AppColors.shopping,
+                    //color: AppColors.shopping,
                     borderRadius: BorderRadius.circular(15),
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.add_a_photo_rounded,
-                        color: Colors.white,
-                        size: 70,
-                      ),
-                      gapH20,
-                      BodyText(
-                        "Ajouter une\nphoto".hardcoded,
-                        color: Colors.white,
-                        size: 20,
-                        isCenter: true,
-                        isBold: true,
-                      ),
-                    ],
-                  ),
+                  child: hasTempPhoto
+                      ? Image.file(ref.read(tempProductPhotoProvider)!.file)
+                      : hasOnlyOnlinePhoto
+                          ? Image.network(widget.product.photo)
+                          : null,
                 ),
               )
           ],

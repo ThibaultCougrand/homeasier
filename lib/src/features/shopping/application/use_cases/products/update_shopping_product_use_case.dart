@@ -18,17 +18,23 @@ class UpdateShoppingProductUseCase {
     String name,
     String categoryId,
     String note,
-    // Photo
     Product product,
   ) async {
     try {
+      String photoLink = "";
       final repo = ref.read(productsRemoteRepositoryProvider);
+      final tempPhoto = ref.read(tempProductPhotoProvider);
+      final listId = ref.read(shoppingListOpenedIdProvider);
+
+      if (tempPhoto != null) {
+        photoLink = await repo.setPhoto(listId, product, tempPhoto);
+      }
 
       final updatedProduct = product.copyWith(
         name: name,
         categoryId: categoryId,
         note: note,
-        //photo: ,
+        photo: photoLink,
         lastUpdate: DateTime.now(),
       );
 

@@ -2,6 +2,8 @@ import 'package:homeasier/src/features/shopping/application/use_cases/category/a
 import 'package:homeasier/src/features/shopping/application/use_cases/category/delete_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/category/update_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/add_shopping_product_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/products/pick_photo_shopping_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/products/take_photo_shopping_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/update_shopping_product_use_case.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
@@ -27,8 +29,7 @@ class ShoppingListController extends _$ShoppingListController {
   ) async {
     final useCase = ref.read(updateShoppingListCategoryUseCaseProvider);
     state = const AsyncValue.loading();
-    final result =
-        await AsyncValue.guard(() => useCase.execute(name, note, category));
+    final result = await AsyncValue.guard(() => useCase.execute(name, note, category));
     if (result.hasError) {
       state = AsyncError(result.error!, result.stackTrace!);
       return false;
@@ -77,5 +78,15 @@ class ShoppingListController extends _$ShoppingListController {
     }
   }
 
+  Future<void> takePhoto() async {
+    final useCase = ref.read(takePhotoShoppingUseCaseProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() => useCase.execute());
+  }
 
+    Future<void> pickPhoto() async {
+    final useCase = ref.read(pickPhotoShoppingUseCaseProvider);
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() => useCase.execute());
+  }
 }

@@ -2,6 +2,7 @@ import 'package:homeasier/src/features/shopping/application/use_cases/products/g
 import 'package:homeasier/src/features/shopping/domain/product/product_list.dart';
 import 'package:homeasier/src/features/shopping/domain/product_and_category.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category_list.dart';
+import 'package:homeasier/src/infrastructure/image_picker/dtos/image_picked.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'shopping_providers.g.dart';
@@ -30,4 +31,16 @@ Future<ProductAndCategory> shoppingListUI(
   await useCase.execute(categories, products);
 
   return ProductAndCategory(categories: categories, products: products);
+}
+
+@riverpod
+class TempProductPhoto extends _$TempProductPhoto {
+  @override
+  ImagePicked? build() {
+    return null;
+  }
+
+  void addPhoto(ImagePicked photo) {
+    state = photo;
+  }
 }

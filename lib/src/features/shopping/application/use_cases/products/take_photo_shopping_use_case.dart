@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:homeasier/src/exceptions/app_exception.dart';
+import 'package:homeasier/src/exceptions/i_app_exception.dart';
+import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/infrastructure/image_picker/i_image_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'take_photo_shopping_use_case.g.dart';
@@ -8,7 +12,16 @@ class TakePhotoShoppingUseCase {
 
   final Ref ref;
 
-  Future<void> execute() async {}
+  Future<void> execute() async {
+    try {
+      final photo = await ref.read(imagePickerProvider).takeNewImage();
+      ref.read(tempProductPhotoProvider.notifier).addPhoto(photo);
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
 }
 
 @riverpod

@@ -172,5 +172,21 @@ final shoppingListOpenedIdProvider =
 );
 
 typedef _$ShoppingListOpenedId = Notifier<String>;
+String _$tempProductPhotoHash() => r'1ee49e3dda5f893a0a85170fda03bcef2defb2d8';
+
+/// See also [TempProductPhoto].
+@ProviderFor(TempProductPhoto)
+final tempProductPhotoProvider =
+    AutoDisposeNotifierProvider<TempProductPhoto, ImagePicked?>.internal(
+  TempProductPhoto.new,
+  name: r'tempProductPhotoProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$tempProductPhotoHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$TempProductPhoto = AutoDisposeNotifier<ImagePicked?>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
