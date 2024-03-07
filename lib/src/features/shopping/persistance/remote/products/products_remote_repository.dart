@@ -4,7 +4,9 @@ import 'package:homeasier/src/exceptions/i_app_exception.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/persistance/remote/products/i_products_remote_repository.dart';
+import 'package:homeasier/src/infrastructure/image_picker/dtos/image_picked.dart';
 import 'package:homeasier/src/infrastructure/remote_db/i_remote_db.dart';
+import 'package:homeasier/src/infrastructure/storage/i_storage.dart';
 
 class ProductsRemoteRepository implements IProductsRemoteRepository {
   ProductsRemoteRepository(this._ref);
@@ -23,8 +25,7 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
             documentID: listId,
             subCollection: _subCollection,
           );
-      for (Map<String, dynamic> doc
-          in myProductDocs) {
+      for (Map<String, dynamic> doc in myProductDocs) {
         allProduct.add(Product.fromJson(doc));
       }
 
@@ -71,7 +72,7 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
         'name': product.name,
         'categoryId': product.categoryId,
         'note': product.note,
-        //'photo': product.photo,
+        'photo': product.photo,
         //'position': category.position,
         'lastUpdate': product.lastUpdate,
       };
@@ -93,7 +94,41 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
 
   @override
   Future<void> deleteProduct(Product product) {
-    // TODO: implement deleteProduct
+    try {
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> setPhoto(
+    String listId,
+    Product product,
+    ImagePicked image,
+  ) async {
+    try {
+      return await _ref.read(storageProvider).setImage(
+            "/shopping/$listId/${product.name}.${image.extention}",
+            image.file,
+          );
+    } on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
+  }
+
+  @override
+  Future<void> deletePhoto() {
+    // TODO: implement deletePhoto
+    try {} on IAppException {
+      rethrow;
+    } catch (e) {
+      throw AppException.unknownError();
+    }
     throw UnimplementedError();
   }
 }
