@@ -85,6 +85,16 @@ class _ShoppingListCategoryFormState
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _switchValue = false;
+                              });
+                            },
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints.expand(),
+                              child: const Material(
+                                child: Center(
                                   child: BodyText(
                                     "Article",
                                     size: AppSizes.p16,
@@ -115,6 +125,16 @@ class _ShoppingListCategoryFormState
                           ),
                         ),
                         Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _switchValue = true;
+                              });
+                            },
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints.expand(),
+                              child: const Material(
+                                child: Center(
                                   child: BodyText(
                                     "Catégorie",
                                     size: AppSizes.p16,
