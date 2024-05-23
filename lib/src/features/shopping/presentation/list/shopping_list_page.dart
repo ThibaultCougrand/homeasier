@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
@@ -8,6 +9,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_category_animation.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_category_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
@@ -41,6 +43,9 @@ class ShoppingListPage extends ConsumerWidget {
     ).result.first;
     final productList = ref.watch(shoppingListUIProvider(listID));
     final List<ShoppingListCategoryContainer> categoriesUI = [];
+    final animationState = ref.watch(shoppingListInputAnimationProvider);
+    final animationController =
+        ref.read(shoppingListInputAnimationProvider.notifier);
 
     void openCloseCategoriesContainer(WidgetRef ref) {
       final List<ProductCategory> openedCategories = [];
@@ -89,72 +94,121 @@ class ShoppingListPage extends ConsumerWidget {
           ),
         ],
       ),
-      body: AppScrollbar(
-        controller: _scrollController,
-        color: AppColors.shopping,
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSizes.p20),
-            child: Column(
-              children: [
-                gapH20,
-                const ShoppingListCategoryForm(),
-                gapH20,
-                ...productList.when(
-                  loading: () => [
-                    const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.shopping,
-                      ),
-                    ),
-                  ],
-                  error: (error, stackTrace) => [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        children: [
-                          Center(child: BodyText(error.toString(), size: 20)),
-                          gapH12,
-                          AppRoundedButton(
-                            onPressed: () =>
-                                ref.refresh(shoppingListUIProvider(listID)),
-                            text: "Recharger".hardcoded,
-                            primaryColor: AppColors.shopping,
-                            icon: Icons.refresh_rounded,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  data: (productDatas) {
-                    for (final category in productDatas.categories) {
-                      if (!(category.name ==
-                              ProductCategory.otherCategoryName &&
-                          ProductFilters.byCategoryId(
-                            list: productDatas.products,
-                            id: category.id,
-                          ).result.isEmpty &&
-                          productDatas.categories.length > 1)) {
-                        categoriesUI.add(ShoppingListCategoryContainer(
-                          category: category,
-                          products: ProductFilters.appliFilters(
-                            list: productDatas.products,
-                            filters: [
-                              ProductFilters.byCategoryId(id: category.id),
-                              ProductFilters.byArchived(flag: false),
-                            ],
-                          ),
-                        ));
-                      }
-                    }
-                    return categoriesUI;
-                  },
-                ),
-              ],
+      body: Stack(
+        children: [
+          const Positioned(
+            left: AppSizes.p20,
+            top: AppSizes.p20,
+            right: AppSizes.p20,
+            child: ShoppingListCategoryForm(),
+          ),
+          Positioned(
+            left: 0,
+            top: 0,
+            child: GestureDetector(
+              onTap: () {
+                animationController.toggleAnim();
+                unfocusKeyboard(context);
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 100),
+                color: animationState.overlayColor,
+                height: animationState.overlaySize,
+                width: animationState.overlaySize,
+              ),
             ),
           ),
-        ),
+          Positioned(
+            left: AppSizes.p20,
+            top: 0,
+            right: AppSizes.p20,
+            child: Container(
+              height: 100,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.7, 1],
+                  colors: [Colors.white, Colors.white10],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            bottom: 0,
+            child: AppScrollbar(
+              controller: _scrollController,
+              color: AppColors.shopping,
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSizes.p20),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 100),
+                      ...productList.when(
+                        loading: () => [
+                          const Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.shopping,
+                            ),
+                          ),
+                        ],
+                        error: (error, stackTrace) => [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Column(
+                              children: [
+                                Center(
+                                    child:
+                                        BodyText(error.toString(), size: 20)),
+                                gapH12,
+                                AppRoundedButton(
+                                  onPressed: () => ref
+                                      .refresh(shoppingListUIProvider(listID)),
+                                  text: "Recharger".hardcoded,
+                                  primaryColor: AppColors.shopping,
+                                  icon: Icons.refresh_rounded,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        data: (productDatas) {
+                          for (final category in productDatas.categories) {
+                            if (!(category.name ==
+                                    ProductCategory.otherCategoryName &&
+                                ProductFilters.byCategoryId(
+                                  list: productDatas.products,
+                                  id: category.id,
+                                ).result.isEmpty &&
+                                productDatas.categories.length > 1)) {
+                              categoriesUI.add(ShoppingListCategoryContainer(
+                                category: category,
+                                products: ProductFilters.appliFilters(
+                                  list: productDatas.products,
+                                  filters: [
+                                    ProductFilters.byCategoryId(
+                                        id: category.id),
+                                    ProductFilters.byArchived(flag: false),
+                                  ],
+                                ),
+                              ));
+                            }
+                          }
+                          return categoriesUI;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ].reversed.toList(),
       ),
     );
   }

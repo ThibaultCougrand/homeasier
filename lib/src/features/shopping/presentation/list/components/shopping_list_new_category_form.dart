@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/widgets/app_dropdown.dart';
+import 'package:homeasier/src/widgets/app_text.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
 
 class ShoppingListCategoryForm extends ConsumerStatefulWidget {
@@ -19,6 +23,8 @@ class _ShoppingListCategoryFormState
   final _formKey = GlobalKey<FormState>();
   final _node = FocusScopeNode();
   final _nameController = TextEditingController();
+  final _focusNode = FocusNode();
+  late bool _switchValue;
 
   String get name => _nameController.text;
 
@@ -28,36 +34,127 @@ class _ShoppingListCategoryFormState
     }
   }
 
+  void _handleFocusChange() {
+    final animationController =
+        ref.read(shoppingListInputAnimationProvider.notifier);
+    final animationState = ref.watch(shoppingListInputAnimationProvider);
+    if (_focusNode.hasFocus && !animationState.isOpened) {
+      animationController.toggleAnim();
+    }
+  }
+
+  @override
+  void initState() {
+    _switchValue = false;
+    _focusNode.addListener(_handleFocusChange);
+    super.initState();
+  }
+
   @override
   void dispose() {
     _node.dispose();
     _nameController.dispose();
+    _focusNode.removeListener(_handleFocusChange);
+    _focusNode.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(shoppingListControllerProvider);
+    final animationState = ref.watch(shoppingListInputAnimationProvider);
 
     return FocusScope(
       node: _node,
       child: Form(
         key: _formKey,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSizes.p12),
-          child: AppTextField(
-            controller: _nameController,
-            placeholder: "Nouvelle catégorie".hardcoded,
-            primaryColor: AppColors.shopping,
-            hasButton: true,
-            iconButton: Icons.add_rounded,
-            iconButtonColor: Colors.white,
-            buttonClick: () {
-              if (!state.isLoading) {
-                _submitForm(state, context);
-              }
-            },
-            isLoading: state.isLoading,
+        child: Container(
+          padding: const EdgeInsets.all(AppSizes.p12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: Colors.white,
+          ),
+          child: Column(
+            children: [
+              if (animationState.isOpened)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSizes.p16),
+                  child: SizedBox(
+                    height: 50,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Expanded(
+                                  child: BodyText(
+                                    "Article",
+                                    size: AppSizes.p16,
+                                    isCenter: true,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Transform.scale(
+                          scale: .9,
+                          child: Switch(
+                            value: _switchValue,
+                            onChanged: (value) => setState(() {
+                              _switchValue = value;
+                            }),
+                            thumbIcon: const MaterialStatePropertyAll(Icon(
+                              Icons.close,
+                              color: AppColors.shopping,
+                            )),
+                            thumbColor: const MaterialStatePropertyAll(
+                                AppColors.shopping),
+                            trackOutlineColor: const MaterialStatePropertyAll(
+                                AppColors.shopping),
+                            trackColor:
+                                const MaterialStatePropertyAll(Colors.white),
+                          ),
+                        ),
+                        Expanded(
+                                  child: BodyText(
+                                    "Catégorie",
+                                    size: AppSizes.p16,
+                                    isCenter: true,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              AppTextField(
+                controller: _nameController,
+                placeholder: "Ajouter à la liste".hardcoded,
+                primaryColor: AppColors.shopping,
+                hasButton: true,
+                iconButton: Icons.add_rounded,
+                iconButtonColor: Colors.white,
+                buttonClick: () {
+                  if (!state.isLoading) {
+                    _submitForm(state, context);
+                  }
+                },
+                isLoading: state.isLoading,
+                focusNode: _focusNode,
+              ),
+              if (animationState.isOpened)
+                const Padding(
+                  padding: EdgeInsets.all(AppSizes.p20),
+                  child: AppDropdown(
+                    value: [],
+                    items: [],
+                    color: AppColors.shopping,
+                    onChanged: null,
+                  ),
+                ),
+            ],
           ),
         ),
       ),

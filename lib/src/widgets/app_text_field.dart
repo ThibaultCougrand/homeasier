@@ -21,6 +21,7 @@ class AppTextField extends StatefulWidget {
     this.iconButton,
     this.iconButtonColor = Colors.white,
     this.buttonClick,
+    this.focusNode,
   });
 
   final TextEditingController? controller;
@@ -38,6 +39,7 @@ class AppTextField extends StatefulWidget {
   final IconData? iconButton;
   final Color iconButtonColor;
   final void Function()? buttonClick;
+  final FocusNode? focusNode;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -77,6 +79,7 @@ class _AppTextFieldState extends State<AppTextField> {
             obscureText: (widget.isPassword && !isVisible),
             onChanged: widget.onChanged,
             maxLines: widget.isLongText ? 5 : 1,
+            focusNode: widget.focusNode,
 
             decoration: InputDecoration(
               enabled: !widget.isLoading,
