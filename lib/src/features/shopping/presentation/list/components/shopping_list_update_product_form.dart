@@ -52,7 +52,7 @@ class _ShoppingListUpdateProductFormState
   }
 
   Future<void> _deleteItem() async {
-    //bool result = true;
+    bool result = true;
     final bool? confirmation = await showDialog<bool>(
       context: context,
       builder: (context) => AppYesNoDialog(
@@ -61,13 +61,13 @@ class _ShoppingListUpdateProductFormState
       ),
     );
     if (confirmation != null && confirmation) {
-      // result = await ref
-      //     .read(shoppingListControllerProvider.notifier)
-      //     .deleteCategory(widget.category);
+      result = await ref
+          .read(shoppingListControllerProvider.notifier)
+          .deleteProduct(widget.product);
 
-      // if (context.mounted && result) {
-      //   Navigator.pop(context);
-      // }
+      if (context.mounted && result) {
+        Navigator.pop(context);
+      }
     }
   }
 

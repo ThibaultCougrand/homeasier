@@ -93,8 +93,14 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
   }
 
   @override
-  Future<void> deleteProduct(Product product) {
+  Future<void> deleteProduct(Product product) async {
     try {
+      await _ref.read(remoteDbProvider).deleteData(
+            collection: _collection,
+            parentDocumentID: _ref.read(shoppingListOpenedIdProvider),
+            subCollection: _subCollection,
+            documentID: product.id,
+          );
     } on IAppException {
       rethrow;
     } catch (e) {

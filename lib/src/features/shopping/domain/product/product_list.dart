@@ -37,4 +37,12 @@ class ProductList extends _$ProductList {
       );
     }
   }
+
+  void deleteProduct(String id) {
+    if (state.hasValue) {
+      final stateCopy = state.value!;
+      stateCopy.removeAt(stateCopy.indexWhere((e) => e.id == id));
+      state = AsyncValue.data(stateCopy);
+    }
+  }
 }
