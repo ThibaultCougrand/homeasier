@@ -111,7 +111,7 @@ class ShoppingListPage extends ConsumerWidget {
                 unfocusKeyboard(context);
               },
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 100),
+                duration: animationState.openDuration,
                 color: animationState.overlayColor,
                 height: animationState.overlaySize,
                 width: animationState.overlaySize,
