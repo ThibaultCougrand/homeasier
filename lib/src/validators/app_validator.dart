@@ -16,6 +16,16 @@ class SpaceEscapeValidator implements StringValidator {
   }
 }
 
+class NotEmptyValidator implements StringValidator {
+  @override
+  String? validate(String? value) {
+    if (value == null || value.isEmpty) {
+      return "La saisie ne peut pas être vide".hardcoded;
+    }
+    return null;
+  }
+}
+
 /// Validator pour les champs de texts de types Pseudonymes
 class NameValidator implements StringValidator {
   @override

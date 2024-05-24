@@ -5,6 +5,7 @@ import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/widgets/app_dropdown.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 import 'package:homeasier/src/widgets/app_text_field.dart';
@@ -227,6 +228,8 @@ class _ShoppingListCategoryFormState
                   },
                   isLoading: state.isLoading,
                   focusNode: _focusNode,
+                  validator: (value) => NotEmptyValidator().validate(value),
+                  hasError: false,
                 ),
               ),
 

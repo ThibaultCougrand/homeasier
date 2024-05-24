@@ -22,6 +22,7 @@ class AppTextField extends StatefulWidget {
     this.iconButtonColor = Colors.white,
     this.buttonClick,
     this.focusNode,
+    this.hasError = true,
   });
 
   final TextEditingController? controller;
@@ -40,6 +41,7 @@ class AppTextField extends StatefulWidget {
   final Color iconButtonColor;
   final void Function()? buttonClick;
   final FocusNode? focusNode;
+  final bool hasError;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -82,6 +84,7 @@ class _AppTextFieldState extends State<AppTextField> {
             focusNode: widget.focusNode,
 
             decoration: InputDecoration(
+              errorStyle: widget.hasError ? null : const TextStyle(fontSize: 0),
               enabled: !widget.isLoading,
               focusColor: widget.primaryColor,
               enabledBorder: OutlineInputBorder(

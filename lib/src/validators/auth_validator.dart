@@ -30,7 +30,7 @@ class PasswordSignInValidator implements StringValidator {
   }
 }
 
-/// Validator pour les champs de texts de types mot de passe spécifiques à 
+/// Validator pour les champs de texts de types mot de passe spécifiques à
 /// l'inscription
 class PasswordSignUpValidator implements StringValidator {
   @override
@@ -45,13 +45,16 @@ class PasswordSignUpValidator implements StringValidator {
       return "Le mot de passe doit contenir au moins un chiffre".hardcoded;
     }
     if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return "Le mot de passe doit contenir au moins une lettre majuscule".hardcoded;
+      return "Le mot de passe doit contenir au moins une lettre majuscule"
+          .hardcoded;
     }
     if (!RegExp(r'[a-z]').hasMatch(value)) {
-      return "Le mot de passe doit contenir au moins une lettre minuscule".hardcoded;
+      return "Le mot de passe doit contenir au moins une lettre minuscule"
+          .hardcoded;
     }
     if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-      return "Le mot de passe doit contenir au moins un caractère spécial".hardcoded;
+      return "Le mot de passe doit contenir au moins un caractère spécial"
+          .hardcoded;
     }
     return null;
   }
