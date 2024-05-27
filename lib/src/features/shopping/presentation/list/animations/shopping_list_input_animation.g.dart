@@ -7,7 +7,7 @@ part of 'shopping_list_input_animation.dart';
 // **************************************************************************
 
 String _$shoppingListInputAnimationHash() =>
-    r'3755611773052990f8a9184cbcafb0486090b06a';
+    r'f79fcb26e4216ae1522d215a496a49bca94ee5aa';
 
 /// See also [ShoppingListInputAnimation].
 @ProviderFor(ShoppingListInputAnimation)

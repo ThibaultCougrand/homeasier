@@ -17,10 +17,17 @@ class ShoppingListController extends _$ShoppingListController {
   @override
   FutureOr<void> build() {}
 
-  Future<void> addCategory(String name) async {
+  Future<bool> addCategory(String name) async {
     final useCase = ref.read(addShoppingListCategoryUseCaseProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => useCase.execute(name));
+    final result = await AsyncValue.guard(() => useCase.execute(name));
+    if (result.hasError) {
+      state = AsyncError(result.error!, result.stackTrace!);
+      return false;
+    } else {
+      state = const AsyncData(null);
+      return true;
+    }
   }
 
   Future<bool> updateCategory(
@@ -30,7 +37,8 @@ class ShoppingListController extends _$ShoppingListController {
   ) async {
     final useCase = ref.read(updateShoppingListCategoryUseCaseProvider);
     state = const AsyncValue.loading();
-    final result = await AsyncValue.guard(() => useCase.execute(name, note, category));
+    final result =
+        await AsyncValue.guard(() => useCase.execute(name, note, category));
     if (result.hasError) {
       state = AsyncError(result.error!, result.stackTrace!);
       return false;
@@ -53,10 +61,18 @@ class ShoppingListController extends _$ShoppingListController {
     }
   }
 
-  Future<void> addProduct(String name, String categoryId) async {
+  Future<bool> addProduct(String name, String categoryId) async {
     final useCase = ref.read(addProductUseCaseProvider);
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => useCase.execute(name, categoryId));
+    final result =
+        await AsyncValue.guard(() => useCase.execute(name, categoryId));
+    if (result.hasError) {
+      state = AsyncError(result.error!, result.stackTrace!);
+      return false;
+    } else {
+      state = const AsyncData(null);
+      return true;
+    }
   }
 
   Future<bool> updateProduct(
@@ -79,7 +95,7 @@ class ShoppingListController extends _$ShoppingListController {
     }
   }
 
-    Future<bool> deleteProduct(Product product) async {
+  Future<bool> deleteProduct(Product product) async {
     final useCase = ref.read(deleteShoppingProductUseCaseProvider);
     state = const AsyncValue.loading();
     final result = await AsyncValue.guard(() => useCase.execute(product));
@@ -98,7 +114,7 @@ class ShoppingListController extends _$ShoppingListController {
     state = await AsyncValue.guard(() => useCase.execute());
   }
 
-    Future<void> pickPhoto() async {
+  Future<void> pickPhoto() async {
     final useCase = ref.read(pickPhotoShoppingUseCaseProvider);
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(() => useCase.execute());

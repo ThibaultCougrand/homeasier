@@ -7,7 +7,7 @@ part of 'shopping_list_controller.dart';
 // **************************************************************************
 
 String _$shoppingListControllerHash() =>
-    r'92a76a79ba8297ebd40e39ca7674659100fbfa6d';
+    r'bd023af6d93a450be2b002be726b97af8812c45a';
 
 /// See also [ShoppingListController].
 @ProviderFor(ShoppingListController)

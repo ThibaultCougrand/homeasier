@@ -8,6 +8,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
+import 'package:homeasier/src/utils/tools_fonctions.dart';
 import 'package:homeasier/src/validators/app_validator.dart';
 import 'package:homeasier/src/validators/shopping_validator.dart';
 import 'package:homeasier/src/widgets/app_dropdown.dart';
@@ -55,8 +56,25 @@ class _ShoppingListGlobalFormState
   /// Retour :
   /// - `Future<void>`
   Future<void> _submitForm(AsyncValue<void> state, BuildContext context) async {
+    final animationController =
+        ref.read(shoppingListInputAnimationProvider.notifier);
+
     if (_formKey.currentState!.validate()) {
-      ref.read(shoppingListControllerProvider.notifier).addCategory(name);
+      late bool result;
+      if (_switchValue) {
+        result = await ref
+            .read(shoppingListControllerProvider.notifier)
+            .addCategory(name);
+      } else {
+        result = await ref
+            .read(shoppingListControllerProvider.notifier)
+            .addProduct(name, _selectedCategoryId);
+      }
+      if (context.mounted && result) {
+        unfocusKeyboard(context);
+        _nameController.clear();
+        animationController.toggleAnim();
+      }
     }
   }
 

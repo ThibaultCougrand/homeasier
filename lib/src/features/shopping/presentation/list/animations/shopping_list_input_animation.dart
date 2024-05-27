@@ -95,6 +95,30 @@ class ShoppingListInputAnimation extends _$ShoppingListInputAnimation {
     }
   }
 
+  void closeContainer() {
+    state = state.copyWith(
+      isAnimated: true,
+      overlaySize: 0,
+      overlayColor: Colors.transparent,
+      containerHeight: 50,
+      containerPadding: EdgeInsets.zero,
+      switchOpacity: 0,
+      switchHeight: 0,
+      switchPadding: EdgeInsets.zero,
+      dropdownOpacity: 0,
+      dropdownHeight: 0,
+      dropdownPadding: EdgeInsets.zero,
+    );
+    Timer(
+      const Duration(milliseconds: 120),
+      () => state = state.copyWith(isOpened: false),
+    );
+    Timer(
+      state.openDuration + delay,
+      () => state = state.copyWith(isAnimated: false),
+    );
+  }
+
   void toProduct() {
     state = state.copyWith(
       isProduct: true,
