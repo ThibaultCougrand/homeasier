@@ -11,7 +11,7 @@ import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_li
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_category_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
-import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_category_form.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_global_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
@@ -100,7 +100,7 @@ class ShoppingListPage extends ConsumerWidget {
             left: AppSizes.p20,
             top: AppSizes.p20,
             right: AppSizes.p20,
-            child: ShoppingListCategoryForm(),
+            child: ShoppingListGlobalForm(),
           ),
           Positioned(
             left: 0,

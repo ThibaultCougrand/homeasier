@@ -32,7 +32,7 @@ class AppDropdown extends StatelessWidget {
         icon: Icon(Icons.keyboard_arrow_down, color: color),
         //style: GoogleFonts.nunito(color: AppColors.darkBlue, fontSize: 16),
         decoration: InputDecoration(
-          constraints: const BoxConstraints(maxHeight: 50, minHeight: 50),
+          constraints: const BoxConstraints(maxHeight: 70, minHeight: 70),
           prefixIcon: const SizedBox(width: 20),
           prefixIconConstraints: const BoxConstraints(maxWidth: 20),
           errorStyle:

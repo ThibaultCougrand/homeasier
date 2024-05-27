@@ -10,6 +10,10 @@ part 'shopping_list_input_animation.g.dart';
 
 @riverpod
 class ShoppingListInputAnimation extends _$ShoppingListInputAnimation {
+  static double switchHeight = 60;
+  static double inputHeight = 0;
+  static double dropdownHeight = 100;
+
   @override
   ShoppingListInputAnimationValue build() {
     return ShoppingListInputAnimationValue(
@@ -45,9 +49,9 @@ class ShoppingListInputAnimation extends _$ShoppingListInputAnimation {
       );
       Timer(state.opacityDuration, () {
         state = state.copyWith(
-          switchHeight: 80,
+          switchHeight: switchHeight,
           switchPadding: const EdgeInsets.symmetric(vertical: AppSizes.p16),
-          dropdownHeight: state.isProduct ? 80 : 0,
+          dropdownHeight: state.isProduct ? dropdownHeight : 0,
           dropdownPadding: state.isProduct
               ? const EdgeInsets.all(AppSizes.p20)
               : EdgeInsets.zero,
@@ -96,7 +100,7 @@ class ShoppingListInputAnimation extends _$ShoppingListInputAnimation {
       isProduct: true,
       containerHeight: 250,
       dropdownOpacity: 1,
-      dropdownHeight: 80,
+      dropdownHeight: dropdownHeight,
       dropdownPadding: const EdgeInsets.all(AppSizes.p20),
     );
   }

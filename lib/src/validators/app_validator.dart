@@ -5,6 +5,10 @@ abstract class StringValidator {
   String? validate(String? value);
 }
 
+abstract class StringCompareValidator {
+  String? validate(String? value, String patern);
+}
+
 /// Implémentation de validator qui refuse les espaces
 class SpaceEscapeValidator implements StringValidator {
   @override
