@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
+import 'package:homeasier/src/features/shopping/domain/product/product_sorts.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
 import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
@@ -201,7 +203,6 @@ class ShoppingListPage extends ConsumerWidget {
                       //-------------------------------------------------------------------
 
                       ...productList.when(
-
                         //-------------------------------------------------------------------
                         // Loading
                         //-------------------------------------------------------------------
@@ -238,11 +239,11 @@ class ShoppingListPage extends ConsumerWidget {
                             ),
                           ),
                         ],
- 
+
                         //-------------------------------------------------------------------
                         // Data
                         //-------------------------------------------------------------------
-                        
+
                         data: (productDatas) {
                           for (final category in productDatas.categories) {
                             if (!(category.name ==
@@ -252,16 +253,22 @@ class ShoppingListPage extends ConsumerWidget {
                                   id: category.id,
                                 ).result.isEmpty &&
                                 productDatas.categories.length > 1)) {
+                              List<Product> productList =
+                                  ProductFilters.appliFilters(
+                                list: productDatas.products,
+                                filters: [
+                                  ProductFilters.byCategoryId(id: category.id),
+                                  ProductFilters.byArchived(flag: false),
+                                ],
+                              );
+
+                              productList =
+                                  ProductSorts.byIsChecked(list: productList)
+                                      .result;
+
                               categoriesUI.add(ShoppingListCategoryContainer(
                                 category: category,
-                                products: ProductFilters.appliFilters(
-                                  list: productDatas.products,
-                                  filters: [
-                                    ProductFilters.byCategoryId(
-                                        id: category.id),
-                                    ProductFilters.byArchived(flag: false),
-                                  ],
-                                ),
+                                products: productList,
                               ));
                             }
                           }

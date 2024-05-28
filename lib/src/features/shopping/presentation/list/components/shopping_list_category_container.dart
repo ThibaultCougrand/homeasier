@@ -28,7 +28,6 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
-
   //-------------------------------------------------------------------
   // Variables
   //-------------------------------------------------------------------
@@ -54,7 +53,6 @@ class _ShoppingListCategoryContainerState
 
   @override
   Widget build(BuildContext context) {
-
     //-------------------------------------------------------------------
     // Variables de build
     //-------------------------------------------------------------------
@@ -87,11 +85,11 @@ class _ShoppingListCategoryContainerState
                   : null,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSizes.p12),
-                
+
                 //-------------------------------------------------------------------
                 // Header
                 //-------------------------------------------------------------------
-                
+
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -190,10 +188,8 @@ class _ShoppingListCategoryContainerState
                     ShoppingListProductForm(categoryId: widget.category.id),
                     gapH12,
                     ...widget.products.map(
-                      (product) => ShoppingListProductContainer(
-                        isChecked: false,
-                        product: product,
-                      ),
+                      (product) =>
+                          ShoppingListProductContainer(product: product),
                     ),
                   ],
                 ),

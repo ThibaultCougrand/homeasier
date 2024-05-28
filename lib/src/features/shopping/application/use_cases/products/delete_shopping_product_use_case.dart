@@ -14,12 +14,11 @@ class DeleteShoppingProductUseCase {
 
   Future<void> execute(Product product) async {
     final repo = ref.read(productsRemoteRepositoryProvider);
+    final listId = ref.read(shoppingListOpenedIdProvider);
 
     repo.deleteProduct(product);
 
-    ref.read(productListProvider(
-      ref.read(shoppingListOpenedIdProvider),
-    ).notifier).deleteProduct(product.id);
+    ref.read(productListProvider(listId).notifier).deleteProduct(product.id);
   }
 }
 

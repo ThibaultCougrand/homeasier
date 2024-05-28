@@ -2,6 +2,7 @@ import 'package:homeasier/src/features/shopping/application/use_cases/category/a
 import 'package:homeasier/src/features/shopping/application/use_cases/category/delete_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/category/update_shopping_list_category_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/add_shopping_product_use_case.dart';
+import 'package:homeasier/src/features/shopping/application/use_cases/products/check_shopping_product_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/delete_shopping_product_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/pick_photo_shopping_use_case.dart';
 import 'package:homeasier/src/features/shopping/application/use_cases/products/take_photo_shopping_use_case.dart';
@@ -93,6 +94,11 @@ class ShoppingListController extends _$ShoppingListController {
       state = const AsyncData(null);
       return true;
     }
+  }
+
+  Future<void> checkProduct(Product product) async {
+    final useCase = ref.read(checkShoppingProductUseCaseProvider);
+    state = await AsyncValue.guard(() => useCase.execute(product));
   }
 
   Future<bool> deleteProduct(Product product) async {

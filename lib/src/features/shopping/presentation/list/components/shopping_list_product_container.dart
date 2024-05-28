@@ -4,60 +4,28 @@ import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_product_form.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
 import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
-class ShoppingListProductContainer extends ConsumerStatefulWidget {
+class ShoppingListProductContainer extends ConsumerWidget {
   const ShoppingListProductContainer({
     super.key,
-    required this.isChecked,
     required this.product,
   });
-  final bool isChecked;
   final Product product;
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _ShoppingListProductContainerState();
-}
-
-class _ShoppingListProductContainerState
-    extends ConsumerState<ShoppingListProductContainer> {
-
-  //-------------------------------------------------------------------
-  // Variables
-  //-------------------------------------------------------------------
-
-  late bool _isChecked;
-
-  //-------------------------------------------------------------------
-  // Fonctions
-  //-------------------------------------------------------------------
-
-  void toggleChecked({bool? value}) {
-    if (value == null) {
-      setState(() => _isChecked = !_isChecked);
-    } else {
-      setState(() => _isChecked = value);
-    }
-  }
-
-  //-------------------------------------------------------------------
-  // Overrides
-  //-------------------------------------------------------------------
-
-  @override
-  void initState() {
-    super.initState();
-    _isChecked = widget.isChecked;
-  }
 
   //-------------------------------------------------------------------
   // Build
   //-------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+
+    final controller = ref.read(shoppingListControllerProvider.notifier);
 
     //-------------------------------------------------------------------
     // UI
@@ -69,18 +37,17 @@ class _ShoppingListProductContainerState
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.shopping, width: 1),
-        color: _isChecked ? AppColors.shopping : Colors.white,
+        color: product.isChecked ? AppColors.shopping : Colors.white,
       ),
       child: InkWell(
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        onTap: () => toggleChecked(),
+        onTap: () => controller.checkProduct(product),
         child: Padding(
           padding: const EdgeInsets.all(AppSizes.p4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-
               //-------------------------------------------------------------------
               // Iconne Check
               //-------------------------------------------------------------------
@@ -100,8 +67,8 @@ class _ShoppingListProductContainerState
 
               Flexible(
                 child: Heading2(
-                  widget.product.name,
-                  color: _isChecked ? Colors.white : null,
+                  product.name,
+                  color: product.isChecked ? Colors.white : null,
                   size: AppSizes.p16,
                   overflow: TextOverflow.clip,
                 ),
@@ -119,8 +86,7 @@ class _ShoppingListProductContainerState
                     context: context,
                     padding: const EdgeInsets.only(
                         top: 10, left: 30, right: 30, bottom: 30),
-                    child:
-                        ShoppingListUpdateProductForm(product: widget.product),
+                    child: ShoppingListUpdateProductForm(product: product),
                   );
                 },
                 child: AnimatedContainer(
@@ -128,11 +94,13 @@ class _ShoppingListProductContainerState
                   padding: const EdgeInsets.all(AppSizes.p4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: _isChecked ? Colors.white : AppColors.shopping,
+                    color:
+                        product.isChecked ? Colors.white : AppColors.shopping,
                   ),
                   child: Icon(
                     Icons.more_horiz_rounded,
-                    color: _isChecked ? AppColors.shopping : Colors.white,
+                    color:
+                        product.isChecked ? AppColors.shopping : Colors.white,
                     size: AppSizes.p32,
                   ),
                 ),

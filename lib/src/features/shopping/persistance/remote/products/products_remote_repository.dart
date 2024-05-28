@@ -73,6 +73,8 @@ class ProductsRemoteRepository implements IProductsRemoteRepository {
         'categoryId': product.categoryId,
         'note': product.note,
         'photo': product.photo,
+        'isChecked': product.isChecked,
+        //'isArchived': product.isArchived,
         //'position': category.position,
         'lastUpdate': product.lastUpdate,
       };

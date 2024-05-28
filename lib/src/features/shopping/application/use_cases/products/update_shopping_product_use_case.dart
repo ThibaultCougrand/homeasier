@@ -41,9 +41,7 @@ class UpdateShoppingProductUseCase {
       await repo.updateProduct(updatedProduct);
 
       ref
-          .read(productListProvider(
-            ref.read(shoppingListOpenedIdProvider),
-          ).notifier)
+          .read(productListProvider(listId).notifier)
           .updateProduct(updatedProduct);
     } on IAppException {
       rethrow;

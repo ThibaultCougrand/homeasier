@@ -23,7 +23,7 @@ class ProductList extends _$ProductList {
       final stateCopy = state.value!;
       stateCopy.add(newProduct);
       state = AsyncValue.data(
-        ProductSorts.byLastUpdate(list: stateCopy).result,
+        stateCopy,
       );
     }
   }
@@ -33,7 +33,7 @@ class ProductList extends _$ProductList {
       final stateCopy = state.value!;
       stateCopy[stateCopy.indexWhere((e) => e.id == product.id)] = product;
       state = AsyncValue.data(
-        ProductSorts.byLastUpdate(list: stateCopy).result,
+        stateCopy,
       );
     }
   }
