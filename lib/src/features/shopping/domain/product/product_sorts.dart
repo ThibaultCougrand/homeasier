@@ -15,19 +15,22 @@ class ProductSorts with _$ProductSorts {
       byLastUpdate: (list) {
         List<Product> uList = [];
         uList.addAll(list ?? []);
-        uList.sort((a, b) => a.lastUpdate.compareTo(b.lastUpdate));
+        uList.sort((a, b) => b.lastUpdate.compareTo(a.lastUpdate));
         return uList;
       },
       byIsChecked: (list) {
         List<Product> uList = [];
         uList.addAll(list ?? []);
-        uList.sort((a, b) => b.isChecked ? 1 : -1);
-        return uList;
+        var checked = uList.where((e) => e.isChecked).toList();
+        var notChecked = uList.where((e) => !e.isChecked).toList();
+        checked = ProductSorts.byLastUpdate(list: checked).result;
+        notChecked = ProductSorts.byLastUpdate(list: notChecked).result;
+        return [...notChecked, ...checked];
       },
     );
   }
 
-  static List<Product> appliFilters(
+  static List<Product> appliSorts(
     List<Product> list,
     List<ProductSorts> sorts,
   ) {
