@@ -18,7 +18,6 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
     required this.category,
     required this.products,
   });
-
   final ProductCategory category;
   final List<Product> products;
 
@@ -29,7 +28,16 @@ class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListCategoryContainerState
     extends ConsumerState<ShoppingListCategoryContainer> {
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
+
   late int _notifNumber;
+
+  //-------------------------------------------------------------------
+  // Overrides
+  //-------------------------------------------------------------------
 
   @override
   void initState() {
@@ -40,12 +48,25 @@ class _ShoppingListCategoryContainerState
     ).result.length;
   }
 
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
+
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+
     final animationController = ref
         .read(shoppingListCategoryAnimationProvider(widget.category).notifier);
     final animationValue =
         ref.watch(shoppingListCategoryAnimationProvider(widget.category));
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSizes.p20),
@@ -66,9 +87,18 @@ class _ShoppingListCategoryContainerState
                   : null,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSizes.p12),
+                
+                //-------------------------------------------------------------------
+                // Header
+                //-------------------------------------------------------------------
+                
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    //-------------------------------------------------------------------
+                    // Flèche avec rotation
+                    //-------------------------------------------------------------------
+
                     AnimatedRotation(
                       duration: animationValue.openDuration,
                       turns: animationValue.isOpened ? 0.25 : 0.75,
@@ -81,6 +111,11 @@ class _ShoppingListCategoryContainerState
                         ),
                       ),
                     ),
+
+                    //-------------------------------------------------------------------
+                    // Nom de la catégorie
+                    //-------------------------------------------------------------------
+
                     Flexible(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -110,6 +145,11 @@ class _ShoppingListCategoryContainerState
                         ],
                       ),
                     ),
+
+                    //-------------------------------------------------------------------
+                    // Bouton de modification
+                    //-------------------------------------------------------------------
+
                     IconButton(
                       onPressed: () {
                         AppBottomSheet.showModal(
@@ -131,6 +171,11 @@ class _ShoppingListCategoryContainerState
                 ),
               ),
             ),
+
+            //-------------------------------------------------------------------
+            // Container de la liste des articles
+            //-------------------------------------------------------------------
+
             AnimatedContainer(
               duration: animationValue.openDuration,
               curve: animationValue.isOpened ? Curves.easeInOut : Curves.easeIn,

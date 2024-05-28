@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
@@ -22,30 +21,54 @@ import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingListPage extends ConsumerWidget {
   ShoppingListPage({super.key, required this.listID});
+  final String listID;
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
 
   final _scrollController = ScrollController();
-  final String listID;
+
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    //-------------------------------------------------------------------
+    // After Build
+    //-------------------------------------------------------------------
+
     actionAfterBuild((p0) {
       ref.read(shoppingListOpenedIdProvider.notifier).change(listID);
     });
+
+    //-------------------------------------------------------------------
+    // Gestion erreurs
+    //-------------------------------------------------------------------
 
     ref.listen(
       shoppingListControllerProvider,
       (_, state) => state.showAlertDialogOnError(context, AppColors.shopping),
     );
 
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+
     final shoppingList = ShoppingListFilters.getOne(
       list: ref.read(shoppingListListProvider).value!,
       id: listID,
     ).result.first;
     final productList = ref.watch(shoppingListUIProvider(listID));
-    final List<ShoppingListCategoryContainer> categoriesUI = [];
+    final categoriesUI = <ShoppingListCategoryContainer>[];
     final animationState = ref.watch(shoppingListInputAnimationProvider);
     final animationController =
         ref.read(shoppingListInputAnimationProvider.notifier);
+
+    //-------------------------------------------------------------------
+    // Fonctions de build
+    //-------------------------------------------------------------------
 
     void openCloseCategoriesContainer(WidgetRef ref) {
       final List<ProductCategory> openedCategories = [];
@@ -69,6 +92,10 @@ class ShoppingListPage extends ConsumerWidget {
         }
       }
     }
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return Scaffold(
       appBar: AppBar(
@@ -96,12 +123,21 @@ class ShoppingListPage extends ConsumerWidget {
       ),
       body: Stack(
         children: [
+          //-------------------------------------------------------------------
+          // Global Form
+          //-------------------------------------------------------------------
+
           const Positioned(
             left: AppSizes.p20,
             top: AppSizes.p20,
             right: AppSizes.p20,
             child: ShoppingListGlobalForm(),
           ),
+
+          //-------------------------------------------------------------------
+          // Overlay du global form
+          //-------------------------------------------------------------------
+
           Positioned(
             left: 0,
             top: 0,
@@ -118,6 +154,11 @@ class ShoppingListPage extends ConsumerWidget {
               ),
             ),
           ),
+
+          //-------------------------------------------------------------------
+          // Effet Gradient derrière global form
+          //-------------------------------------------------------------------
+
           Positioned(
             left: AppSizes.p20,
             top: 0,
@@ -134,6 +175,11 @@ class ShoppingListPage extends ConsumerWidget {
               ),
             ),
           ),
+
+          //-------------------------------------------------------------------
+          // Liste de blocs catégories
+          //-------------------------------------------------------------------
+
           Positioned(
             left: 0,
             top: 0,
@@ -149,7 +195,17 @@ class ShoppingListPage extends ConsumerWidget {
                   child: Column(
                     children: [
                       const SizedBox(height: 100),
+
+                      //-------------------------------------------------------------------
+                      // Chargement du provider list
+                      //-------------------------------------------------------------------
+
                       ...productList.when(
+
+                        //-------------------------------------------------------------------
+                        // Loading
+                        //-------------------------------------------------------------------
+
                         loading: () => [
                           const Center(
                             child: CircularProgressIndicator(
@@ -157,6 +213,11 @@ class ShoppingListPage extends ConsumerWidget {
                             ),
                           ),
                         ],
+
+                        //-------------------------------------------------------------------
+                        // Error
+                        //-------------------------------------------------------------------
+
                         error: (error, stackTrace) => [
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -177,6 +238,11 @@ class ShoppingListPage extends ConsumerWidget {
                             ),
                           ),
                         ],
+ 
+                        //-------------------------------------------------------------------
+                        // Data
+                        //-------------------------------------------------------------------
+                        
                         data: (productDatas) {
                           for (final category in productDatas.categories) {
                             if (!(category.name ==

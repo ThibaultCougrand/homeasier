@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
@@ -21,13 +23,26 @@ class ShoppingListUpdateCategoryForm extends ConsumerStatefulWidget {
 
 class _ShoppingListUpdateCategoryFormState
     extends ConsumerState<ShoppingListUpdateCategoryForm> {
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
+
   final _formKey = GlobalKey<FormState>();
   final _node = FocusScopeNode();
   final _nameController = TextEditingController();
   final _noteController = TextEditingController();
 
+  //-------------------------------------------------------------------
+  // Getters
+  //-------------------------------------------------------------------
+
   String get name => _nameController.text;
   String get note => _noteController.text;
+
+  //-------------------------------------------------------------------
+  // Fonctions
+  //-------------------------------------------------------------------
 
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
@@ -62,6 +77,10 @@ class _ShoppingListUpdateCategoryFormState
     }
   }
 
+  //-------------------------------------------------------------------
+  // Overrides
+  //-------------------------------------------------------------------
+
   @override
   void initState() {
     _nameController.text = widget.category.name;
@@ -77,12 +96,25 @@ class _ShoppingListUpdateCategoryFormState
     super.dispose();
   }
 
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
+
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+    
     final state = ref.watch(shoppingListControllerProvider);
     final bool isUpdatable =
         (widget.category.name != name && name.isNotEmpty) ||
             (widget.category.note ?? "") != note;
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return FocusScope(
       node: _node,
@@ -90,9 +122,19 @@ class _ShoppingListUpdateCategoryFormState
         key: _formKey,
         child: Column(
           children: [
+
+            //-------------------------------------------------------------------
+            // Header
+            //-------------------------------------------------------------------
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
+                //-------------------------------------------------------------------
+                // Bouton suppression
+                //-------------------------------------------------------------------
+
                 IconButton(
                   onPressed: () => !state.isLoading ? _deleteItem() : null,
                   iconSize: 35,
@@ -101,6 +143,11 @@ class _ShoppingListUpdateCategoryFormState
                     color: AppColors.shopping,
                   ),
                 ),
+
+                //-------------------------------------------------------------------
+                // Bouton validation
+                //-------------------------------------------------------------------
+
                 if (isUpdatable)
                   IconButton(
                     onPressed: () => !state.isLoading ? _submitForm() : null,
@@ -113,6 +160,11 @@ class _ShoppingListUpdateCategoryFormState
               ],
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Input nom
+            //-------------------------------------------------------------------
+
             AppTextField(
               controller: _nameController,
               placeholder: "Nom de la catégorie".hardcoded,
@@ -122,6 +174,11 @@ class _ShoppingListUpdateCategoryFormState
               isLoading: state.isLoading,
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Input notes
+            //-------------------------------------------------------------------
+
             AppTextField(
               controller: _noteController,
               placeholder: "Notes...".hardcoded,

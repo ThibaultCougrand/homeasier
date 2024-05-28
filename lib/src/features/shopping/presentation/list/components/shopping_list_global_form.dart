@@ -121,6 +121,7 @@ class _ShoppingListGlobalFormState
     //-------------------------------------------------------------------
     // Build Variables
     //-------------------------------------------------------------------
+
     final state = ref.watch(shoppingListControllerProvider);
     final animationState = ref.watch(shoppingListInputAnimationProvider);
     final animationController =
@@ -128,6 +129,10 @@ class _ShoppingListGlobalFormState
     final listId = ref.read(shoppingListOpenedIdProvider);
     final categories =
         ref.watch(shoppingListUIProvider(listId)).value!.categories;
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return FocusScope(
       node: _node,
@@ -146,6 +151,7 @@ class _ShoppingListGlobalFormState
               //-------------------------------------------------------------------
               // Bloc switch pour choix du form
               //-------------------------------------------------------------------
+
               if (animationState.isOpened)
                 AnimatedOpacity(
                   duration: animationState.openDuration,
@@ -160,6 +166,7 @@ class _ShoppingListGlobalFormState
                         //-------------------------------------------------------------------
                         // Titre product
                         //-------------------------------------------------------------------
+
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
@@ -187,6 +194,7 @@ class _ShoppingListGlobalFormState
                         //-------------------------------------------------------------------
                         // Switch
                         //-------------------------------------------------------------------
+
                         Transform.scale(
                           scale: .9,
                           child: Switch(
@@ -213,6 +221,7 @@ class _ShoppingListGlobalFormState
                         //-------------------------------------------------------------------
                         // Titre category
                         //-------------------------------------------------------------------
+
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
@@ -244,6 +253,7 @@ class _ShoppingListGlobalFormState
               //-------------------------------------------------------------------
               // Champ de text pour saisie product ou category
               //-------------------------------------------------------------------
+
               Expanded(
                 child: Center(
                   child: AppTextField(
@@ -269,6 +279,7 @@ class _ShoppingListGlobalFormState
               //-------------------------------------------------------------------
               // Dropdown pour choix category
               //-------------------------------------------------------------------
+              
               if (animationState.isOpened)
                 AnimatedOpacity(
                   duration: animationState.opacityDuration,

@@ -8,7 +8,6 @@ import 'package:homeasier/src/widgets/app_text_field.dart';
 
 class ShoppingListProductForm extends ConsumerStatefulWidget {
   const ShoppingListProductForm({super.key, required this.categoryId});
-
   final String categoryId;
 
   @override
@@ -18,11 +17,24 @@ class ShoppingListProductForm extends ConsumerStatefulWidget {
 
 class _ShoppingListProductFormState
     extends ConsumerState<ShoppingListProductForm> {
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
+
   final _formKey = GlobalKey<FormState>();
   final _node = FocusScopeNode();
   final _nameController = TextEditingController();
 
+  //-------------------------------------------------------------------
+  // Getters
+  //-------------------------------------------------------------------
+
   String get name => _nameController.text;
+
+  //-------------------------------------------------------------------
+  // Fonctions
+  //-------------------------------------------------------------------
 
   Future<void> _submitForm(AsyncValue<void> state, BuildContext context) async {
     if (_formKey.currentState!.validate()) {
@@ -32,6 +44,10 @@ class _ShoppingListProductFormState
     }
   }
 
+  //-------------------------------------------------------------------
+  // Overrides
+  //-------------------------------------------------------------------
+
   @override
   void dispose() {
     _node.dispose();
@@ -39,14 +55,32 @@ class _ShoppingListProductFormState
     super.dispose();
   }
 
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
+
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+
     final state = ref.watch(shoppingListControllerProvider);
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return FocusScope(
       node: _node,
       child: Form(
         key: _formKey,
+
+        //-------------------------------------------------------------------
+        // Input nom d'article
+        //-------------------------------------------------------------------
+
         child: AppTextField(
           controller: _nameController,
           placeholder: "Nouvel article".hardcoded,

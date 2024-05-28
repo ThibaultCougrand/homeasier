@@ -13,7 +13,6 @@ class ShoppingListProductContainer extends ConsumerStatefulWidget {
     required this.isChecked,
     required this.product,
   });
-
   final bool isChecked;
   final Product product;
 
@@ -24,7 +23,16 @@ class ShoppingListProductContainer extends ConsumerStatefulWidget {
 
 class _ShoppingListProductContainerState
     extends ConsumerState<ShoppingListProductContainer> {
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
+
   late bool _isChecked;
+
+  //-------------------------------------------------------------------
+  // Fonctions
+  //-------------------------------------------------------------------
 
   void toggleChecked({bool? value}) {
     if (value == null) {
@@ -34,14 +42,27 @@ class _ShoppingListProductContainerState
     }
   }
 
+  //-------------------------------------------------------------------
+  // Overrides
+  //-------------------------------------------------------------------
+
   @override
   void initState() {
     super.initState();
     _isChecked = widget.isChecked;
   }
 
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       margin: const EdgeInsets.only(bottom: AppSizes.p12),
@@ -59,6 +80,11 @@ class _ShoppingListProductContainerState
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+
+              //-------------------------------------------------------------------
+              // Iconne Check
+              //-------------------------------------------------------------------
+
               const Padding(
                 padding: EdgeInsets.all(AppSizes.p4),
                 child: Icon(
@@ -67,6 +93,11 @@ class _ShoppingListProductContainerState
                   size: AppSizes.p32,
                 ),
               ),
+
+              //-------------------------------------------------------------------
+              // Nom du produit
+              //-------------------------------------------------------------------
+
               Flexible(
                 child: Heading2(
                   widget.product.name,
@@ -75,6 +106,11 @@ class _ShoppingListProductContainerState
                   overflow: TextOverflow.clip,
                 ),
               ),
+
+              //-------------------------------------------------------------------
+              // Bouton modification
+              //-------------------------------------------------------------------
+
               InkWell(
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,

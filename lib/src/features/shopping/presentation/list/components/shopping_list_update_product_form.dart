@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
@@ -21,7 +23,6 @@ class ShoppingListUpdateProductForm extends ConsumerStatefulWidget {
     super.key,
     required this.product,
   });
-
   final Product product;
 
   @override
@@ -31,14 +32,27 @@ class ShoppingListUpdateProductForm extends ConsumerStatefulWidget {
 
 class _ShoppingListUpdateProductFormState
     extends ConsumerState<ShoppingListUpdateProductForm> {
+
+  //-------------------------------------------------------------------
+  // Variables
+  //-------------------------------------------------------------------
+
   final _formKey = GlobalKey<FormState>();
   final _node = FocusScopeNode();
   final _nameController = TextEditingController();
   final _noteController = TextEditingController();
   late String _selectedCategoryId;
 
+  //-------------------------------------------------------------------
+  // Getters
+  //-------------------------------------------------------------------
+
   String get name => _nameController.text;
   String get note => _noteController.text;
+
+  //-------------------------------------------------------------------
+  // Fonctions
+  //-------------------------------------------------------------------
 
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
@@ -112,6 +126,10 @@ class _ShoppingListUpdateProductFormState
     );
   }
 
+  //-------------------------------------------------------------------
+  // Overrides
+  //-------------------------------------------------------------------
+
   @override
   void initState() {
     _nameController.text = widget.product.name;
@@ -128,23 +146,36 @@ class _ShoppingListUpdateProductFormState
     super.dispose();
   }
 
+  //-------------------------------------------------------------------
+  // Build
+  //-------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
+
+    //-------------------------------------------------------------------
+    // Variables de build
+    //-------------------------------------------------------------------
+
     final state = ref.watch(shoppingListControllerProvider);
     final listId = ref.read(shoppingListOpenedIdProvider);
     final categories =
         ref.watch(shoppingListUIProvider(listId)).value!.categories;
-    final bool hasPhoto = ref.watch(tempProductPhotoProvider) != null ||
+    final hasPhoto = ref.watch(tempProductPhotoProvider) != null ||
         widget.product.photo.isNotEmpty;
-    final bool hasTempPhoto = ref.watch(tempProductPhotoProvider) != null;
-    final bool hasOnlyOnlinePhoto =
+    final hasTempPhoto = ref.watch(tempProductPhotoProvider) != null;
+    final hasOnlyOnlinePhoto =
         ref.watch(tempProductPhotoProvider) == null &&
             widget.product.photo.isNotEmpty;
 
-    final bool isUpdatable = (widget.product.name != name && name.isNotEmpty) ||
+    final isUpdatable = (widget.product.name != name && name.isNotEmpty) ||
         (widget.product.note ?? "") != note ||
         _selectedCategoryId != widget.product.categoryId ||
         hasTempPhoto;
+
+    //-------------------------------------------------------------------
+    // UI
+    //-------------------------------------------------------------------
 
     return FocusScope(
       node: _node,
@@ -152,9 +183,19 @@ class _ShoppingListUpdateProductFormState
         key: _formKey,
         child: Column(
           children: [
+
+            //-------------------------------------------------------------------
+            // Header
+            //-------------------------------------------------------------------
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
+                //-------------------------------------------------------------------
+                // Bouton suppression
+                //-------------------------------------------------------------------
+
                 IconButton(
                   onPressed: () => !state.isLoading ? _deleteItem() : null,
                   iconSize: 35,
@@ -163,6 +204,11 @@ class _ShoppingListUpdateProductFormState
                     color: AppColors.shopping,
                   ),
                 ),
+
+                //-------------------------------------------------------------------
+                // Bouton validation
+                //-------------------------------------------------------------------
+
                 if (isUpdatable)
                   IconButton(
                     onPressed: () => !state.isLoading ? _submitForm() : null,
@@ -175,6 +221,11 @@ class _ShoppingListUpdateProductFormState
               ],
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Input nom
+            //-------------------------------------------------------------------
+
             AppTextField(
               controller: _nameController,
               placeholder: "Nom de l'article".hardcoded,
@@ -184,6 +235,11 @@ class _ShoppingListUpdateProductFormState
               isLoading: state.isLoading,
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Dropdown catégories
+            //-------------------------------------------------------------------
+
             AppDropdown(
               value: ProductCategoryFilters.byId(
                 list: categories,
@@ -205,6 +261,11 @@ class _ShoppingListUpdateProductFormState
               },
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Input notes
+            //-------------------------------------------------------------------
+
             AppTextField(
               controller: _noteController,
               placeholder: "Notes...".hardcoded,
@@ -214,6 +275,11 @@ class _ShoppingListUpdateProductFormState
               isLoading: state.isLoading,
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Bouton ajout de photo
+            //-------------------------------------------------------------------
+
             AppRoundedButton(
               onPressed: () => _takePhoto(),
               text: hasPhoto
@@ -223,6 +289,11 @@ class _ShoppingListUpdateProductFormState
               icon: Icons.add_a_photo_rounded,
             ),
             gapH16,
+
+            //-------------------------------------------------------------------
+            // Affichage de la photo
+            //-------------------------------------------------------------------
+
             if (hasPhoto)
               GestureDetector(
                 onTap: () {},
