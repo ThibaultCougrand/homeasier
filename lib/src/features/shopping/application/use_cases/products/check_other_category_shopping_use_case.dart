@@ -6,10 +6,10 @@ import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'get_shopping_product_use_case.g.dart';
+part 'check_other_category_shopping_use_case.g.dart';
 
-class GetShoppingProductUseCase {
-  GetShoppingProductUseCase(this.ref);
+class CheckOtherCategoryShoppingUseCase {
+  CheckOtherCategoryShoppingUseCase(this.ref);
 
   final Ref ref;
 
@@ -42,7 +42,7 @@ class GetShoppingProductUseCase {
 }
 
 @riverpod
-GetShoppingProductUseCase getShoppingListProductUseCase(
-    GetShoppingListProductUseCaseRef ref) {
-  return GetShoppingProductUseCase(ref);
+CheckOtherCategoryShoppingUseCase checkOtherCategoryShoppingUseCase(
+    CheckOtherCategoryShoppingUseCaseRef ref) {
+  return CheckOtherCategoryShoppingUseCase(ref);
 }

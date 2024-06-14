@@ -2,18 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_product_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/providers/shopping_list_filters_ui_providers.dart';
 import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
 class ShoppingListProductContainer extends ConsumerWidget {
   const ShoppingListProductContainer({
     super.key,
-    required this.product,
+    required this.index,
+    required this.categoryId,
+    required this.listID,
   });
-  final Product product;
+  final int index;
+  final String categoryId;
+  final String listID;
 
   //-------------------------------------------------------------------
   // Build
@@ -25,7 +29,8 @@ class ShoppingListProductContainer extends ConsumerWidget {
     // Variables de build
     //-------------------------------------------------------------------
 
-    final controller = ref.read(shoppingListControllerProvider.notifier);
+    final controller = ref.watch(shoppingListControllerProvider.notifier);
+    final product = ref.watch(getOneProductProvider(index, categoryId, listID));
 
     //-------------------------------------------------------------------
     // UI

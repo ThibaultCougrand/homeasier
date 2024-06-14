@@ -22,9 +22,7 @@ class ProductList extends _$ProductList {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy.add(newProduct);
-      state = AsyncValue.data(
-        stateCopy,
-      );
+      state = AsyncData(stateCopy);
     }
   }
 
@@ -32,9 +30,7 @@ class ProductList extends _$ProductList {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy[stateCopy.indexWhere((e) => e.id == product.id)] = product;
-      state = AsyncValue.data(
-        stateCopy,
-      );
+      state = AsyncData(stateCopy);
     }
   }
 
@@ -42,7 +38,7 @@ class ProductList extends _$ProductList {
     if (state.hasValue) {
       final stateCopy = state.value!;
       stateCopy.removeAt(stateCopy.indexWhere((e) => e.id == id));
-      state = AsyncValue.data(stateCopy);
+      state = AsyncData(stateCopy);
     }
   }
 }

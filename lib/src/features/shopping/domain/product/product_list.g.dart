@@ -6,7 +6,7 @@ part of 'product_list.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$productListHash() => r'ef7d185072c36d1304b916d70f1819c95ae443bc';
+String _$productListHash() => r'c086bf91970e6ba5db0f9665fc1374767b908c05';
 
 /// Copied from Dart SDK
 class _SystemHash {

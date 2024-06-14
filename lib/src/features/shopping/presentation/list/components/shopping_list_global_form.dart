@@ -7,6 +7,7 @@ import 'package:homeasier/src/features/shopping/domain/product_category/product_
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category_filters.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/providers/shopping_list_ui_provider.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
 import 'package:homeasier/src/validators/app_validator.dart';

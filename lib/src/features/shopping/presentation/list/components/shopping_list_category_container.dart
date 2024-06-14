@@ -2,65 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
-import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_category_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_new_product_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_product_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_update_category_form.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/providers/shopping_list_filters_ui_providers.dart';
 import 'package:homeasier/src/widgets/app_bottom_sheet.dart';
 import 'package:homeasier/src/widgets/app_text.dart';
 
-class ShoppingListCategoryContainer extends ConsumerStatefulWidget {
+class ShoppingListCategoryContainer extends ConsumerWidget {
   const ShoppingListCategoryContainer({
     super.key,
-    required this.category,
-    required this.products,
+    required this.index,
+    required this.listID,
   });
-  final ProductCategory category;
-  final List<Product> products;
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      _ShoppingListCategoryContainerState();
-}
-
-class _ShoppingListCategoryContainerState
-    extends ConsumerState<ShoppingListCategoryContainer> {
-  //-------------------------------------------------------------------
-  // Variables
-  //-------------------------------------------------------------------
-
-  late int _notifNumber;
-
-  //-------------------------------------------------------------------
-  // Overrides
-  //-------------------------------------------------------------------
-
-  @override
-  void initState() {
-    super.initState();
-    _notifNumber = ProductFilters.byChecked(
-      flag: false,
-      list: widget.products,
-    ).result.length;
-  }
+  final int index;
+  final String listID;
 
   //-------------------------------------------------------------------
   // Build
   //-------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     //-------------------------------------------------------------------
     // Variables de build
     //-------------------------------------------------------------------
 
-    final animationController = ref
-        .read(shoppingListCategoryAnimationProvider(widget.category).notifier);
+    final category = ref.watch(getOneCategoryProvider(index, listID));
+    final notifNumber =
+        ref.watch(getNotifProductCheckedProvider(category.id, listID));
+    final productsLength =
+        ref.watch(productsLengthProvider(category.id, listID));
+    final animationController =
+        ref.read(shoppingListCategoryAnimationProvider(category).notifier);
     final animationValue =
-        ref.watch(shoppingListCategoryAnimationProvider(widget.category));
+        ref.watch(shoppingListCategoryAnimationProvider(category));
 
     //-------------------------------------------------------------------
     // UI
@@ -118,7 +95,7 @@ class _ShoppingListCategoryContainerState
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (_notifNumber > 0)
+                          if (notifNumber > 0)
                             Container(
                               height: AppSizes.p24,
                               width: AppSizes.p24,
@@ -128,7 +105,7 @@ class _ShoppingListCategoryContainerState
                                 borderRadius: BorderRadius.circular(50),
                               ),
                               child: BodyText(
-                                _notifNumber.toString(),
+                                notifNumber.toString(),
                                 color: Colors.white,
                                 size: AppSizes.p16,
                                 isBold: true,
@@ -136,7 +113,7 @@ class _ShoppingListCategoryContainerState
                             ),
                           gapW8,
                           Heading2(
-                            widget.category.name,
+                            category.name,
                             size: AppSizes.p16,
                             overflow: TextOverflow.clip,
                           ),
@@ -155,7 +132,7 @@ class _ShoppingListCategoryContainerState
                           padding: const EdgeInsets.only(
                               top: 10, left: 30, right: 30, bottom: 30),
                           child: ShoppingListUpdateCategoryForm(
-                            category: widget.category,
+                            category: category,
                           ),
                         );
                       },
@@ -178,18 +155,26 @@ class _ShoppingListCategoryContainerState
               duration: animationValue.openDuration,
               curve: animationValue.isOpened ? Curves.easeInOut : Curves.easeIn,
               height: animationValue.isOpened
-                  ? (62 * (widget.products.length + 1)).toDouble()
+                  ? (62 * (productsLength + 1)).toDouble()
                   : 0,
               child: AnimatedOpacity(
                 duration: animationValue.opacityDuration,
                 opacity: animationValue.opacity,
                 child: Column(
                   children: [
-                    ShoppingListProductForm(categoryId: widget.category.id),
+                    ShoppingListProductForm(categoryId: category.id),
                     gapH12,
-                    ...widget.products.map(
-                      (product) =>
-                          ShoppingListProductContainer(product: product),
+                    Expanded(
+                      child: AnimatedList(
+                        initialItemCount: productsLength,
+                        itemBuilder: (context, index, animation) {
+                          return ShoppingListProductContainer(
+                            index: index,
+                            listID: listID,
+                            categoryId: category.id,
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),

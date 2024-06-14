@@ -3,17 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homeasier/src/constants/app_colors.dart';
 import 'package:homeasier/src/constants/app_sizes.dart';
 import 'package:homeasier/src/features/shopping/application/providers/shopping_providers.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product_filters.dart';
-import 'package:homeasier/src/features/shopping/domain/product/product_sorts.dart';
 import 'package:homeasier/src/features/shopping/domain/product_category/product_category.dart';
-import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_filters.dart';
-import 'package:homeasier/src/features/shopping/domain/shopping_list/shopping_list_list.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_category_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/animations/shopping_list_input_animation.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_category_container.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/components/shopping_list_global_form.dart';
 import 'package:homeasier/src/features/shopping/presentation/list/controllers/shopping_list_controller.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/providers/shopping_list_filters_ui_providers.dart';
+import 'package:homeasier/src/features/shopping/presentation/list/providers/shopping_list_ui_provider.dart';
 import 'package:homeasier/src/localization/string_hardcoded.dart';
 import 'package:homeasier/src/utils/async_value_ui.dart';
 import 'package:homeasier/src/utils/tools_fonctions.dart';
@@ -58,15 +55,11 @@ class ShoppingListPage extends ConsumerWidget {
     // Variables de build
     //-------------------------------------------------------------------
 
-    final shoppingList = ShoppingListFilters.getOne(
-      list: ref.read(shoppingListListProvider).value!,
-      id: listID,
-    ).result.first;
-    final productList = ref.watch(shoppingListUIProvider(listID));
-    final categoriesUI = <ShoppingListCategoryContainer>[];
+    final shoppingListName = ref.watch(getOneListProvider(listID))?.name;
+    final categoriesLength = ref.watch(categoriesLengthProvider(listID));
     final animationState = ref.watch(shoppingListInputAnimationProvider);
     final animationController =
-        ref.read(shoppingListInputAnimationProvider.notifier);
+        ref.watch(shoppingListInputAnimationProvider.notifier);
 
     //-------------------------------------------------------------------
     // Fonctions de build
@@ -75,22 +68,27 @@ class ShoppingListPage extends ConsumerWidget {
     void openCloseCategoriesContainer(WidgetRef ref) {
       final List<ProductCategory> openedCategories = [];
       final List<ProductCategory> closedCategories = [];
-      for (final category in productList.value!.categories) {
-        final state = ref.read(shoppingListCategoryAnimationProvider(category));
-        if (state.isOpened) {
-          openedCategories.add(category);
-        } else {
-          closedCategories.add(category);
+      final listContent = ref.read(shoppingListUIProvider(listID));
+      if (listContent.hasValue && listContent.value != null) {
+        for (final category in listContent.value!.categories) {
+          final state =
+              ref.read(shoppingListCategoryAnimationProvider(category));
+          if (state.isOpened) {
+            openedCategories.add(category);
+          } else {
+            closedCategories.add(category);
+          }
         }
-      }
-      final categories =
-          closedCategories.isEmpty ? openedCategories : closedCategories;
-      for (final category in categories) {
-        final controller =
-            ref.read(shoppingListCategoryAnimationProvider(category).notifier);
-        final state = ref.read(shoppingListCategoryAnimationProvider(category));
-        if (!state.isAnimated) {
-          controller.toggleAnim();
+        final categories =
+            closedCategories.isEmpty ? openedCategories : closedCategories;
+        for (final category in categories) {
+          final controller = ref
+              .read(shoppingListCategoryAnimationProvider(category).notifier);
+          final state =
+              ref.read(shoppingListCategoryAnimationProvider(category));
+          if (!state.isAnimated) {
+            controller.toggleAnim();
+          }
         }
       }
     }
@@ -101,16 +99,12 @@ class ShoppingListPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Heading1(shoppingList.name),
+        title: Heading1(shoppingListName ?? ''.hardcoded),
         backgroundColor: AppColors.shopping,
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            onPressed: () {
-              if (productList.hasValue) {
-                openCloseCategoriesContainer(ref);
-              }
-            },
+            onPressed: () => openCloseCategoriesContainer(ref),
             icon: const Icon(Icons.format_line_spacing_outlined),
           ),
           IconButton(
@@ -187,100 +181,163 @@ class ShoppingListPage extends ConsumerWidget {
             top: 0,
             right: 0,
             bottom: 0,
-            child: AppScrollbar(
-              controller: _scrollController,
-              color: AppColors.shopping,
-              child: SingleChildScrollView(
+            child: categoriesLength.when(
+              //-------------------------------------------------------------------
+              // Data
+              //-------------------------------------------------------------------
+
+              data: (length) => AppScrollbar(
                 controller: _scrollController,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSizes.p20),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 100),
-
-                      //-------------------------------------------------------------------
-                      // Chargement du provider list
-                      //-------------------------------------------------------------------
-
-                      ...productList.when(
-                        //-------------------------------------------------------------------
-                        // Loading
-                        //-------------------------------------------------------------------
-
-                        loading: () => [
-                          const Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.shopping,
-                            ),
-                          ),
-                        ],
-
-                        //-------------------------------------------------------------------
-                        // Error
-                        //-------------------------------------------------------------------
-
-                        error: (error, stackTrace) => [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Column(
-                              children: [
-                                Center(
-                                    child:
-                                        BodyText(error.toString(), size: 20)),
-                                gapH12,
-                                AppRoundedButton(
-                                  onPressed: () => ref
-                                      .refresh(shoppingListUIProvider(listID)),
-                                  text: "Recharger".hardcoded,
-                                  primaryColor: AppColors.shopping,
-                                  icon: Icons.refresh_rounded,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-
-                        //-------------------------------------------------------------------
-                        // Data
-                        //-------------------------------------------------------------------
-
-                        data: (productDatas) {
-                          for (final category in productDatas.categories) {
-                            if (!(category.name ==
-                                    ProductCategory.otherCategoryName &&
-                                ProductFilters.byCategoryId(
-                                  list: productDatas.products,
-                                  id: category.id,
-                                ).result.isEmpty &&
-                                productDatas.categories.length > 1)) {
-                              List<Product> productList =
-                                  ProductFilters.appliFilters(
-                                list: productDatas.products,
-                                filters: [
-                                  ProductFilters.byCategoryId(id: category.id),
-                                  ProductFilters.byArchived(flag: false),
-                                ],
-                              );
-
-                              productList =
-                                  ProductSorts.byIsChecked(list: productList)
-                                      .result;
-
-                              categoriesUI.add(ShoppingListCategoryContainer(
-                                category: category,
-                                products: productList,
-                              ));
-                            }
-                          }
-                          return categoriesUI;
-                        },
-                      ),
-                    ],
+                color: AppColors.shopping,
+                child: AnimatedList(
+                  padding: const EdgeInsets.only(
+                    top: 100,
+                    left: AppSizes.p20,
+                    right: AppSizes.p20,
                   ),
+                  controller: _scrollController,
+                  initialItemCount: length,
+                  itemBuilder: (context, index, animation) {
+                    return ShoppingListCategoryContainer(
+                      index: index,
+                      listID: listID,
+                    );
+                  },
+                ),
+              ),
+
+              //-------------------------------------------------------------------
+              // Error
+              //-------------------------------------------------------------------
+
+              error: (error, stackTrace) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  children: [
+                    Center(child: BodyText(error.toString(), size: 20)),
+                    gapH12,
+                    AppRoundedButton(
+                      onPressed: () =>
+                          ref.refresh(shoppingListUIProvider(listID)),
+                      text: "Recharger".hardcoded,
+                      primaryColor: AppColors.shopping,
+                      icon: Icons.refresh_rounded,
+                    ),
+                  ],
+                ),
+              ),
+
+              //-------------------------------------------------------------------
+              // Loading
+              //-------------------------------------------------------------------
+
+              loading: () => const Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.shopping,
                 ),
               ),
             ),
           ),
+
+          // Positioned(
+          //   left: 0,
+          //   top: 0,
+          //   right: 0,
+          //   bottom: 0,
+          //   child: AppScrollbar(
+          //     controller: _scrollController,
+          //     color: AppColors.shopping,
+          //     child: SingleChildScrollView(
+          //       controller: _scrollController,
+          //       child: Padding(
+          //         padding: const EdgeInsets.symmetric(horizontal: AppSizes.p20),
+          //         child: Column(
+          //           children: [
+          //             const SizedBox(height: 100),
+
+          //             //-------------------------------------------------------------------
+          //             // Chargement du provider list
+          //             //-------------------------------------------------------------------
+
+          //             ...productList.when(
+          //               //-------------------------------------------------------------------
+          //               // Loading
+          //               //-------------------------------------------------------------------
+
+          //               loading: () => [
+          //                 const Center(
+          //                   child: CircularProgressIndicator(
+          //                     color: AppColors.shopping,
+          //                   ),
+          //                 ),
+          //               ],
+
+          //               //-------------------------------------------------------------------
+          //               // Error
+          //               //-------------------------------------------------------------------
+
+          //               error: (error, stackTrace) => [
+          //                 Padding(
+          //                   padding: const EdgeInsets.symmetric(horizontal: 20),
+          //                   child: Column(
+          //                     children: [
+          //                       Center(
+          //                           child:
+          //                               BodyText(error.toString(), size: 20)),
+          //                       gapH12,
+          //                       AppRoundedButton(
+          //                         onPressed: () => ref
+          //                             .refresh(shoppingListUIProvider(listID)),
+          //                         text: "Recharger".hardcoded,
+          //                         primaryColor: AppColors.shopping,
+          //                         icon: Icons.refresh_rounded,
+          //                       ),
+          //                     ],
+          //                   ),
+          //                 ),
+          //               ],
+
+          //               //-------------------------------------------------------------------
+          //               // Data
+          //               //-------------------------------------------------------------------
+
+          //               data: (productDatas) {
+          //                 for (final category in productDatas.categories) {
+          //                   if (!(category.name ==
+          //                           ProductCategory.otherCategoryName &&
+          //                       ProductFilters.byCategoryId(
+          //                         list: productDatas.products,
+          //                         id: category.id,
+          //                       ).result.isEmpty &&
+          //                       productDatas.categories.length > 1)) {
+          //                     List<Product> productList =
+          //                         ProductFilters.appliFilters(
+          //                       list: productDatas.products,
+          //                       filters: [
+          //                         ProductFilters.byCategoryId(id: category.id),
+          //                         ProductFilters.byArchived(flag: false),
+          //                       ],
+          //                     );
+
+          //                     productList =
+          //                         ProductSorts.byIsChecked(list: productList)
+          //                             .result;
+
+          //                     categoriesUI.add(ShoppingListCategoryContainer(
+          //                       category: category,
+          //                       products: productList,
+          //                     ));
+          //                   }
+          //                 }
+          //                 return categoriesUI;
+          //               },
+          //             ),
+          //           ],
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ].reversed.toList(),
       ),
     );
